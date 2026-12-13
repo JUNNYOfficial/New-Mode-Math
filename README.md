@@ -5,8 +5,10 @@ Lean / Coq / Isabelle / Metamath / HOL 的、可复现的**清洗后训练语料
 
 整体路线分两阶段：
 
-1. **检索现有数据集** —— 以 `configs/datasets.json` 作为注册表（当前为种子条目，`status=seed` 表示待核对）。
+1. **检索现有数据集** —— 以 `configs/datasets.json` 作为注册表；`status` 标记核对状态：`seed`（待核对）、`verified`（已核对）、`excluded`（已排除）。
 2. **二次清洗** —— 通过本仓库的管线把异构原始数据归一化到统一 schema，再经过去重 / 过滤 / 校验产出干净 JSONL。
+
+筛选原则：**凡捆绑第三方项目、且许可证与捆绑源码不兼容的数据集，一律排除（`excluded`）并换成许可证干净的来源**（例如 CoqGym 因捆绑混合许可证的第三方项目被排除，改采 `coq-facts-props-proofs` 与 `mathcomp`）。
 
 ## 目录结构
 

@@ -51,15 +51,39 @@
     },
     {
       "name": "coqgym",
-      "description": "CoqGym: 71k human-written Coq proofs (with goals, environments, proof trees) from 123 open-source projects.",
+      "description": "(EXCLUDED) CoqGym: 71k human-written Coq proofs from 123 projects. Rejected for licensing.",
       "url": "https://github.com/princeton-vl/CoqGym",
       "provers": ["coq"],
       "format": "json",
-      "adapter": "coqgym",
-      "license": "LGPL-2.1 (repo); dataset licensing problematic (bundles third-party Coq projects with mixed licenses)",
+      "adapter": null,
+      "license": "repo code LGPL-2.1; dataset CC-BY-2.0 (incompatible with bundled third-party Coq source)",
       "size_hint": "~71k proofs / 123 projects",
+      "status": "excluded",
+      "notes": "EXCLUDED: bundles 123 third-party Coq projects under mixed licenses; dataset license is incompatible with the bundled source and the issue is unresolved (arxiv 2403.12627 §3). Use coq-facts-props-proofs or mathcomp instead."
+    },
+    {
+      "name": "coq-facts-props-proofs",
+      "description": "License-audited Coq dataset: propositions+proofs, facts (definitions/notations), and per-row license metadata, from >10k .v files.",
+      "url": "https://huggingface.co/datasets/florath/coq-facts-props-proofs-gen0-v1",
+      "provers": ["coq"],
+      "format": "parquet",
+      "adapter": "coq-facts-props-proofs",
+      "license": "per-row (audited open-source only; redistributable licenses; includes original license files)",
+      "size_hint": ">10k Coq source files",
       "status": "verified",
-      "notes": "Data = data/*.json (per .v file: filename/coq_project/vernac_cmds/proofs[].name/line_nb/env_delta/steps/goals/proof_tree/synthetic_proofs) + LMDB sexp_cache + projs_split.json. Download via Zenodo doi 10.5281/zenodo.8101883. Needs custom adapter (JSON + LMDB), not jsonl. License compatibility with bundled Coq source is unresolved (see arxiv 2403.12627)."
+      "notes": "3 parquet tables: info.parquet (license/repo metadata), facts.parquet (definitions/notations), props-proof.parquet (theorems/lemmas + proofs). Only repos under redistributable open-source licenses included. Paper: arxiv 2403.12627 (CC BY 4.0). Needs a parquet reader adapter."
+    },
+    {
+      "name": "mathcomp",
+      "description": "Mathematical Components: SSReflect formalized mathematics library for Coq (Four Color Theorem lineage; used for Feit-Thompson).",
+      "url": "https://github.com/math-comp/math-comp",
+      "provers": ["coq"],
+      "format": "source",
+      "adapter": "coq",
+      "license": "CeCILL-B",
+      "size_hint": "large formal math library",
+      "status": "verified",
+      "notes": "Single clean license (CeCILL-B Free Software License; GitHub shows NOASSERTION). .v source files; needs Coq/SSReflect extraction for theorem statements + proofs."
     },
     {
       "name": "holist",

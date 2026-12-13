@@ -68,8 +68,9 @@ def main(argv: list[str] | None = None) -> None:
             return
         for d in datasets:
             provers = ",".join(d.get("provers", []))
+            status = " [EXCLUDED]" if d.get("status") == "excluded" else ""
             print(
-                f"{d['name']:<14} [{provers:<30}] {d.get('license', '?')}  {d.get('size_hint', '')}"
+                f"{d['name']:<24} [{provers:<34}] {d.get('license', '?')}  {d.get('size_hint', '')}{status}"
             )
 
     elif args.command == "clean":
