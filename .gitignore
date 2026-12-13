@@ -1,6 +1,8 @@
-# Raw and processed data (large, versioned elsewhere / reproducible via pipeline)
+# Raw data (large, reproducible via pipeline)
 data/raw/
-data/processed/
+
+# Uncompressed cleaned JSONL (reproducible via pipeline); ship the .gz instead
+data/processed/*.jsonl
 
 # Python
 __pycache__/

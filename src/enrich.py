@@ -145,4 +145,15 @@ def enrich_record(record: dict) -> dict:
     record["proof_len"] = len(proof)
     record["num_steps"] = count_steps(record)
     record["field"] = classify_field(record)
+    record["license"] = LICENSES.get(record.get("dataset"), "unknown")
     return record
+
+
+# Per-source license for the cleaned records we distribute. mathlib4 and the
+# Lean portion of miniF2F are Apache-2.0, set.mm is CC0, ProofNet is MIT.
+LICENSES = {
+    "mathlib4": "Apache-2.0",
+    "setmm": "CC0-1.0",
+    "minif2f": "Apache-2.0",
+    "proofnet": "MIT",
+}
