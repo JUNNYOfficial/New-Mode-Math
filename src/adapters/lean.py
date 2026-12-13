@@ -14,8 +14,9 @@ from typing import Iterator
 
 from .base import Adapter, iter_files
 
-_DECL_START = re.compile(r"^(theorem|lemma|example)\s+", re.MULTILINE)
-_HEADER = re.compile(r"^(theorem|lemma|example)\s+([^\s:=]+)")
+_PREFIX = r"(?:(?:private|protected|nonrec)\s+)*"
+_DECL_START = re.compile(r"^" + _PREFIX + r"(theorem|lemma|example)\s+", re.MULTILINE)
+_HEADER = re.compile(r"^" + _PREFIX + r"(theorem|lemma|example)\s+([^\s:=()[\]{}]+)")
 
 
 def strip_comments(text: str) -> str:

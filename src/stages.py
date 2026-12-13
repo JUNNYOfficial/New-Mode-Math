@@ -8,6 +8,7 @@ a function and adding its name to the dispatch table.
 from __future__ import annotations
 
 import hashlib
+import re
 from typing import Callable, Iterator
 
 from . import schema as schema_mod
@@ -15,8 +16,15 @@ from . import schema as schema_mod
 STAGE_ORDER = ("normalize", "dedup", "filter", "validate")
 
 
+def _norm(value) -> str:
+    """Collapse whitespace so formatting-only differences dedupe."""
+    if isinstance(value, str):
+        return re.sub(r"\s+", " ", value).strip()
+    return value
+
+
 def _canonical(record: dict, fields: list[str]) -> str:
-    return "\n".join(f"{f}={record.get(f) or ''}" for f in fields)
+    return "\n".join(f"{f}={_norm(record.get(f) or '')}" for f in fields)
 
 
 def _hash(record: dict, fields: list[str]) -> str:
@@ -31,7 +39,10 @@ def _make_id(record: dict) -> str:
 def normalize(records: Iterator[dict], stats: dict, options: dict | None = None) -> Iterator[dict]:
     for record in records:
         out = dict(record)
-        for key in ("statement", "proof", "theorem_name", "statement_nl"):
+        for key in ("statement", "statement_nl"):
+            if isinstance(out.get(key), str):
+                out[key] = re.sub(r"\s+", " ", out[key]).strip()
+        for key in ("proof", "theorem_name"):
             if isinstance(out.get(key), str):
                 out[key] = out[key].strip()
         out.setdefault("imports", [])
