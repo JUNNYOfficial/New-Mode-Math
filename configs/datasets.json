@@ -1,0 +1,143 @@
+{
+  "_comment": "Seed registry of existing formal theorem-proving datasets. Entries marked status=seed are a starting point to be verified/refined during the retrieval phase. field_map maps unified-schema fields (left) to raw JSON keys (right, dot-path supported) and is only used by the 'jsonl' adapter.",
+  "datasets": [
+    {
+      "name": "minif2f",
+      "description": "MiniF2F benchmark: 488 Olympiad-level problems with formal statements across multiple provers. Statement-only (no proofs) in most splits.",
+      "url": "https://github.com/openai/miniF2F",
+      "provers": ["lean3", "lean4", "isabelle", "hol-light", "metamath", "coq"],
+      "format": "jsonl",
+      "adapter": "jsonl",
+      "field_map": {
+        "id": "id",
+        "statement": "formal_statement",
+        "statement_nl": "informal_statement",
+        "source": "source"
+      },
+      "license": "MIT",
+      "size_hint": "~488 problems",
+      "status": "seed",
+      "notes": "No proofs in the statement-only split; use require_proof=false."
+    },
+    {
+      "name": "mathlib4",
+      "description": "Lean 4 mathematical library (leanprover-community/mathlib4); the canonical source of formalized mathematics in Lean.",
+      "url": "https://github.com/leanprover-community/mathlib4",
+      "provers": ["lean4"],
+      "format": "source",
+      "adapter": "lean",
+      "license": "Apache-2.0",
+      "size_hint": ">100k theorems",
+      "status": "seed",
+      "notes": "adapter=lean is a placeholder; extract via LeanDojo-style tooling or a Lean parser."
+    },
+    {
+      "name": "leandojo",
+      "description": "LeanDojo extracted tactic-step data and environment from mathlib/lean-gym for Lean 3 and Lean 4.",
+      "url": "https://github.com/lean-dojo/LeanDojo",
+      "provers": ["lean3", "lean4"],
+      "format": "jsonl",
+      "adapter": "jsonl",
+      "license": "MIT (code); data follows mathlib license",
+      "size_hint": "~98k theorems / ~3M tactic steps",
+      "status": "seed",
+      "notes": "field_map depends on the LeanDojo extract output version."
+    },
+    {
+      "name": "pisa",
+      "description": "Portal to ISAbelle (PISA): Isabelle proof steps mined from the Archive of Formal Proofs and Isabelle standard library.",
+      "url": "https://github.com/albertqjiang/Portal-to-ISAbelle",
+      "provers": ["isabelle"],
+      "format": "jsonl",
+      "adapter": "jsonl",
+      "license": "varies (follow source)",
+      "size_hint": "~2.49M proof steps",
+      "status": "seed",
+      "notes": "Check field_map against actual PISA extract columns."
+    },
+    {
+      "name": "coqgym",
+      "description": "CoqGym: 71k lemmas with proof steps extracted from 123 Coq projects, plus an AST-based environment.",
+      "url": "https://github.com/princeton-vl/CoqGym",
+      "provers": ["coq"],
+      "format": "jsonl",
+      "adapter": "jsonl",
+      "license": "BSD-3 (code); data follows source projects",
+      "size_hint": "~71k lemmas",
+      "status": "seed",
+      "notes": "field_map depends on CoqGym export schema."
+    },
+    {
+      "name": "holist",
+      "description": "HOList (DeepMath): HOL Light theorems and tactics for learning-to-prove.",
+      "url": "https://github.com/google-research/deepmath",
+      "provers": ["hol-light"],
+      "format": "tfrecord",
+      "adapter": "hol-light",
+      "license": "Apache-2.0",
+      "size_hint": "~29k theorems",
+      "status": "seed",
+      "notes": "TFRecord format; adapter=hol-light is a placeholder."
+    },
+    {
+      "name": "holstep",
+      "description": "HolStep: ~2M single-step (statement, goal, tactic) triples in HOL Light.",
+      "url": "https://github.com/google-research-datasets/HolStep",
+      "provers": ["hol-light"],
+      "format": "tfrecord",
+      "adapter": "hol-light",
+      "license": "Apache-2.0",
+      "size_hint": "~2M examples",
+      "status": "seed",
+      "notes": "TFRecord format."
+    },
+    {
+      "name": "setmm",
+      "description": "Metamath Proof Explorer set.mm: the largest formalized mathematics database, CC0/public domain.",
+      "url": "https://github.com/metamath/set.mm",
+      "provers": ["metamath"],
+      "format": "mm",
+      "adapter": "metamath",
+      "license": "CC0-1.0",
+      "size_hint": "~40k theorems",
+      "status": "seed",
+      "notes": "Directly parseable by the built-in metamath adapter."
+    },
+    {
+      "name": "afp",
+      "description": "Archive of Formal Proofs: curated Isabelle entries covering many mathematics/CS topics.",
+      "url": "https://www.isa-afp.org/",
+      "provers": ["isabelle"],
+      "format": "source",
+      "adapter": "isabelle",
+      "license": "BSD-3-Clause",
+      "size_hint": "thousands of entries",
+      "status": "seed",
+      "notes": "adapter=isabelle is a placeholder; extract .thy proof scripts."
+    },
+    {
+      "name": "proverbench",
+      "description": "ProverBench: multi-prover benchmark (Lean/Isabelle/Coq/Metamath) for evaluating LLM theorem proving.",
+      "url": "https://github.com/andersonlai1989/ProverBench",
+      "provers": ["lean3", "lean4", "isabelle", "coq", "metamath"],
+      "format": "json",
+      "adapter": "jsonl",
+      "license": "varies",
+      "size_hint": "~1000 problems",
+      "status": "seed",
+      "notes": "Verify actual format/fields during retrieval."
+    },
+    {
+      "name": "proofnet",
+      "description": "ProofNet: benchmark for autoformalization (natural language <-> Lean/Coq/Isabelle formal statements). Adjacent to pure proving data.",
+      "url": "https://github.com/zhangir-azerbayev/ProofNet",
+      "provers": ["lean3", "coq", "isabelle"],
+      "format": "json",
+      "adapter": "jsonl",
+      "license": "MIT",
+      "size_hint": "~371 problems",
+      "status": "seed",
+      "notes": "Autoformalization benchmark; useful for statement_nl alignment."
+    }
+  ]
+}

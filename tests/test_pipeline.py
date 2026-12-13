@@ -1,0 +1,91 @@
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from src import pipeline
+from src.adapters.jsonl import JsonlAdapter
+from src.adapters.metamath import MetamathAdapter
+
+FIXTURES = ROOT / "tests" / "fixtures"
+
+JSONL_ENTRY = {
+    "name": "sample",
+    "prover": "lean4",
+    "adapter": "jsonl",
+    "field_map": {
+        "id": "id",
+        "statement": "stmt",
+        "proof": "proof",
+        "theorem_name": "name",
+    },
+}
+
+
+class TestJsonlAdapter(unittest.TestCase):
+    def test_maps_fields(self):
+        adapter = JsonlAdapter(JSONL_ENTRY)
+        records = list(adapter.iter_records(FIXTURES / "jsonl" / "sample.jsonl"))
+        self.assertEqual(len(records), 5)
+        self.assertEqual(records[0]["prover"], "lean4")
+        self.assertEqual(records[0]["dataset"], "sample")
+        self.assertEqual(records[0]["statement"], "theorem t1 : 1 + 1 = 2")
+        self.assertEqual(records[0]["theorem_name"], "t1")
+
+
+class TestMetamathAdapter(unittest.TestCase):
+    def test_extracts_assertions(self):
+        adapter = MetamathAdapter("sample-mm")
+        records = list(adapter.iter_records(FIXTURES / "metamath" / "sample.mm"))
+        names = {r["theorem_name"] for r in records}
+        self.assertEqual(names, {"wi", "ax-1", "thm1"})
+
+        theorem = next(r for r in records if r["theorem_name"] == "thm1")
+        self.assertEqual(theorem["proof"], "wph wph wi")
+        self.assertEqual(theorem["assertion_type"], "theorem")
+        self.assertEqual(theorem["statement"], "|- ( ph -> ph )")
+
+        axiom = next(r for r in records if r["theorem_name"] == "wi")
+        self.assertEqual(axiom["assertion_type"], "axiom")
+        self.assertIsNone(axiom["proof"])
+
+
+class TestPipeline(unittest.TestCase):
+    def test_clean_dedup_and_filter(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "out.jsonl"
+            stats = pipeline.clean(
+                JSONL_ENTRY,
+                FIXTURES / "jsonl" / "sample.jsonl",
+                out,
+                options={"require_proof": True, "min_statement_len": 3},
+            )
+            self.assertEqual(stats["dedup.dropped"], 1)
+            self.assertEqual(stats["filter.dropped"], 2)
+            self.assertEqual(stats["output.records"], 2)
+
+            records = [json.loads(line) for line in out.read_text().splitlines()]
+            names = {r["theorem_name"] for r in records}
+            self.assertEqual(names, {"t1", "t2"})
+            self.assertTrue(all(r["id"] for r in records))
+
+    def test_clean_metamath_without_proof_requirement(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "mm.jsonl"
+            stats = pipeline.clean(
+                {"name": "sample-mm", "adapter": "metamath"},
+                FIXTURES / "metamath" / "sample.mm",
+                out,
+                options={"require_proof": False},
+            )
+            self.assertEqual(stats["output.records"], 3)
+            records = [json.loads(line) for line in out.read_text().splitlines()]
+            self.assertTrue(all(r["prover"] == "metamath" for r in records))
+
+
+if __name__ == "__main__":
+    unittest.main()
