@@ -15,6 +15,7 @@ def clean(
     out_path: str | Path,
     stage_names: list[str] | None = None,
     options: dict | None = None,
+    adapter_name: str | None = None,
 ) -> dict:
     """Run the cleaning pipeline and write unified records as JSONL.
 
@@ -23,7 +24,7 @@ def clean(
     stage_names = stage_names or list(stages.STAGE_ORDER)
     options = options or {}
 
-    adapter = get_adapter(dataset_entry)
+    adapter = get_adapter(dataset_entry, adapter_name)
     records = adapter.iter_records(Path(raw_path))
 
     stats: dict = {"dataset": dataset_entry["name"], "raw": str(raw_path)}

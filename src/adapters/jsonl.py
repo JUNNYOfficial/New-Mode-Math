@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from typing import Iterator
 
-from .base import Adapter
+from .base import Adapter, iter_files
 
 
 def _get(raw: dict, path: str):
@@ -30,13 +30,14 @@ class JsonlAdapter(Adapter):
         self.field_map = dataset_entry.get("field_map") or {}
 
     def iter_records(self, source: Path) -> Iterator[dict]:
-        with open(source, encoding="utf-8") as f:
-            for line in f:
-                line = line.strip()
-                if not line:
-                    continue
-                raw = json.loads(line)
-                yield self._map(raw)
+        for path in iter_files(source, (".jsonl", ".json", ".ndjson")):
+            with open(path, encoding="utf-8") as f:
+                for line in f:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    raw = json.loads(line)
+                    yield self._map(raw)
 
     def _map(self, raw: dict) -> dict:
         record: dict = {

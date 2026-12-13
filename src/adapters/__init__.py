@@ -2,15 +2,18 @@
 
 from .base import Adapter
 from .jsonl import JsonlAdapter
+from .lean import LeanAdapter
 from .metamath import MetamathAdapter
 
-__all__ = ["Adapter", "JsonlAdapter", "MetamathAdapter", "get_adapter"]
+__all__ = ["Adapter", "JsonlAdapter", "LeanAdapter", "MetamathAdapter", "get_adapter"]
 
 
-def get_adapter(dataset_entry: dict) -> Adapter:
-    name = dataset_entry.get("adapter", "jsonl")
+def get_adapter(dataset_entry: dict, name: str | None = None) -> Adapter:
+    name = name or dataset_entry.get("adapter", "jsonl")
     if name == "jsonl":
         return JsonlAdapter(dataset_entry)
+    if name == "lean":
+        return LeanAdapter(dataset_entry)
     if name == "metamath":
         return MetamathAdapter(dataset_entry["name"])
     raise ValueError(

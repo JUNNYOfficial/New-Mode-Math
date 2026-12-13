@@ -10,7 +10,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Iterator
 
-from .base import Adapter
+from .base import Adapter, iter_files
 
 
 def strip_comments(text: str) -> str:
@@ -42,7 +42,11 @@ class MetamathAdapter(Adapter):
         self.dataset = dataset
 
     def iter_records(self, source: Path) -> Iterator[dict]:
-        text = Path(source).read_text(encoding="utf-8", errors="replace")
+        for path in iter_files(source, (".mm",)):
+            yield from self._parse(path)
+
+    def _parse(self, path: Path) -> Iterator[dict]:
+        text = path.read_text(encoding="utf-8", errors="replace")
         tokens = strip_comments(text).split()
 
         for i, token in enumerate(tokens):

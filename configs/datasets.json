@@ -150,12 +150,18 @@
       "description": "ProofNet: autoformalization benchmark (natural-language statement+proof <-> Lean 3 formal statement), 371 undergrad problems.",
       "url": "https://github.com/zhangir-azerbayev/ProofNet",
       "provers": ["lean3"],
-      "format": "json",
-      "adapter": "proofnet",
+      "format": "jsonl",
+      "adapter": "jsonl",
+      "field_map": {
+        "id": "id",
+        "statement": "formal_statement",
+        "statement_nl": "nl_statement",
+        "proof": "nl_proof"
+      },
       "license": "MIT",
       "size_hint": "371 problems",
       "status": "verified",
-      "notes": "MIT confirmed. Lean 3 only (not Coq/Isabelle). Depends on mathlib (Apache-2.0) but benchmark statements are original MIT. Revised/corrected fork 'ProofNet#' also MIT (arxiv 2406.07222). Useful for statement_nl alignment."
+      "notes": "MIT confirmed. Lean 3 only. Data = benchmark/{test,valid}.jsonl with fields id/formal_statement/nl_statement/nl_proof/src_header (proof is natural-language; autoformalization alignment). Revised fork 'ProofNet#' also MIT (arxiv 2406.07222)."
     }
   ]
 }

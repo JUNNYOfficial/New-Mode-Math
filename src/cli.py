@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 
+from . import download as download_module
 from . import pipeline
 from . import stages
 from .registry import get_dataset, load_datasets
@@ -30,6 +31,7 @@ def build_parser() -> argparse.ArgumentParser:
     clean.add_argument("--dataset", required=True, help="dataset name from configs/datasets.json")
     clean.add_argument("--raw", required=True, help="path to raw source file/dir")
     clean.add_argument("--out", required=True, help="output JSONL path")
+    clean.add_argument("--adapter", default=None, help="override the registry adapter")
     clean.add_argument(
         "--stages",
         default=",".join(stages.STAGE_ORDER),
@@ -54,6 +56,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     validate = sub.add_parser("validate-file", help="validate an existing JSONL output")
     validate.add_argument("--file", required=True, help="JSONL file to validate")
+
+    dl = sub.add_parser("download", help="download raw datasets into data/raw/")
+    dl.add_argument("--dataset", action="append", dest="datasets", help="dataset name (repeatable)")
+    dl.add_argument("--raw-root", default="data/raw", help="destination root")
 
     return parser
 
@@ -84,8 +90,15 @@ def main(argv: list[str] | None = None) -> None:
             "on_error": args.on_error,
         }
         stage_names = [s for s in args.stages.split(",") if s.strip()]
-        stats = pipeline.clean(dataset_entry, args.raw, args.out, stage_names, options)
+        stats = pipeline.clean(
+            dataset_entry, args.raw, args.out, stage_names, options, adapter_name=args.adapter
+        )
         print(json.dumps(stats, indent=2, ensure_ascii=False))
+
+    elif args.command == "download":
+        results = download_module.download(args.datasets, args.raw_root)
+        for name, result in results.items():
+            print(f"{name:<24} {result['status']:<6} {result['detail']}")
 
     elif args.command == "validate-file":
         stats = pipeline.validate_file(args.file)
