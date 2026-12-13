@@ -117,7 +117,6 @@ class LeanAdapter(Adapter):
             if proof:
                 proof = _trim_trailing_attrs(proof)
             yield {
-                "id": f"{self.dataset}-lean-{name}",
                 "prover": self.prover,
                 "dataset": self.dataset,
                 "theorem_name": name,
