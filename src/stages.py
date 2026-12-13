@@ -11,9 +11,10 @@ import hashlib
 import re
 from typing import Callable, Iterator
 
+from . import enrich as enrich_mod
 from . import schema as schema_mod
 
-STAGE_ORDER = ("normalize", "dedup", "filter", "validate")
+STAGE_ORDER = ("normalize", "enrich", "dedup", "filter", "validate")
 
 
 def _norm(value) -> str:
@@ -49,6 +50,11 @@ def normalize(records: Iterator[dict], stats: dict, options: dict | None = None)
         if not out.get("id"):
             out["id"] = _make_id(out)
         yield out
+
+
+def enrich(records: Iterator[dict], stats: dict, options: dict | None = None) -> Iterator[dict]:
+    for record in records:
+        yield enrich_mod.enrich_record(record)
 
 
 def dedup(records: Iterator[dict], stats: dict, options: dict | None = None) -> Iterator[dict]:
@@ -115,6 +121,7 @@ def validate_records(records: Iterator[dict], stats: dict, options: dict | None 
 
 _STAGES: dict[str, Callable] = {
     "normalize": normalize,
+    "enrich": enrich,
     "dedup": dedup,
     "filter": filter_records,
     "validate": validate_records,

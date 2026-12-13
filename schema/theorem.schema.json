@@ -62,6 +62,18 @@
       "type": "string",
       "description": "Optional classifier, e.g. theorem, lemma, axiom, corollary, example."
     },
+    "proof_len": {
+      "type": "integer",
+      "description": "Character length of the proof (0 if no proof)."
+    },
+    "num_steps": {
+      "type": "integer",
+      "description": "Approximate number of proof steps (Metamath: label count; others: non-empty lines)."
+    },
+    "field": {
+      "type": "string",
+      "description": "Math domain tag, e.g. algebra, analysis, topology, set_theory, logic, number_theory."
+    },
     "raw": {
       "type": "object",
       "description": "Optional raw source record preserved verbatim for traceability."
