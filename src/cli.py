@@ -1,0 +1,92 @@
+"""Command-line interface: list datasets, clean raw data, validate output."""
+
+from __future__ import annotations
+
+import argparse
+import json
+
+from . import pipeline
+from . import stages
+from .registry import get_dataset, load_datasets
+
+
+def _split(value: str | None) -> list[str] | None:
+    if not value:
+        return None
+    return [part.strip() for part in value.split(",") if part.strip()]
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="theorem-ds",
+        description="AI4Science formal theorem-proving dataset repository CLI.",
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    ls = sub.add_parser("list-datasets", help="list registered datasets")
+    ls.add_argument("--json", action="store_true", help="print raw JSON")
+
+    clean = sub.add_parser("clean", help="run the cleaning pipeline on a raw dataset")
+    clean.add_argument("--dataset", required=True, help="dataset name from configs/datasets.json")
+    clean.add_argument("--raw", required=True, help="path to raw source file/dir")
+    clean.add_argument("--out", required=True, help="output JSONL path")
+    clean.add_argument(
+        "--stages",
+        default=",".join(stages.STAGE_ORDER),
+        help="comma-separated stage order (default: all in default order)",
+    )
+    clean.add_argument(
+        "--require-proof",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="drop records without a proof (disable for statement-only benchmarks)",
+    )
+    clean.add_argument("--min-statement-len", type=int, default=0, help="drop short statements")
+    clean.add_argument("--allowed-provers", help="comma-separated provers to keep")
+    clean.add_argument("--ascii-only", action="store_true", help="drop non-ASCII statements")
+    clean.add_argument("--dedup-key", help="comma-separated fields used for exact dedup")
+    clean.add_argument(
+        "--on-error",
+        choices=["warn", "drop", "raise"],
+        default="warn",
+        help="validation error handling",
+    )
+
+    validate = sub.add_parser("validate-file", help="validate an existing JSONL output")
+    validate.add_argument("--file", required=True, help="JSONL file to validate")
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> None:
+    args = build_parser().parse_args(argv)
+
+    if args.command == "list-datasets":
+        datasets = load_datasets()
+        if args.json:
+            print(json.dumps(datasets, indent=2, ensure_ascii=False))
+            return
+        for d in datasets:
+            provers = ",".join(d.get("provers", []))
+            status = " [EXCLUDED]" if d.get("status") == "excluded" else ""
+            print(
+                f"{d['name']:<24} [{provers:<34}] {d.get('license', '?')}  {d.get('size_hint', '')}{status}"
+            )
+
+    elif args.command == "clean":
+        dataset_entry = get_dataset(args.dataset)
+        options = {
+            "require_proof": args.require_proof,
+            "min_statement_len": args.min_statement_len,
+            "allowed_provers": _split(args.allowed_provers),
+            "ascii_only": args.ascii_only,
+            "dedup_key": _split(args.dedup_key),
+            "on_error": args.on_error,
+        }
+        stage_names = [s for s in args.stages.split(",") if s.strip()]
+        stats = pipeline.clean(dataset_entry, args.raw, args.out, stage_names, options)
+        print(json.dumps(stats, indent=2, ensure_ascii=False))
+
+    elif args.command == "validate-file":
+        stats = pipeline.validate_file(args.file)
+        print(json.dumps(stats, indent=2, ensure_ascii=False))

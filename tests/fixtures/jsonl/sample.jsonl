@@ -1,0 +1,5 @@
+{"id": "a1", "stmt": "theorem t1 : 1 + 1 = 2", "proof": "by simp", "name": "t1"}
+{"id": "a2", "stmt": "theorem t2 : 2 + 2 = 4", "proof": "by norm_num", "name": "t2"}
+{"id": "a1", "stmt": "theorem t1 : 1 + 1 = 2", "proof": "by simp", "name": "t1"}
+{"id": "a3", "stmt": "theorem t3 : 3 + 3 = 6", "proof": "", "name": "t3"}
+{"id": "a4", "stmt": "x", "proof": "by refl", "name": "t4"}

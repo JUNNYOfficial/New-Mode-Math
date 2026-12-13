@@ -1,0 +1,161 @@
+{
+  "_comment": "Seed registry of existing formal theorem-proving datasets. Entries marked status=seed are a starting point to be verified/refined during the retrieval phase. field_map maps unified-schema fields (left) to raw JSON keys (right, dot-path supported) and is only used by the 'jsonl' adapter.",
+  "datasets": [
+    {
+      "name": "minif2f",
+      "description": "MiniF2F benchmark: 244 Olympiad-level statements (test+valid splits) translated to Lean / Metamath / Isabelle / HOL Light.",
+      "url": "https://github.com/openai/miniF2F",
+      "provers": ["lean3", "metamath", "isabelle", "hol-light"],
+      "format": "source",
+      "adapter": "minif2f",
+      "license": "split-by-prover: Metamath=MIT, Lean/Isabelle=Apache-2.0, HOL Light=BSD-2-Clause (FreeBSD)",
+      "size_hint": "244 statements (x2 splits); HOL Light 165",
+      "status": "verified",
+      "notes": "Archived repo; v1 frozen 2021-08 lives in branch 'v1'. No unified JSON and no top-level LICENSE (GitHub license=null): statements are native source per prover (lean/src/{valid,test}.lean, metamath/, isabelle/, hollight/); licenses are per-folder. Informal statements embedded as comments. Metamath part parseable by built-in metamath adapter; Lean/Isabelle/HOL need source adapters. Lean4/Coq translations exist only in separate community repos, not here."
+    },
+    {
+      "name": "mathlib4",
+      "description": "Lean 4 mathematical library (leanprover-community/mathlib4); canonical source of formalized mathematics in Lean.",
+      "url": "https://github.com/leanprover-community/mathlib4",
+      "provers": ["lean4"],
+      "format": "source",
+      "adapter": "lean",
+      "license": "Apache-2.0",
+      "size_hint": ">100k theorems",
+      "status": "verified",
+      "notes": "Format: Lean 4 .lean source files under Mathlib/. Fields to extract: theorem/lemma/example declarations (statement + proof). LICENSE is Apache-2.0; some individual files carry other licenses from third-party imports (SPDX tooling reports an aggregate like Apache-2.0 AND MIT AND ISC AND BSD-3-Clause AND CC-BY-4.0 AND ...). Extract via LeanDojo-style tooling or a Lean parser."
+    },
+    {
+      "name": "leandojo",
+      "description": "LeanDojo: extracts proof states/tactics/premises from Lean repos; benchmark = theorems+proofs from mathlib (Lean3) and mathlib4 (Lean4).",
+      "url": "https://github.com/lean-dojo/LeanDojo",
+      "provers": ["lean3", "lean4"],
+      "format": "extract",
+      "adapter": "leandojo",
+      "license": "MIT (code); data follows mathlib/mathlib4 = Apache-2.0",
+      "size_hint": "~98k theorems / ~3M tactic steps (benchmark)",
+      "status": "verified",
+      "notes": "Original LeanDojo repo is deprecated -> use LeanDojo-v2. Extraction emits *.ast.json + *.trace.xml per .lean file (TracedTheorem: file_path/full_name/start/end/theorem_statement; TracedTactic: state_before/state_after/tactic/annotated_tactic/premises). Benchmark data on Zenodo: doi 10.5281/zenodo.8016385 (mathlib), 10.5281/zenodo.8040109 (mathlib4)."
+    },
+    {
+      "name": "pisa",
+      "description": "Portal to ISAbelle (PISA): Isabelle proof-step corpus mined from Isabelle/HOL standard library and the Archive of Formal Proofs (AFP).",
+      "url": "https://github.com/albertqjiang/Portal-to-ISAbelle",
+      "provers": ["isabelle"],
+      "format": "extract",
+      "adapter": "pisa",
+      "license": "BSD-3-Clause (repo); data derived from Isabelle/HOL + AFP (BSD-3-Clause)",
+      "size_hint": "~2.49M datapoints",
+      "status": "verified",
+      "notes": "Extraction is via Scala/PISA servers; pre-extracted afp_extractions at archive.org (afp_extractions.tar.gz). prepare_episodic_transitions.py produces state-only / proof-only / proof-and-state transition pairs (S-expression goals + tactic strings). state-only = 8.1GB."
+    },
+    {
+      "name": "coqgym",
+      "description": "(EXCLUDED) CoqGym: 71k human-written Coq proofs from 123 projects. Rejected for licensing.",
+      "url": "https://github.com/princeton-vl/CoqGym",
+      "provers": ["coq"],
+      "format": "json",
+      "adapter": null,
+      "license": "repo code LGPL-2.1; dataset CC-BY-2.0 (incompatible with bundled third-party Coq source)",
+      "size_hint": "~71k proofs / 123 projects",
+      "status": "excluded",
+      "notes": "EXCLUDED: bundles 123 third-party Coq projects under mixed licenses; dataset license is incompatible with the bundled source and the issue is unresolved (arxiv 2403.12627 §3). Use coq-facts-props-proofs or mathcomp instead."
+    },
+    {
+      "name": "coq-facts-props-proofs",
+      "description": "License-audited Coq dataset: propositions+proofs, facts (definitions/notations), and per-row license metadata, from >10k .v files.",
+      "url": "https://huggingface.co/datasets/florath/coq-facts-props-proofs-gen0-v1",
+      "provers": ["coq"],
+      "format": "parquet",
+      "adapter": "coq-facts-props-proofs",
+      "license": "per-row (audited open-source only; redistributable licenses; includes original license files)",
+      "size_hint": ">10k Coq source files",
+      "status": "verified",
+      "notes": "3 parquet tables: info.parquet (license/repo metadata), facts.parquet (definitions/notations), props-proof.parquet (theorems/lemmas + proofs). Only repos under redistributable open-source licenses included. Paper: arxiv 2403.12627 (CC BY 4.0). Needs a parquet reader adapter."
+    },
+    {
+      "name": "mathcomp",
+      "description": "Mathematical Components: SSReflect formalized mathematics library for Coq (Four Color Theorem lineage; used for Feit-Thompson).",
+      "url": "https://github.com/math-comp/math-comp",
+      "provers": ["coq"],
+      "format": "source",
+      "adapter": "coq",
+      "license": "CeCILL-B",
+      "size_hint": "large formal math library",
+      "status": "verified",
+      "notes": "Single clean license (CeCILL-B Free Software License; GitHub shows NOASSERTION). .v source files; needs Coq/SSReflect extraction for theorem statements + proofs."
+    },
+    {
+      "name": "holist",
+      "description": "HOList (DeepMath): HOL Light theorem corpus (core/complex/flyspeck) + tactics for learning-to-prove.",
+      "url": "https://github.com/tensorflow/deepmath",
+      "provers": ["hol-light"],
+      "format": "tfrecord",
+      "adapter": "hol-light",
+      "license": "Apache-2.0 (code); data derived from HOL Light (BSD-2-Clause)",
+      "size_hint": "~29k theorems",
+      "status": "verified",
+      "notes": "Original google-research/deepmath removed (404); surviving mirror tensorflow/deepmath is archived + Apache-2.0. Data (core/complex/flyspeck) derived from HOL Light (BSD-2-Clause). TFRecord format; adapter=hol-light is a placeholder."
+    },
+    {
+      "name": "holstep",
+      "description": "HolStep: ~2M single-step (statement, goal, tactic) triples in HOL Light.",
+      "url": "https://arxiv.org/abs/1703.00426",
+      "provers": ["hol-light"],
+      "format": "tfrecord",
+      "adapter": "hol-light",
+      "license": "BSD (per paper arxiv 1703.00426)",
+      "size_hint": "~2M examples",
+      "status": "verified",
+      "notes": "google-research-datasets/HolStep removed (404). Paper states dataset released under BSD license. Derived from HOL Light (BSD-2-Clause). TFRecord format."
+    },
+    {
+      "name": "setmm",
+      "description": "Metamath Proof Explorer set.mm: the largest formalized mathematics database (ZFC), public domain.",
+      "url": "https://github.com/metamath/set.mm",
+      "provers": ["metamath"],
+      "format": "mm",
+      "adapter": "metamath",
+      "license": "CC0-1.0 (public domain)",
+      "size_hint": "~40k theorems",
+      "status": "verified",
+      "notes": "CC0/public domain confirmed (metamath.org/copyright.html). Exception: peano.mm (a different database) is GPL, not set.mm. Directly parseable by built-in metamath adapter. Branch: develop."
+    },
+    {
+      "name": "afp",
+      "description": "Archive of Formal Proofs: curated Isabelle entries covering mathematics/CS topics.",
+      "url": "https://www.isa-afp.org/",
+      "provers": ["isabelle"],
+      "format": "source",
+      "adapter": "isabelle",
+      "license": "BSD-style or LGPL (per entry; most BSD-3-Clause)",
+      "size_hint": "thousands of entries",
+      "status": "verified",
+      "notes": "Per-entry license (BSD-style or LGPL), authors retain copyright; no bundling-incompatibility issue (both redistributable). adapter=isabelle is a placeholder; extract .thy proof scripts."
+    },
+    {
+      "name": "proverbench",
+      "description": "ProverBench (DeepSeek-Prover-V2): 325 formalized Lean 4 problems (15 AIME 24-25 + 310 textbook).",
+      "url": "https://github.com/deepseek-ai/DeepSeek-Prover-V2",
+      "provers": ["lean4"],
+      "format": "lean",
+      "adapter": "proverbench",
+      "license": "code MIT; benchmark subject to DeepSeek Model License (use-case restrictions — FLAG)",
+      "size_hint": "325 problems",
+      "status": "verified",
+      "notes": "Correct source is DeepSeek-Prover-V2 (arxiv 2504.21801); earlier andersonlai1989/ProverBench entry was wrong (404). Lean 4 only. FLAG: code is MIT but DeepSeek Model License imposes use-case restrictions — review before using as training data."
+    },
+    {
+      "name": "proofnet",
+      "description": "ProofNet: autoformalization benchmark (natural-language statement+proof <-> Lean 3 formal statement), 371 undergrad problems.",
+      "url": "https://github.com/zhangir-azerbayev/ProofNet",
+      "provers": ["lean3"],
+      "format": "json",
+      "adapter": "proofnet",
+      "license": "MIT",
+      "size_hint": "371 problems",
+      "status": "verified",
+      "notes": "MIT confirmed. Lean 3 only (not Coq/Isabelle). Depends on mathlib (Apache-2.0) but benchmark statements are original MIT. Revised/corrected fork 'ProofNet#' also MIT (arxiv 2406.07222). Useful for statement_nl alignment."
+    }
+  ]
+}

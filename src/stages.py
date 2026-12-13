@@ -1,0 +1,118 @@
+"""Cleaning stages.
+
+Each stage is a generator over unified-schema records. They are registered in
+STAGE_ORDER and dispatched by run_stage, so new stages can be added by writing
+a function and adding its name to the dispatch table.
+"""
+
+from __future__ import annotations
+
+import hashlib
+from typing import Callable, Iterator
+
+from . import schema as schema_mod
+
+STAGE_ORDER = ("normalize", "dedup", "filter", "validate")
+
+
+def _canonical(record: dict, fields: list[str]) -> str:
+    return "\n".join(f"{f}={record.get(f) or ''}" for f in fields)
+
+
+def _hash(record: dict, fields: list[str]) -> str:
+    return hashlib.sha256(_canonical(record, fields).encode("utf-8")).hexdigest()
+
+
+def _make_id(record: dict) -> str:
+    digest = _hash(record, ("prover", "statement", "proof"))[:12]
+    return f"{record.get('dataset', 'unknown')}-{record.get('prover', 'unknown')}-{digest}"
+
+
+def normalize(records: Iterator[dict], stats: dict, options: dict | None = None) -> Iterator[dict]:
+    for record in records:
+        out = dict(record)
+        for key in ("statement", "proof", "theorem_name", "statement_nl"):
+            if isinstance(out.get(key), str):
+                out[key] = out[key].strip()
+        out.setdefault("imports", [])
+        if not out.get("id"):
+            out["id"] = _make_id(out)
+        yield out
+
+
+def dedup(records: Iterator[dict], stats: dict, options: dict | None = None) -> Iterator[dict]:
+    options = options or {}
+    keys = options.get("dedup_key") or ["prover", "statement", "proof"]
+    seen: set[str] = set()
+    dropped = 0
+    for record in records:
+        digest = _hash(record, list(keys))
+        if digest in seen:
+            dropped += 1
+            continue
+        seen.add(digest)
+        yield record
+    stats["dedup.dropped"] = dropped
+
+
+def filter_records(records: Iterator[dict], stats: dict, options: dict | None = None) -> Iterator[dict]:
+    options = options or {}
+    require_proof = options.get("require_proof", True)
+    min_statement_len = options.get("min_statement_len", 0)
+    allowed_provers = options.get("allowed_provers")
+    ascii_only = options.get("ascii_only", False)
+
+    dropped = 0
+    for record in records:
+        statement = record.get("statement")
+        if not statement or len(statement) < min_statement_len:
+            dropped += 1
+            continue
+        if require_proof and not record.get("proof"):
+            dropped += 1
+            continue
+        if allowed_provers and record.get("prover") not in allowed_provers:
+            dropped += 1
+            continue
+        if ascii_only and not all(ord(ch) < 128 for ch in statement):
+            dropped += 1
+            continue
+        yield record
+    stats["filter.dropped"] = dropped
+
+
+def validate_records(records: Iterator[dict], stats: dict, options: dict | None = None) -> Iterator[dict]:
+    options = options or {}
+    on_error = options.get("on_error", "warn")
+    ok = 0
+    invalid = 0
+    for record in records:
+        errors = schema_mod.validate_record(record)
+        if errors:
+            invalid += 1
+            message = f"invalid record {record.get('id')!r}: {'; '.join(errors)}"
+            if on_error == "raise":
+                raise ValueError(message)
+            if on_error == "warn":
+                print(f"WARN {message}")
+            continue
+        ok += 1
+        yield record
+    stats["validate.ok"] = ok
+    stats["validate.invalid"] = invalid
+
+
+_STAGES: dict[str, Callable] = {
+    "normalize": normalize,
+    "dedup": dedup,
+    "filter": filter_records,
+    "validate": validate_records,
+}
+
+
+def run_stage(name: str, records: Iterator[dict], stats: dict, options: dict | None = None) -> Iterator[dict]:
+    try:
+        stage = _STAGES[name]
+    except KeyError:
+        raise ValueError(f"unknown stage {name!r} (available: {list(_STAGES)})") from None
+    return stage(records, stats, options)

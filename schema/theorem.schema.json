@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.org/formal-theorem.schema.json",
+  "title": "FormalTheorem",
+  "description": "Unified schema for a single formal theorem-proving record across Lean/Coq/Isabelle/Metamath/HOL.",
+  "type": "object",
+  "required": ["id", "prover", "statement", "dataset"],
+  "additionalProperties": true,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Stable unique id, typically <dataset>-<prover>-<hash>."
+    },
+    "prover": {
+      "type": "string",
+      "enum": ["lean3", "lean4", "coq", "isabelle", "metamath", "hol-light", "hol4", "other"],
+      "description": "Formal system / interactive theorem prover."
+    },
+    "dataset": {
+      "type": "string",
+      "description": "Source dataset / corpus name as registered in configs/datasets.json."
+    },
+    "theorem_name": {
+      "type": "string",
+      "description": "Original theorem/lemma/assertion label."
+    },
+    "statement": {
+      "type": "string",
+      "description": "The formal statement (type/goal) to be proved."
+    },
+    "statement_nl": {
+      "type": "string",
+      "description": "Optional natural-language rendering of the statement."
+    },
+    "proof": {
+      "type": ["string", "null"],
+      "description": "Proof script or proof term. Null for axioms or statement-only benchmarks."
+    },
+    "proof_steps": {
+      "type": "array",
+      "description": "Optional fine-grained tactic/step decomposition.",
+      "items": {
+        "type": "object"
+      }
+    },
+    "imports": {
+      "type": "array",
+      "description": "Imports / dependencies required to compile the statement.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source": {
+      "type": "object",
+      "description": "Provenance: repo, file path, line, commit, etc."
+    },
+    "license": {
+      "type": "string",
+      "description": "License of the source corpus (for downstream filtering)."
+    },
+    "assertion_type": {
+      "type": "string",
+      "description": "Optional classifier, e.g. theorem, lemma, axiom, corollary, example."
+    },
+    "raw": {
+      "type": "object",
+      "description": "Optional raw source record preserved verbatim for traceability."
+    }
+  }
+}
