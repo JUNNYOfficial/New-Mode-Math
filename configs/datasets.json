@@ -3,33 +3,27 @@
   "datasets": [
     {
       "name": "minif2f",
-      "description": "MiniF2F benchmark: 488 Olympiad-level problems with formal statements across multiple provers. Statement-only (no proofs) in most splits.",
+      "description": "MiniF2F benchmark: 244 Olympiad-level statements (test+valid splits) translated to Lean / Metamath / Isabelle / HOL Light.",
       "url": "https://github.com/openai/miniF2F",
-      "provers": ["lean3", "lean4", "isabelle", "hol-light", "metamath", "coq"],
-      "format": "jsonl",
-      "adapter": "jsonl",
-      "field_map": {
-        "id": "id",
-        "statement": "formal_statement",
-        "statement_nl": "informal_statement",
-        "source": "source"
-      },
-      "license": "MIT",
-      "size_hint": "~488 problems",
-      "status": "seed",
-      "notes": "No proofs in the statement-only split; use require_proof=false."
+      "provers": ["lean3", "metamath", "isabelle", "hol-light"],
+      "format": "source",
+      "adapter": "minif2f",
+      "license": "split-by-prover: Metamath=MIT, Lean/Isabelle=Apache-2.0, HOL Light=BSD-2-Clause (FreeBSD)",
+      "size_hint": "244 statements (x2 splits); HOL Light 165",
+      "status": "verified",
+      "notes": "Archived repo; v1 frozen 2021-08 lives in branch 'v1'. No unified JSON and no top-level LICENSE (GitHub license=null): statements are native source per prover (lean/src/{valid,test}.lean, metamath/, isabelle/, hollight/); licenses are per-folder. Informal statements embedded as comments. Metamath part parseable by built-in metamath adapter; Lean/Isabelle/HOL need source adapters. Lean4/Coq translations exist only in separate community repos, not here."
     },
     {
       "name": "mathlib4",
-      "description": "Lean 4 mathematical library (leanprover-community/mathlib4); the canonical source of formalized mathematics in Lean.",
+      "description": "Lean 4 mathematical library (leanprover-community/mathlib4); canonical source of formalized mathematics in Lean.",
       "url": "https://github.com/leanprover-community/mathlib4",
       "provers": ["lean4"],
       "format": "source",
       "adapter": "lean",
       "license": "Apache-2.0",
       "size_hint": ">100k theorems",
-      "status": "seed",
-      "notes": "adapter=lean is a placeholder; extract via LeanDojo-style tooling or a Lean parser."
+      "status": "verified",
+      "notes": "Format: Lean 4 .lean source files under Mathlib/. Fields to extract: theorem/lemma/example declarations (statement + proof). LICENSE is Apache-2.0; some individual files carry other licenses from third-party imports (SPDX tooling reports an aggregate like Apache-2.0 AND MIT AND ISC AND BSD-3-Clause AND CC-BY-4.0 AND ...). Extract via LeanDojo-style tooling or a Lean parser."
     },
     {
       "name": "leandojo",
