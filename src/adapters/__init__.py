@@ -7,8 +7,9 @@ from .isabelle import IsabelleAdapter
 from .jsonl import JsonlAdapter
 from .lean import LeanAdapter
 from .metamath import MetamathAdapter
+from .pisa import PisaAdapter
 
-__all__ = ["Adapter", "CoqAdapter", "CoqFactsPropsProofsAdapter", "IsabelleAdapter", "JsonlAdapter", "LeanAdapter", "MetamathAdapter", "get_adapter"]
+__all__ = ["Adapter", "CoqAdapter", "CoqFactsPropsProofsAdapter", "IsabelleAdapter", "JsonlAdapter", "LeanAdapter", "MetamathAdapter", "PisaAdapter", "get_adapter"]
 
 
 def get_adapter(dataset_entry: dict, name: str | None = None) -> Adapter:
@@ -23,6 +24,8 @@ def get_adapter(dataset_entry: dict, name: str | None = None) -> Adapter:
         return CoqFactsPropsProofsAdapter(dataset_entry)
     if name == "isabelle":
         return IsabelleAdapter(dataset_entry)
+    if name == "pisa":
+        return PisaAdapter(dataset_entry)
     if name == "metamath":
         return MetamathAdapter(dataset_entry["name"])
     raise ValueError(

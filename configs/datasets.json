@@ -47,7 +47,7 @@
       "license": "BSD-3-Clause (repo); data derived from Isabelle/HOL + AFP (BSD-3-Clause)",
       "size_hint": "~2.49M datapoints",
       "status": "verified",
-      "notes": "Extraction is via Scala/PISA servers; pre-extracted afp_extractions at archive.org (afp_extractions.tar.gz, ~8GB). prepare_episodic_transitions.py produces state-only / proof-only / proof-and-state transition pairs (S-expression goals + tactic strings). adapter=pisa 待实现（需下载数据样本确定格式）。"
+      "notes": "Extraction is via Scala/PISA servers; pre-extracted afp_extractions at archive.org (afp_extractions.tar.gz, ~8GB). prepare_episodic_transitions.py produces state-only / proof-only / proof-and-state transition pairs. adapter=pisa 已实现：解析 translations 的 [state, action, proof_level] 重建 theorem-level 记录（statement + proof + proof_steps）。"
     },
     {
       "name": "coqgym",

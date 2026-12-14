@@ -12,6 +12,7 @@ from src import stages
 from src.adapters.isabelle import IsabelleAdapter
 from src.adapters.jsonl import JsonlAdapter
 from src.adapters.metamath import MetamathAdapter
+from src.adapters.pisa import PisaAdapter
 
 FIXTURES = ROOT / "tests" / "fixtures"
 
@@ -135,6 +136,21 @@ class TestIsabelleAdapter(unittest.TestCase):
 
         no_proof = next(r for r in records if r["theorem_name"] == "no_proof")
         self.assertIn("sorry", no_proof["proof"])
+
+
+class TestPisaAdapter(unittest.TestCase):
+    def test_reconstructs_theorems(self):
+        adapter = PisaAdapter({"name": "pisa", "provers": ["isabelle"]})
+        records = list(adapter.iter_records(FIXTURES / "pisa" / "sample.json"))
+        self.assertEqual(len(records), 2)
+
+        foo = next(r for r in records if r["theorem_name"] == "foo")
+        self.assertEqual(foo["statement"], 'lemma foo: "A"')
+        self.assertEqual(foo["proof"], "apply auto done")
+        self.assertEqual(len(foo["proof_steps"]), 2)
+
+        bar = next(r for r in records if r["theorem_name"] == "bar")
+        self.assertEqual(bar["proof"], "by simp")
 
 
 if __name__ == "__main__":

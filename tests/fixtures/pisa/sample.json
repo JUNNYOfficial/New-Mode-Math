@@ -1,0 +1,12 @@
+{
+  "problem_names": ["lemma foo: \"A\"", "theorem bar: \"B\""],
+  "translations": [
+    ["init", "lemma foo: \"A\"", 0, "NA"],
+    ["s1", "apply auto", 0, "NA"],
+    ["s2", "done", 0, "NA"],
+    ["init2", "theorem bar: \"B\"", 0, "NA"],
+    ["s3", "by simp", 0, "NA"]
+  ],
+  "theory_file_path": "Test.thy",
+  "working_directory": "/tmp"
+}
