@@ -91,6 +91,26 @@ python -m unittest discover -s tests -t .
 2. 若格式不同（如 CoqGym、PISA、HOL Light 的 TFRecord），在 `src/adapters/` 新增一个 `Adapter` 子类，并在 `get_adapter` 中注册。
 3. 在 `src/stages.py` 新增清洗阶段函数，并加入 `_STAGES` 分发表即可被 `--stages` 调用。
 
+## 上传到 Hugging Face
+
+清洗产物在 `data/processed/`（gitignore）。用 `scripts/upload_to_hf.py` 将其发布到
+Hugging Face 数据集仓库，只依赖 `huggingface_hub`：
+
+```bash
+pip install huggingface_hub
+
+# 用 HF_TOKEN 环境变量，或先 huggingface-cli login 缓存 token
+HF_TOKEN=hf_xxx python scripts/upload_to_hf.py --repo-id your-org/theorem-corpus
+
+# 私有仓库 / 指定目录 / 不自动生成数据集卡片
+python scripts/upload_to_hf.py --repo-id your-org/theorem-corpus --dir data/processed --private
+python scripts/upload_to_hf.py --repo-id your-org/theorem-corpus --no-readme
+```
+
+脚本会自动创建 dataset 仓库、按 `configs/datasets.json` 推导许可证与 prover 生成
+数据集卡片（README.md），然后上传目录内全部数据文件。token 读取顺序：
+`--token` → `HF_TOKEN` 环境变量 → `huggingface-cli login` 缓存。
+
 ## 后续路线
 
 - 完成「检索」阶段：核对注册表各条目的 URL、许可证、规模与字段，补充遗漏数据集。
