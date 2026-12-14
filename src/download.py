@@ -24,7 +24,14 @@ SKIP = {
     "holstep": "repo removed (404)",
     "afp": "no direct git URL configured",
     "pisa": "large archive.org tarball; download manually",
-    "coq-facts-props-proofs": "HuggingFace parquet; use huggingface-cli",
+}
+
+# HuggingFace parquet datasets (downloaded via hf-mirror).
+HF_PARQUET = {
+    "coq-facts-props-proofs": {
+        "repo": "florath/coq-facts-props-proofs-gen0-v1",
+        "files": ["facts", "info", "props-proofs"],
+    },
 }
 
 
@@ -43,6 +50,20 @@ def download_one(dataset: dict, raw_root: Path) -> tuple[str, str]:
             return "skip", "already present"
         subprocess.run(["curl", "-fsSL", "-o", str(target), spec["url"]], check=True)
         return "ok", f"file -> {target.name}"
+
+    if name in HF_PARQUET:
+        spec = HF_PARQUET[name]
+        base = f"https://hf-mirror.com/datasets/{spec['repo']}/resolve/main/data"
+        data_dir = dest / "data"
+        data_dir.mkdir(parents=True, exist_ok=True)
+        for fname in spec["files"]:
+            target = data_dir / f"{fname}.parquet"
+            if target.exists():
+                continue
+            subprocess.run(
+                ["curl", "-fsSL", "-o", str(target), f"{base}/{fname}.parquet"], check=True
+            )
+        return "ok", "hf parquet"
 
     url = dataset.get("url", "")
     if "github.com" in url or url.endswith(".git"):

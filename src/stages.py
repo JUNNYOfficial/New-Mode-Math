@@ -59,7 +59,10 @@ def enrich(records: Iterator[dict], stats: dict, options: dict | None = None) ->
 
 def dedup(records: Iterator[dict], stats: dict, options: dict | None = None) -> Iterator[dict]:
     options = options or {}
-    keys = options.get("dedup_key") or ["prover", "statement", "proof"]
+    mode = options.get("dedup_mode", "exact")
+    keys = options.get("dedup_key")
+    if keys is None:
+        keys = ["prover", "statement"] if mode == "statement" else ["prover", "statement", "proof"]
     seen: set[str] = set()
     dropped = 0
     for record in records:

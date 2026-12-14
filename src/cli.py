@@ -52,6 +52,13 @@ def build_parser() -> argparse.ArgumentParser:
     clean.add_argument("--ascii-only", action="store_true", help="drop non-ASCII statements")
     clean.add_argument("--dedup-key", help="comma-separated fields used for exact dedup")
     clean.add_argument(
+        "--dedup-mode",
+        choices=["exact", "statement"],
+        default="exact",
+        help="exact (default) dedups on prover+statement+proof; statement dedups on prover+statement",
+    )
+    clean.add_argument("--shard-lines", type=int, default=None, help="split output into shards of N records")
+    clean.add_argument(
         "--on-error",
         choices=["warn", "drop", "raise"],
         default="warn",
@@ -98,11 +105,18 @@ def main(argv: list[str] | None = None) -> None:
             "max_steps": args.max_steps,
             "ascii_only": args.ascii_only,
             "dedup_key": _split(args.dedup_key),
+            "dedup_mode": args.dedup_mode,
             "on_error": args.on_error,
         }
         stage_names = [s for s in args.stages.split(",") if s.strip()]
         stats = pipeline.clean(
-            dataset_entry, args.raw, args.out, stage_names, options, adapter_name=args.adapter
+            dataset_entry,
+            args.raw,
+            args.out,
+            stage_names,
+            options,
+            adapter_name=args.adapter,
+            shard_lines=args.shard_lines,
         )
         print(json.dumps(stats, indent=2, ensure_ascii=False))
 
