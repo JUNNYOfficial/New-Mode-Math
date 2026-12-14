@@ -8,8 +8,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src import pipeline
+from src import stages
+from src.adapters.isabelle import IsabelleAdapter
 from src.adapters.jsonl import JsonlAdapter
 from src.adapters.metamath import MetamathAdapter
+from src.adapters.pisa import PisaAdapter
 
 FIXTURES = ROOT / "tests" / "fixtures"
 
@@ -85,6 +88,69 @@ class TestPipeline(unittest.TestCase):
             self.assertEqual(stats["output.records"], 3)
             records = [json.loads(line) for line in out.read_text().splitlines()]
             self.assertTrue(all(r["prover"] == "metamath" for r in records))
+
+
+class TestFilterAndValidate(unittest.TestCase):
+    def test_filter_by_license_and_field(self):
+        records = [
+            {"id": "a", "prover": "coq", "dataset": "d", "statement": "s", "proof": "p",
+             "license": "MIT", "field": "algebra", "num_steps": 1},
+            {"id": "b", "prover": "coq", "dataset": "d", "statement": "s", "proof": "p",
+             "license": "GPL-3.0-only", "field": "algebra", "num_steps": 1},
+            {"id": "c", "prover": "coq", "dataset": "d", "statement": "s", "proof": "p",
+             "license": "MIT", "field": "topology", "num_steps": 1},
+        ]
+        out = list(stages.filter_records(
+            iter(records), {},
+            {"allowed_licenses": ["MIT"], "allowed_fields": ["algebra"], "require_proof": False},
+        ))
+        self.assertEqual([r["id"] for r in out], ["a"])
+
+    def test_validate_proof_stats_consistency(self):
+        base = {"id": "x", "prover": "metamath", "dataset": "d", "statement": "s",
+                "proof": "a b c", "imports": [], "field": "logic", "license": "CC0-1.0"}
+        good = {**base, "proof_len": 5, "num_steps": 3}
+        stats = {}
+        list(stages.validate_records(iter([good]), stats, {}))
+        self.assertEqual(stats["validate.invalid"], 0)
+
+        bad = {**base, "proof_len": 99, "num_steps": 3}
+        stats = {}
+        list(stages.validate_records(iter([bad]), stats, {}))
+        self.assertEqual(stats["validate.invalid"], 1)
+
+
+class TestIsabelleAdapter(unittest.TestCase):
+    def test_extracts_declarations(self):
+        adapter = IsabelleAdapter({"name": "afp", "provers": ["isabelle"]})
+        records = list(adapter.iter_records(FIXTURES / "isabelle" / "sample.thy"))
+        names = {r["theorem_name"] for r in records}
+        self.assertEqual(names, {"id", "foo", "baz", "no_proof"})
+
+        lemma = next(r for r in records if r["theorem_name"] == "id")
+        self.assertEqual(lemma["proof"], "blast")
+        self.assertEqual(lemma["assertion_type"], "lemma")
+
+        corollary = next(r for r in records if r["theorem_name"] == "baz")
+        self.assertIn("show", corollary["proof"])
+
+        no_proof = next(r for r in records if r["theorem_name"] == "no_proof")
+        self.assertIn("sorry", no_proof["proof"])
+
+
+class TestPisaAdapter(unittest.TestCase):
+    def test_reconstructs_theorems(self):
+        adapter = PisaAdapter({"name": "pisa", "provers": ["isabelle"]})
+        records = list(adapter.iter_records(FIXTURES / "pisa" / "sample.json"))
+        self.assertEqual(len(records), 2)
+
+        foo = next(r for r in records if r["theorem_name"] == "foo")
+        self.assertEqual(foo["statement"], 'lemma foo: "A"')
+        self.assertEqual(foo["proof"], "apply auto done")
+        self.assertEqual(len(foo["proof_steps"]), 2)
+
+        bar = next(r for r in records if r["theorem_name"] == "bar")
+        self.assertEqual(bar["proof"], "by simp")
 
 
 if __name__ == "__main__":

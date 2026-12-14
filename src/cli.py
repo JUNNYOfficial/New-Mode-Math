@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 
+from . import download as download_module
 from . import pipeline
 from . import stages
 from .registry import get_dataset, load_datasets
@@ -30,6 +31,7 @@ def build_parser() -> argparse.ArgumentParser:
     clean.add_argument("--dataset", required=True, help="dataset name from configs/datasets.json")
     clean.add_argument("--raw", required=True, help="path to raw source file/dir")
     clean.add_argument("--out", required=True, help="output JSONL path")
+    clean.add_argument("--adapter", default=None, help="override the registry adapter")
     clean.add_argument(
         "--stages",
         default=",".join(stages.STAGE_ORDER),
@@ -43,8 +45,19 @@ def build_parser() -> argparse.ArgumentParser:
     )
     clean.add_argument("--min-statement-len", type=int, default=0, help="drop short statements")
     clean.add_argument("--allowed-provers", help="comma-separated provers to keep")
+    clean.add_argument("--license", dest="allowed_licenses", help="comma-separated licenses to keep")
+    clean.add_argument("--field", dest="allowed_fields", help="comma-separated math fields to keep")
+    clean.add_argument("--min-steps", type=int, default=None, help="drop records with fewer proof steps")
+    clean.add_argument("--max-steps", type=int, default=None, help="drop records with more proof steps")
     clean.add_argument("--ascii-only", action="store_true", help="drop non-ASCII statements")
     clean.add_argument("--dedup-key", help="comma-separated fields used for exact dedup")
+    clean.add_argument(
+        "--dedup-mode",
+        choices=["exact", "statement"],
+        default="exact",
+        help="exact (default) dedups on prover+statement+proof; statement dedups on prover+statement",
+    )
+    clean.add_argument("--shard-lines", type=int, default=None, help="split output into shards of N records")
     clean.add_argument(
         "--on-error",
         choices=["warn", "drop", "raise"],
@@ -54,6 +67,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     validate = sub.add_parser("validate-file", help="validate an existing JSONL output")
     validate.add_argument("--file", required=True, help="JSONL file to validate")
+
+    dl = sub.add_parser("download", help="download raw datasets into data/raw/")
+    dl.add_argument("--dataset", action="append", dest="datasets", help="dataset name (repeatable)")
+    dl.add_argument("--raw-root", default="data/raw", help="destination root")
+
+    sub.add_parser("stats", help="generate data/stats.json from cleaned data")
+    sub.add_parser("export-hf", help="export cleaned data to HuggingFace parquet")
 
     return parser
 
@@ -79,13 +99,41 @@ def main(argv: list[str] | None = None) -> None:
             "require_proof": args.require_proof,
             "min_statement_len": args.min_statement_len,
             "allowed_provers": _split(args.allowed_provers),
+            "allowed_licenses": _split(args.allowed_licenses),
+            "allowed_fields": _split(args.allowed_fields),
+            "min_steps": args.min_steps,
+            "max_steps": args.max_steps,
             "ascii_only": args.ascii_only,
             "dedup_key": _split(args.dedup_key),
+            "dedup_mode": args.dedup_mode,
             "on_error": args.on_error,
         }
         stage_names = [s for s in args.stages.split(",") if s.strip()]
-        stats = pipeline.clean(dataset_entry, args.raw, args.out, stage_names, options)
+        stats = pipeline.clean(
+            dataset_entry,
+            args.raw,
+            args.out,
+            stage_names,
+            options,
+            adapter_name=args.adapter,
+            shard_lines=args.shard_lines,
+        )
         print(json.dumps(stats, indent=2, ensure_ascii=False))
+
+    elif args.command == "download":
+        results = download_module.download(args.datasets, args.raw_root)
+        for name, result in results.items():
+            print(f"{name:<24} {result['status']:<6} {result['detail']}")
+
+    elif args.command == "stats":
+        from . import stats as stats_module
+
+        stats_module.main()
+
+    elif args.command == "export-hf":
+        from . import export_hf as export_module
+
+        export_module.main()
 
     elif args.command == "validate-file":
         stats = pipeline.validate_file(args.file)

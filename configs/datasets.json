@@ -47,7 +47,7 @@
       "license": "BSD-3-Clause (repo); data derived from Isabelle/HOL + AFP (BSD-3-Clause)",
       "size_hint": "~2.49M datapoints",
       "status": "verified",
-      "notes": "Extraction is via Scala/PISA servers; pre-extracted afp_extractions at archive.org (afp_extractions.tar.gz). prepare_episodic_transitions.py produces state-only / proof-only / proof-and-state transition pairs (S-expression goals + tactic strings). state-only = 8.1GB."
+      "notes": "Extraction is via Scala/PISA servers; pre-extracted afp_extractions at archive.org (afp_extractions.tar.gz, ~8GB). prepare_episodic_transitions.py produces state-only / proof-only / proof-and-state transition pairs. adapter=pisa 已实现：解析 translations 的 [state, action, proof_level] 重建 theorem-level 记录（statement + proof + proof_steps）。"
     },
     {
       "name": "coqgym",
@@ -131,7 +131,7 @@
       "license": "BSD-style or LGPL (per entry; most BSD-3-Clause)",
       "size_hint": "thousands of entries",
       "status": "verified",
-      "notes": "Per-entry license (BSD-style or LGPL), authors retain copyright; no bundling-incompatibility issue (both redistributable). adapter=isabelle is a placeholder; extract .thy proof scripts."
+      "notes": "Per-entry license (BSD-style or LGPL), authors retain copyright; no bundling-incompatibility issue (both redistributable). adapter=isabelle 已实现（解析 .thy 的 theorem/lemma/corollary/proposition + proof…qed）；download 命令走 afp-current.tar.gz。"
     },
     {
       "name": "proverbench",
@@ -150,12 +150,18 @@
       "description": "ProofNet: autoformalization benchmark (natural-language statement+proof <-> Lean 3 formal statement), 371 undergrad problems.",
       "url": "https://github.com/zhangir-azerbayev/ProofNet",
       "provers": ["lean3"],
-      "format": "json",
-      "adapter": "proofnet",
+      "format": "jsonl",
+      "adapter": "jsonl",
+      "field_map": {
+        "id": "id",
+        "statement": "formal_statement",
+        "statement_nl": "nl_statement",
+        "proof": "nl_proof"
+      },
       "license": "MIT",
       "size_hint": "371 problems",
       "status": "verified",
-      "notes": "MIT confirmed. Lean 3 only (not Coq/Isabelle). Depends on mathlib (Apache-2.0) but benchmark statements are original MIT. Revised/corrected fork 'ProofNet#' also MIT (arxiv 2406.07222). Useful for statement_nl alignment."
+      "notes": "MIT confirmed. Lean 3 only. Data = benchmark/{test,valid}.jsonl with fields id/formal_statement/nl_statement/nl_proof/src_header (proof is natural-language; autoformalization alignment). Revised fork 'ProofNet#' also MIT (arxiv 2406.07222)."
     }
   ]
 }

@@ -8,15 +8,24 @@ a function and adding its name to the dispatch table.
 from __future__ import annotations
 
 import hashlib
+import re
 from typing import Callable, Iterator
 
+from . import enrich as enrich_mod
 from . import schema as schema_mod
 
-STAGE_ORDER = ("normalize", "dedup", "filter", "validate")
+STAGE_ORDER = ("normalize", "enrich", "dedup", "filter", "validate")
+
+
+def _norm(value) -> str:
+    """Collapse whitespace so formatting-only differences dedupe."""
+    if isinstance(value, str):
+        return re.sub(r"\s+", " ", value).strip()
+    return value
 
 
 def _canonical(record: dict, fields: list[str]) -> str:
-    return "\n".join(f"{f}={record.get(f) or ''}" for f in fields)
+    return "\n".join(f"{f}={_norm(record.get(f) or '')}" for f in fields)
 
 
 def _hash(record: dict, fields: list[str]) -> str:
@@ -31,7 +40,10 @@ def _make_id(record: dict) -> str:
 def normalize(records: Iterator[dict], stats: dict, options: dict | None = None) -> Iterator[dict]:
     for record in records:
         out = dict(record)
-        for key in ("statement", "proof", "theorem_name", "statement_nl"):
+        for key in ("statement", "statement_nl"):
+            if isinstance(out.get(key), str):
+                out[key] = re.sub(r"\s+", " ", out[key]).strip()
+        for key in ("proof", "theorem_name"):
             if isinstance(out.get(key), str):
                 out[key] = out[key].strip()
         out.setdefault("imports", [])
@@ -40,9 +52,17 @@ def normalize(records: Iterator[dict], stats: dict, options: dict | None = None)
         yield out
 
 
+def enrich(records: Iterator[dict], stats: dict, options: dict | None = None) -> Iterator[dict]:
+    for record in records:
+        yield enrich_mod.enrich_record(record)
+
+
 def dedup(records: Iterator[dict], stats: dict, options: dict | None = None) -> Iterator[dict]:
     options = options or {}
-    keys = options.get("dedup_key") or ["prover", "statement", "proof"]
+    mode = options.get("dedup_mode", "exact")
+    keys = options.get("dedup_key")
+    if keys is None:
+        keys = ["prover", "statement"] if mode == "statement" else ["prover", "statement", "proof"]
     seen: set[str] = set()
     dropped = 0
     for record in records:
@@ -60,6 +80,10 @@ def filter_records(records: Iterator[dict], stats: dict, options: dict | None = 
     require_proof = options.get("require_proof", True)
     min_statement_len = options.get("min_statement_len", 0)
     allowed_provers = options.get("allowed_provers")
+    allowed_licenses = options.get("allowed_licenses")
+    allowed_fields = options.get("allowed_fields")
+    min_steps = options.get("min_steps")
+    max_steps = options.get("max_steps")
     ascii_only = options.get("ascii_only", False)
 
     dropped = 0
@@ -74,11 +98,47 @@ def filter_records(records: Iterator[dict], stats: dict, options: dict | None = 
         if allowed_provers and record.get("prover") not in allowed_provers:
             dropped += 1
             continue
+        if allowed_licenses and record.get("license") not in allowed_licenses:
+            dropped += 1
+            continue
+        if allowed_fields and record.get("field") not in allowed_fields:
+            dropped += 1
+            continue
+        steps = record.get("num_steps")
+        if min_steps is not None and steps is not None and steps < min_steps:
+            dropped += 1
+            continue
+        if max_steps is not None and steps is not None and steps > max_steps:
+            dropped += 1
+            continue
         if ascii_only and not all(ord(ch) < 128 for ch in statement):
             dropped += 1
             continue
         yield record
     stats["filter.dropped"] = dropped
+
+
+def _check_proof_stats(record: dict) -> list[str]:
+    """Verify proof_len / num_steps are consistent with the proof field."""
+    errors: list[str] = []
+    proof = record.get("proof")
+    if proof is None:
+        if record.get("proof_len") not in (0, None):
+            errors.append(f"proof_len={record.get('proof_len')!r} but proof is null")
+        return errors
+    if not isinstance(proof, str):
+        return errors
+
+    if record.get("proof_len") != len(proof):
+        errors.append(f"proof_len={record.get('proof_len')!r} != len(proof)={len(proof)}")
+
+    if record.get("prover") == "metamath":
+        expect = len(proof.split())
+    else:
+        expect = len([line for line in proof.splitlines() if line.strip()])
+    if record.get("num_steps") != expect:
+        errors.append(f"num_steps={record.get('num_steps')!r} != expected {expect}")
+    return errors
 
 
 def validate_records(records: Iterator[dict], stats: dict, options: dict | None = None) -> Iterator[dict]:
@@ -88,6 +148,7 @@ def validate_records(records: Iterator[dict], stats: dict, options: dict | None 
     invalid = 0
     for record in records:
         errors = schema_mod.validate_record(record)
+        errors += _check_proof_stats(record)
         if errors:
             invalid += 1
             message = f"invalid record {record.get('id')!r}: {'; '.join(errors)}"
@@ -104,6 +165,7 @@ def validate_records(records: Iterator[dict], stats: dict, options: dict | None 
 
 _STAGES: dict[str, Callable] = {
     "normalize": normalize,
+    "enrich": enrich,
     "dedup": dedup,
     "filter": filter_records,
     "validate": validate_records,

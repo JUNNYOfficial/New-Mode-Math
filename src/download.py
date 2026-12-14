@@ -1,0 +1,111 @@
+"""Download raw datasets into data/raw/ according to the registry."""
+
+from __future__ import annotations
+
+import subprocess
+from pathlib import Path
+
+from .registry import load_datasets
+
+DEFAULT_RAW = Path("data/raw")
+
+# Datasets pulled as a single file rather than a git clone.
+FILE_DOWNLOADS = {
+    "setmm": {
+        "url": "https://raw.githubusercontent.com/metamath/set.mm/develop/set.mm",
+        "file": "set.mm",
+    },
+}
+
+# Datasets we deliberately do not auto-download (with the reason).
+SKIP = {
+    "coqgym": "excluded (license incompatibility)",
+    "proverbench": "flagged (DeepSeek Model License use-case restrictions)",
+    "holstep": "repo removed (404)",
+    "pisa": "8GB archive.org tarball (https://archive.org/download/afp_extractions.tar/afp_extractions.tar.gz); download manually",
+}
+
+# Datasets pulled as a .tar.gz archive and extracted.
+TARBALL_DOWNLOADS = {
+    "afp": {
+        "url": "https://www.isa-afp.org/release/afp-current.tar.gz",
+    },
+}
+
+# HuggingFace parquet datasets (downloaded via hf-mirror).
+HF_PARQUET = {
+    "coq-facts-props-proofs": {
+        "repo": "florath/coq-facts-props-proofs-gen0-v1",
+        "files": ["facts", "info", "props-proofs"],
+    },
+}
+
+
+def download_one(dataset: dict, raw_root: Path) -> tuple[str, str]:
+    name = dataset["name"]
+    if name in SKIP:
+        return "skip", SKIP[name]
+
+    dest = raw_root / name
+    dest.mkdir(parents=True, exist_ok=True)
+
+    if name in FILE_DOWNLOADS:
+        spec = FILE_DOWNLOADS[name]
+        target = dest / spec["file"]
+        if target.exists():
+            return "skip", "already present"
+        subprocess.run(["curl", "-fsSL", "-o", str(target), spec["url"]], check=True)
+        return "ok", f"file -> {target.name}"
+
+    if name in HF_PARQUET:
+        spec = HF_PARQUET[name]
+        base = f"https://hf-mirror.com/datasets/{spec['repo']}/resolve/main/data"
+        data_dir = dest / "data"
+        data_dir.mkdir(parents=True, exist_ok=True)
+        for fname in spec["files"]:
+            target = data_dir / f"{fname}.parquet"
+            if target.exists():
+                continue
+            subprocess.run(
+                ["curl", "-fsSL", "-o", str(target), f"{base}/{fname}.parquet"], check=True
+            )
+        return "ok", "hf parquet"
+
+    if name in TARBALL_DOWNLOADS:
+        spec = TARBALL_DOWNLOADS[name]
+        marker = dest / ".extracted"
+        if marker.exists():
+            return "skip", "already present"
+        tarball = dest / "archive.tar.gz"
+        subprocess.run(["curl", "-fsSL", "-o", str(tarball), spec["url"]], check=True)
+        subprocess.run(["tar", "-xzf", str(tarball), "-C", str(dest)], check=True)
+        tarball.unlink(missing_ok=True)
+        marker.touch()
+        return "ok", "tar.gz extracted"
+
+    url = dataset.get("url", "")
+    if "github.com" in url or url.endswith(".git"):
+        if (dest / ".git").exists():
+            return "skip", "already present"
+        subprocess.run(["git", "clone", "--depth", "1", url, str(dest)], check=True)
+        return "ok", "git clone"
+
+    return "skip", f"no download strategy for {url}"
+
+
+def download(names: list[str] | None, raw_root: str | Path = DEFAULT_RAW) -> dict:
+    raw_root = Path(raw_root)
+    datasets = load_datasets()
+    if names:
+        requested = set(names)
+        datasets = [d for d in datasets if d["name"] in requested]
+
+    results: dict = {}
+    for dataset in datasets:
+        name = dataset["name"]
+        try:
+            status, detail = download_one(dataset, raw_root)
+        except Exception as exc:  # keep going on partial failures
+            status, detail = "error", str(exc)
+        results[name] = {"status": status, "detail": detail}
+    return results

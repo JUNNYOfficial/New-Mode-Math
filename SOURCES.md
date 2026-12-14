@@ -1,0 +1,88 @@
+# 数据来源与许可（SOURCES）
+
+本目录（`data/processed/`）中的清洗后数据来源于以下开源数据集。每条记录均带有 `license` 字段标明来源许可证。所有来源均为可再分发的开源许可证。
+
+## 清洗后数据
+
+| 数据集 | 记录数 | 许可证 | 来源 | 说明 |
+| --- | --- | --- | --- | --- |
+| mathlib4 | 183,731 | Apache-2.0 | <https://github.com/leanprover-community/mathlib4> | 从 `Mathlib/` 下 `.lean` 源码抽取 `theorem/lemma/example`（含 private/protected/nonrec），statement + proof。 |
+| setmm | 48,587 | CC0-1.0（公有领域） | <https://github.com/metamath/set.mm> | Metamath 可证定理 `$p`，压缩证明已解压为完整 label 序列。 |
+| minif2f | 489 | Apache-2.0（Lean 部分） | <https://github.com/openai/miniF2F> | 仅抽取 Lean 部分（`lean/src/*.lean`）；该部分是 statement 为主的基准，部分含真实证明。 |
+| proofnet | 369 | MIT | <https://github.com/zhangir-azerbayev/ProofNet> | 自然语言 ↔ Lean 3 形式化对齐（autoformalization），`proof` 为自然语言证明。 |
+| mathcomp | 16,054 | CeCILL-B | <https://github.com/math-comp/math-comp> | SSReflect 形式化数学库，从 `.v` 抽取 `Lemma/Theorem/Proposition/Corollary/Fact`（statement + `Proof…Qed`）。 |
+| coq-facts-props-proofs | 165,978 | 逐记录（SPDX） | <https://huggingface.co/datasets/florath/coq-facts-props-proofs-gen0-v1> | 许可审计过的 Coq 语料，读 `props-proofs.parquet`（statement+proof），每条记录 `license` 为上游仓库 SPDX id（MIT/LGPL/CECILL/BSD/Apache/MPL/GPL/UniMath 混合）。 |
+| afp | 283,056 | BSD-3-Clause 或 LGPL（逐条目） | <https://www.isa-afp.org/> | Archive of Formal Proofs，从 `.thy` 抽取 `theorem/lemma/corollary/proposition`（statement + `proof…qed`）。 |
+
+> miniF2F 的完整许可证是**按 prover 拆分**的（Metamath=MIT、Lean/Isabelle=Apache-2.0、HOL Light=BSD-2-Clause）；本仓库只包含其 Lean 部分，故标注为 Apache-2.0。
+>
+> coq-facts-props-proofs 是**逐记录混合许可**：数据集本身不采用单一许可，每条记录按上游仓库标注 SPDX id（如 MIT / LGPL / GPL / CECILL）。用于训练前建议按 `license` 字段过滤（例如只保留宽松许可）。
+
+## 统一 schema 关键字段
+
+每条记录（JSONL 的一行）包含：
+
+| 字段 | 说明 |
+| --- | --- |
+| `id` | 稳定唯一 id |
+| `prover` | 形式系统（lean4 / lean3 / metamath / coq） |
+| `dataset` | 来源数据集名 |
+| `statement` | 形式化命题（已归一化为单行） |
+| `proof` | 证明（Metamath 为 label 序列；Lean 为证明脚本；ProofNet 为自然语言证明） |
+| `statement_nl` | 自然语言表述（若有） |
+| `proof_len` / `num_steps` | 证明长度 / 步数统计 |
+| `field` | 数学领域标签（algebra / analysis / topology / set_theory / logic / number_theory …） |
+| `license` | 来源许可证 |
+| `source` | 溯源信息（文件路径等） |
+
+## 复现方式
+
+```bash
+# 下载原始数据
+python3 -m src download --dataset mathlib4 --dataset setmm --dataset minif2f --dataset proofnet
+
+# 清洗（默认阶段：normalize -> enrich -> dedup -> filter -> validate）
+python3 -m src clean --dataset mathlib4 --adapter lean --raw data/raw/mathlib4/Mathlib --out data/processed/mathlib4.jsonl
+python3 -m src clean --dataset setmm     --raw data/raw/setmm/set.mm           --out data/processed/setmm.jsonl
+python3 -m src clean --dataset minif2f   --adapter lean --raw data/raw/minif2f/lean/src --out data/processed/minif2f.jsonl --no-require-proof
+python3 -m src clean --dataset proofnet  --raw data/raw/proofnet/benchmark     --out data/processed/proofnet.jsonl
+python3 -m src clean --dataset mathcomp  --raw data/raw/mathcomp               --out data/processed/mathcomp.jsonl
+# coq-facts-props-proofs 需先手动下载 parquet（见下方说明），再清洗
+python3 -m src clean --dataset coq-facts-props-proofs --raw data/raw/coq-facts-props-proofs/data --out data/processed/coq-facts-props-proofs.jsonl
+
+# 压缩以纳入版本库
+gzip -9 -k data/processed/*.jsonl
+```
+
+> coq-facts-props-proofs 的 parquet 来自 HuggingFace，需手动下载（或使用 `HF_ENDPOINT=https://hf-mirror.com`）：
+> `data/facts.parquet`、`data/info.parquet`、`data/props-proofs.parquet`。
+
+## 许可与合规说明
+
+- 本仓库代码遵循根目录 `LICENSE`（GPL-2.0）；`data/processed/` 下的数据遵循各自上游许可证，与代码许可证相互独立。
+- 因许可证不兼容或存在使用限制而**排除/标记**的数据集（详见 `configs/datasets.json`）：
+  - `coqgym`：**excluded**（捆绑 123 个第三方 Coq 项目，许可证不兼容，arxiv 2403.12627 §3）。
+  - `proverbench`：**flagged**（DeepSeek Model License 有使用场景限制，使用前需人工复核）。
+
+## LeanDojo v2 精确抽取（本地升级，可选）
+
+当前 mathlib4 用的是轻量 Lean 源码解析器（statement + proof）。如需 **tactic 级轨迹**（`state_before / state_after / tactic / premises`），需在有 Lean 工具链 + GPU 的本地机器上跑 LeanDojo v2：
+
+```bash
+curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh
+pip install lean-dojo-v2
+pip install git+https://github.com/stanford-centaur/PyPantograph
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu126
+export GITHUB_ACCESS_TOKEN=<token>
+```
+
+```python
+from lean_dojo_v2.database import DynamicDatabase
+DynamicDatabase().trace_repository(
+    url="https://github.com/leanprover-community/mathlib4",
+    commit="<固定 commit sha>",
+    build_deps=False,
+)
+```
+
+再用 `lean_dojo_v2.lean_dojo.data_extraction.dataset` 转成 JSONL 后接入本仓库的 `clean` 管线。
