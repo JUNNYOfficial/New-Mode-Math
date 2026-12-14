@@ -133,21 +133,47 @@ def resolve_license(files: list[Path]) -> str:
     return normalize_license(raw) if raw else "other"
 
 
+_PROJECT_URL = "https://github.com/JUNNYOfficial/New-Mode-Math"
+
+_PIPELINE_STAGES = [
+    ("normalize", "trim strings, default empty imports, generate stable ids when missing"),
+    ("dedup", "drop exact duplicates keyed on (prover, statement, proof) via SHA-256"),
+    ("filter", "drop proof-less records, short statements, disallowed provers, non-ASCII when requested"),
+    ("validate", "validate every record against `schema/theorem.schema.json`"),
+]
+
+
+def _md_cell(value: object) -> str:
+    return str(value).replace("|", "\\|").replace("\n", " ")
+
+
+def _schema_fields() -> list[tuple[str, str]]:
+    path = ROOT / "schema" / "theorem.schema.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return []
+    return [
+        (name, str(props.get("description", "")))
+        for name, props in data.get("properties", {}).items()
+    ]
+
+
 def build_card(files: list[Path], repo_id: str) -> str:
-    """Generate a minimal dataset card with YAML frontmatter."""
+    """Generate a dataset card with source provenance, schema, and pipeline docs."""
+    registry = _load_registry()
     _, provers = _collect_meta(files)
+
+    records: dict[Path, str] = {}
     total_rows = 0
-
     for f in files:
-        if f.suffix.lower() in LINE_SUFFIXES:
-            try:
-                total_rows += _count_lines(f)
-            except OSError:
-                pass
+        n = _count_lines(f) if f.suffix.lower() in LINE_SUFFIXES else 0
+        records[f] = str(n) if f.suffix.lower() in LINE_SUFFIXES else "?"
+        total_rows += n
 
-    tags = {"formal-proofs", "theorem-proving", "ai4science", *sorted(provers)}
     pretty = repo_id.split("/")[-1]
     license_val = resolve_license(files)
+    tags = {"formal-proofs", "theorem-proving", "ai4science", *sorted(provers)}
 
     lines = [
         "---",
@@ -165,24 +191,77 @@ def build_card(files: list[Path], repo_id: str) -> str:
         "",
         f"# {pretty}",
         "",
-        "Cleaned formal theorem-proving corpus, normalized to the unified schema in "
-        "`schema/theorem.schema.json`. Only license-clean sources are included.",
+        "Cleaned formal theorem-proving corpus for AI-for-Science. Raw datasets from "
+        "multiple interactive theorem provers are normalized into a single schema, then "
+        "de-duplicated, filtered, and validated. Only license-clean sources are included.",
         "",
+        "## Data sources",
+        "",
+        "| dataset | description | source | license | records |",
+        "| --- | --- | --- | --- | --- |",
+    ]
+    for f in files:
+        entry = registry.get(f.stem)
+        desc = _md_cell(entry.get("description", "")) if entry else ""
+        url = entry.get("url", "") if entry else ""
+        lic = _md_cell(entry.get("license", "")) if entry else ""
+        lines.append(f"| {f.stem} | {desc} | [{url}]({url}) | {lic} | {records[f]} |")
+    lines += [
+        "",
+        "## How records are classified",
+        "",
+        "Each source is parsed by an **adapter** into the unified schema, then passed "
+        "through a deterministic cleaning pipeline:",
+        "",
+        "```",
+        "raw  ->  adapter  ->  normalize -> dedup -> filter -> validate  ->  JSONL",
+        "```",
+        "",
+        "| stage | what it does |",
+        "| --- | --- |",
+    ]
+    for name, desc in _PIPELINE_STAGES:
+        lines.append(f"| `{name}` | {desc} |")
+    lines.append("")
+
+    fields = _schema_fields()
+    if fields:
+        lines += [
+            "## Unified schema",
+            "",
+            "Defined in `schema/theorem.schema.json`.",
+            "",
+            "| field | description |",
+            "| --- | --- |",
+        ]
+        for name, desc in fields:
+            lines.append(f"| `{name}` | {_md_cell(desc)} |")
+        lines.append("")
+
+    lines += [
         "## Files",
         "",
         "| file | records | size |",
         "| --- | --- | --- |",
     ]
     for f in files:
-        records = str(_count_lines(f)) if f.suffix.lower() in LINE_SUFFIXES else "?"
-        lines.append(f"| {f.name} | {records} | {_human_size(f.stat().st_size)} |")
+        lines.append(f"| {f.name} | {records[f]} | {_human_size(f.stat().st_size)} |")
     lines += [
         "",
         "## License",
         "",
-        "See per-dataset licenses in `configs/datasets.json`. Only license-clean sources are included.",
+        "Per-dataset licenses are recorded in `configs/datasets.json`; see the table above.",
+        "Only license-clean sources are included.",
+        "",
+        "## Links",
         "",
     ]
+    for f in files:
+        entry = registry.get(f.stem)
+        if entry and entry.get("url"):
+            lines.append(f"- Source ({f.stem}): {entry['url']}")
+    lines.append(f"- Project repo: {_PROJECT_URL}")
+    lines.append("")
     return "\n".join(lines)
 
 
