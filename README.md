@@ -18,6 +18,8 @@ HuggingFace `datasets` 兼容的 parquet 导出：运行 `python3 -m src.export_
 
 各数据集的记录数、领域分布、许可证分布、证明长度统计见 `data/stats.json`（运行 `python3 -m src.stats` 重新生成）。
 
+训练/验证/测试切分：`python3 -m src split` 按 id 哈希做 90/5/5 切分，生成 `data/splits/{train,valid,test}.jsonl.gz`（确定性，可复现）。清洗时可用 `--drop-trivial` 剔除 `by simp`/`reflexivity`/`blast` 等单一步骤的平凡证明。
+
 > 注意：本仓库**代码**遵循仓库根目录 `LICENSE`（GPL-2.0）；`data/processed/` 下的**数据**分别遵循其上游许可证（Apache-2.0 / MIT / CC0-1.0），二者相互独立。
 
 ## 目录结构

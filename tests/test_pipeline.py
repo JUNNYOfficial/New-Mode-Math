@@ -153,5 +153,14 @@ class TestPisaAdapter(unittest.TestCase):
         self.assertEqual(bar["proof"], "by simp")
 
 
+    def test_is_trivial(self):
+        from src.stages import _is_trivial
+        self.assertTrue(_is_trivial("by simp"))
+        self.assertTrue(_is_trivial("reflexivity"))
+        self.assertTrue(_is_trivial("blast"))
+        self.assertFalse(_is_trivial("intros; simpl; auto"))
+        self.assertFalse(_is_trivial("by exact h"))
+
+
 if __name__ == "__main__":
     unittest.main()

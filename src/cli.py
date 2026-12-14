@@ -49,6 +49,7 @@ def build_parser() -> argparse.ArgumentParser:
     clean.add_argument("--field", dest="allowed_fields", help="comma-separated math fields to keep")
     clean.add_argument("--min-steps", type=int, default=None, help="drop records with fewer proof steps")
     clean.add_argument("--max-steps", type=int, default=None, help="drop records with more proof steps")
+    clean.add_argument("--drop-trivial", action="store_true", help="drop single-tactic trivial proofs (by simp/by refl/auto...)")
     clean.add_argument("--ascii-only", action="store_true", help="drop non-ASCII statements")
     clean.add_argument("--dedup-key", help="comma-separated fields used for exact dedup")
     clean.add_argument(
@@ -74,6 +75,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("stats", help="generate data/stats.json from cleaned data")
     sub.add_parser("export-hf", help="export cleaned data to HuggingFace parquet")
+    sub.add_parser("split", help="split cleaned data into train/valid/test")
 
     return parser
 
@@ -103,6 +105,7 @@ def main(argv: list[str] | None = None) -> None:
             "allowed_fields": _split(args.allowed_fields),
             "min_steps": args.min_steps,
             "max_steps": args.max_steps,
+            "drop_trivial": args.drop_trivial,
             "ascii_only": args.ascii_only,
             "dedup_key": _split(args.dedup_key),
             "dedup_mode": args.dedup_mode,
@@ -134,6 +137,11 @@ def main(argv: list[str] | None = None) -> None:
         from . import export_hf as export_module
 
         export_module.main()
+
+    elif args.command == "split":
+        from . import split as split_module
+
+        split_module.main()
 
     elif args.command == "validate-file":
         stats = pipeline.validate_file(args.file)

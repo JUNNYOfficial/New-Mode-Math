@@ -37,6 +37,24 @@ def _make_id(record: dict) -> str:
     return f"{record.get('dataset', 'unknown')}-{record.get('prover', 'unknown')}-{digest}"
 
 
+TRIVIAL_TACTICS = {
+    # Lean / Coq / Isabelle single basic tactics
+    "simp", "rfl", "refl", "reflexivity", "tauto", "omega", "linarith",
+    "nlinarith", "norm_num", "positivity", "abel", "ring", "ring_nf",
+    "decide", "aesop", "auto", "blast", "fastforce", "arith", "presburger",
+    "force", "metis", "assumption", "easy", "trivial", "lia", "eauto",
+    "intuition", "constructor", "firstorder", "exact", "assumption",
+}
+
+
+def _is_trivial(proof: str | None) -> bool:
+    """True for proofs that are a single basic/automated tactic."""
+    p = re.sub(r"\s+", " ", proof or "").strip().lower()
+    p = re.sub(r"\.\s*$", "", p).strip()
+    p = re.sub(r"^(?:proof|by|using)\s+", "", p).strip()
+    return p in TRIVIAL_TACTICS
+
+
 def normalize(records: Iterator[dict], stats: dict, options: dict | None = None) -> Iterator[dict]:
     for record in records:
         out = dict(record)
@@ -84,6 +102,7 @@ def filter_records(records: Iterator[dict], stats: dict, options: dict | None = 
     allowed_fields = options.get("allowed_fields")
     min_steps = options.get("min_steps")
     max_steps = options.get("max_steps")
+    drop_trivial = options.get("drop_trivial", False)
     ascii_only = options.get("ascii_only", False)
 
     dropped = 0
@@ -93,6 +112,9 @@ def filter_records(records: Iterator[dict], stats: dict, options: dict | None = 
             dropped += 1
             continue
         if require_proof and not record.get("proof"):
+            dropped += 1
+            continue
+        if drop_trivial and _is_trivial(record.get("proof")):
             dropped += 1
             continue
         if allowed_provers and record.get("prover") not in allowed_provers:

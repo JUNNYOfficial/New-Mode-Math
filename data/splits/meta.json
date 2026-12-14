@@ -1,0 +1,13 @@
+{
+  "ratios": {
+    "train": 90,
+    "valid": 5,
+    "test": 5
+  },
+  "counts": {
+    "train": 628714,
+    "valid": 34848,
+    "test": 34702
+  },
+  "total": 698264
+}
