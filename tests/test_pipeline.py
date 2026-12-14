@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src import pipeline
+from src import stages
 from src.adapters.jsonl import JsonlAdapter
 from src.adapters.metamath import MetamathAdapter
 
@@ -85,6 +86,36 @@ class TestPipeline(unittest.TestCase):
             self.assertEqual(stats["output.records"], 3)
             records = [json.loads(line) for line in out.read_text().splitlines()]
             self.assertTrue(all(r["prover"] == "metamath" for r in records))
+
+
+class TestFilterAndValidate(unittest.TestCase):
+    def test_filter_by_license_and_field(self):
+        records = [
+            {"id": "a", "prover": "coq", "dataset": "d", "statement": "s", "proof": "p",
+             "license": "MIT", "field": "algebra", "num_steps": 1},
+            {"id": "b", "prover": "coq", "dataset": "d", "statement": "s", "proof": "p",
+             "license": "GPL-3.0-only", "field": "algebra", "num_steps": 1},
+            {"id": "c", "prover": "coq", "dataset": "d", "statement": "s", "proof": "p",
+             "license": "MIT", "field": "topology", "num_steps": 1},
+        ]
+        out = list(stages.filter_records(
+            iter(records), {},
+            {"allowed_licenses": ["MIT"], "allowed_fields": ["algebra"], "require_proof": False},
+        ))
+        self.assertEqual([r["id"] for r in out], ["a"])
+
+    def test_validate_proof_stats_consistency(self):
+        base = {"id": "x", "prover": "metamath", "dataset": "d", "statement": "s",
+                "proof": "a b c", "imports": [], "field": "logic", "license": "CC0-1.0"}
+        good = {**base, "proof_len": 5, "num_steps": 3}
+        stats = {}
+        list(stages.validate_records(iter([good]), stats, {}))
+        self.assertEqual(stats["validate.invalid"], 0)
+
+        bad = {**base, "proof_len": 99, "num_steps": 3}
+        stats = {}
+        list(stages.validate_records(iter([bad]), stats, {}))
+        self.assertEqual(stats["validate.invalid"], 1)
 
 
 if __name__ == "__main__":

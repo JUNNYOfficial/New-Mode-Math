@@ -45,6 +45,10 @@ def build_parser() -> argparse.ArgumentParser:
     )
     clean.add_argument("--min-statement-len", type=int, default=0, help="drop short statements")
     clean.add_argument("--allowed-provers", help="comma-separated provers to keep")
+    clean.add_argument("--license", dest="allowed_licenses", help="comma-separated licenses to keep")
+    clean.add_argument("--field", dest="allowed_fields", help="comma-separated math fields to keep")
+    clean.add_argument("--min-steps", type=int, default=None, help="drop records with fewer proof steps")
+    clean.add_argument("--max-steps", type=int, default=None, help="drop records with more proof steps")
     clean.add_argument("--ascii-only", action="store_true", help="drop non-ASCII statements")
     clean.add_argument("--dedup-key", help="comma-separated fields used for exact dedup")
     clean.add_argument(
@@ -60,6 +64,9 @@ def build_parser() -> argparse.ArgumentParser:
     dl = sub.add_parser("download", help="download raw datasets into data/raw/")
     dl.add_argument("--dataset", action="append", dest="datasets", help="dataset name (repeatable)")
     dl.add_argument("--raw-root", default="data/raw", help="destination root")
+
+    sub.add_parser("stats", help="generate data/stats.json from cleaned data")
+    sub.add_parser("export-hf", help="export cleaned data to HuggingFace parquet")
 
     return parser
 
@@ -85,6 +92,10 @@ def main(argv: list[str] | None = None) -> None:
             "require_proof": args.require_proof,
             "min_statement_len": args.min_statement_len,
             "allowed_provers": _split(args.allowed_provers),
+            "allowed_licenses": _split(args.allowed_licenses),
+            "allowed_fields": _split(args.allowed_fields),
+            "min_steps": args.min_steps,
+            "max_steps": args.max_steps,
             "ascii_only": args.ascii_only,
             "dedup_key": _split(args.dedup_key),
             "on_error": args.on_error,
@@ -99,6 +110,16 @@ def main(argv: list[str] | None = None) -> None:
         results = download_module.download(args.datasets, args.raw_root)
         for name, result in results.items():
             print(f"{name:<24} {result['status']:<6} {result['detail']}")
+
+    elif args.command == "stats":
+        from . import stats as stats_module
+
+        stats_module.main()
+
+    elif args.command == "export-hf":
+        from . import export_hf as export_module
+
+        export_module.main()
 
     elif args.command == "validate-file":
         stats = pipeline.validate_file(args.file)
