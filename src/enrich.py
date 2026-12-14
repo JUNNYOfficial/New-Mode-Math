@@ -188,4 +188,6 @@ LICENSES = {
     "minif2f": "Apache-2.0",
     "proofnet": "MIT",
     "mathcomp": "CeCILL-B",
+    "afp": "BSD-3-Clause or LGPL (per entry)",
+    "pisa": "BSD-3-Clause",
 }

@@ -22,8 +22,14 @@ SKIP = {
     "coqgym": "excluded (license incompatibility)",
     "proverbench": "flagged (DeepSeek Model License use-case restrictions)",
     "holstep": "repo removed (404)",
-    "afp": "no direct git URL configured",
-    "pisa": "large archive.org tarball; download manually",
+    "pisa": "8GB archive.org tarball (https://archive.org/download/afp_extractions.tar/afp_extractions.tar.gz); download manually",
+}
+
+# Datasets pulled as a .tar.gz archive and extracted.
+TARBALL_DOWNLOADS = {
+    "afp": {
+        "url": "https://www.isa-afp.org/release/afp-current.tar.gz",
+    },
 }
 
 # HuggingFace parquet datasets (downloaded via hf-mirror).
@@ -64,6 +70,18 @@ def download_one(dataset: dict, raw_root: Path) -> tuple[str, str]:
                 ["curl", "-fsSL", "-o", str(target), f"{base}/{fname}.parquet"], check=True
             )
         return "ok", "hf parquet"
+
+    if name in TARBALL_DOWNLOADS:
+        spec = TARBALL_DOWNLOADS[name]
+        marker = dest / ".extracted"
+        if marker.exists():
+            return "skip", "already present"
+        tarball = dest / "archive.tar.gz"
+        subprocess.run(["curl", "-fsSL", "-o", str(tarball), spec["url"]], check=True)
+        subprocess.run(["tar", "-xzf", str(tarball), "-C", str(dest)], check=True)
+        tarball.unlink(missing_ok=True)
+        marker.touch()
+        return "ok", "tar.gz extracted"
 
     url = dataset.get("url", "")
     if "github.com" in url or url.endswith(".git"):

@@ -12,6 +12,7 @@
 | proofnet | 369 | MIT | <https://github.com/zhangir-azerbayev/ProofNet> | 自然语言 ↔ Lean 3 形式化对齐（autoformalization），`proof` 为自然语言证明。 |
 | mathcomp | 16,054 | CeCILL-B | <https://github.com/math-comp/math-comp> | SSReflect 形式化数学库，从 `.v` 抽取 `Lemma/Theorem/Proposition/Corollary/Fact`（statement + `Proof…Qed`）。 |
 | coq-facts-props-proofs | 165,978 | 逐记录（SPDX） | <https://huggingface.co/datasets/florath/coq-facts-props-proofs-gen0-v1> | 许可审计过的 Coq 语料，读 `props-proofs.parquet`（statement+proof），每条记录 `license` 为上游仓库 SPDX id（MIT/LGPL/CECILL/BSD/Apache/MPL/GPL/UniMath 混合）。 |
+| afp | 283,056 | BSD-3-Clause 或 LGPL（逐条目） | <https://www.isa-afp.org/> | Archive of Formal Proofs，从 `.thy` 抽取 `theorem/lemma/corollary/proposition`（statement + `proof…qed`）。 |
 
 > miniF2F 的完整许可证是**按 prover 拆分**的（Metamath=MIT、Lean/Isabelle=Apache-2.0、HOL Light=BSD-2-Clause）；本仓库只包含其 Lean 部分，故标注为 Apache-2.0。
 >

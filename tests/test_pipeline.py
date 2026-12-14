@@ -9,6 +9,7 @@ sys.path.insert(0, str(ROOT))
 
 from src import pipeline
 from src import stages
+from src.adapters.isabelle import IsabelleAdapter
 from src.adapters.jsonl import JsonlAdapter
 from src.adapters.metamath import MetamathAdapter
 
@@ -116,6 +117,24 @@ class TestFilterAndValidate(unittest.TestCase):
         stats = {}
         list(stages.validate_records(iter([bad]), stats, {}))
         self.assertEqual(stats["validate.invalid"], 1)
+
+
+class TestIsabelleAdapter(unittest.TestCase):
+    def test_extracts_declarations(self):
+        adapter = IsabelleAdapter({"name": "afp", "provers": ["isabelle"]})
+        records = list(adapter.iter_records(FIXTURES / "isabelle" / "sample.thy"))
+        names = {r["theorem_name"] for r in records}
+        self.assertEqual(names, {"id", "foo", "baz", "no_proof"})
+
+        lemma = next(r for r in records if r["theorem_name"] == "id")
+        self.assertEqual(lemma["proof"], "blast")
+        self.assertEqual(lemma["assertion_type"], "lemma")
+
+        corollary = next(r for r in records if r["theorem_name"] == "baz")
+        self.assertIn("show", corollary["proof"])
+
+        no_proof = next(r for r in records if r["theorem_name"] == "no_proof")
+        self.assertIn("sorry", no_proof["proof"])
 
 
 if __name__ == "__main__":

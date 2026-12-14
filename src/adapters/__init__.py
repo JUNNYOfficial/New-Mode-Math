@@ -3,11 +3,12 @@
 from .base import Adapter
 from .coq import CoqAdapter
 from .coqfacts import CoqFactsPropsProofsAdapter
+from .isabelle import IsabelleAdapter
 from .jsonl import JsonlAdapter
 from .lean import LeanAdapter
 from .metamath import MetamathAdapter
 
-__all__ = ["Adapter", "CoqAdapter", "CoqFactsPropsProofsAdapter", "JsonlAdapter", "LeanAdapter", "MetamathAdapter", "get_adapter"]
+__all__ = ["Adapter", "CoqAdapter", "CoqFactsPropsProofsAdapter", "IsabelleAdapter", "JsonlAdapter", "LeanAdapter", "MetamathAdapter", "get_adapter"]
 
 
 def get_adapter(dataset_entry: dict, name: str | None = None) -> Adapter:
@@ -20,6 +21,8 @@ def get_adapter(dataset_entry: dict, name: str | None = None) -> Adapter:
         return CoqAdapter(dataset_entry)
     if name == "coq-facts-props-proofs":
         return CoqFactsPropsProofsAdapter(dataset_entry)
+    if name == "isabelle":
+        return IsabelleAdapter(dataset_entry)
     if name == "metamath":
         return MetamathAdapter(dataset_entry["name"])
     raise ValueError(

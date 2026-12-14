@@ -47,7 +47,7 @@
       "license": "BSD-3-Clause (repo); data derived from Isabelle/HOL + AFP (BSD-3-Clause)",
       "size_hint": "~2.49M datapoints",
       "status": "verified",
-      "notes": "Extraction is via Scala/PISA servers; pre-extracted afp_extractions at archive.org (afp_extractions.tar.gz). prepare_episodic_transitions.py produces state-only / proof-only / proof-and-state transition pairs (S-expression goals + tactic strings). state-only = 8.1GB."
+      "notes": "Extraction is via Scala/PISA servers; pre-extracted afp_extractions at archive.org (afp_extractions.tar.gz, ~8GB). prepare_episodic_transitions.py produces state-only / proof-only / proof-and-state transition pairs (S-expression goals + tactic strings). adapter=pisa 待实现（需下载数据样本确定格式）。"
     },
     {
       "name": "coqgym",
@@ -131,7 +131,7 @@
       "license": "BSD-style or LGPL (per entry; most BSD-3-Clause)",
       "size_hint": "thousands of entries",
       "status": "verified",
-      "notes": "Per-entry license (BSD-style or LGPL), authors retain copyright; no bundling-incompatibility issue (both redistributable). adapter=isabelle is a placeholder; extract .thy proof scripts."
+      "notes": "Per-entry license (BSD-style or LGPL), authors retain copyright; no bundling-incompatibility issue (both redistributable). adapter=isabelle 已实现（解析 .thy 的 theorem/lemma/corollary/proposition + proof…qed）；download 命令走 afp-current.tar.gz。"
     },
     {
       "name": "proverbench",
