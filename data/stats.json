@@ -29,7 +29,22 @@
       "records": 165978,
       "with_proof": 165978,
       "field": {
-        "other": 165978
+        "logic": 40796,
+        "algebra": 24578,
+        "analysis": 17409,
+        "verification": 15949,
+        "geometry": 15910,
+        "combinatorics": 9532,
+        "number_theory": 8570,
+        "algorithms": 7729,
+        "programming_languages": 7250,
+        "floating_point": 3868,
+        "other": 3857,
+        "category_theory": 3107,
+        "information_theory": 3099,
+        "probability": 2811,
+        "set_theory": 786,
+        "topology": 727
       },
       "license": {
         "MIT": 35927,

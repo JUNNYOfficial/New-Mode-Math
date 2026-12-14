@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 # mathlib4 top-level directory -> canonical domain tag (fallback: lowercased dir).
@@ -115,6 +116,146 @@ def _mathcomp_field(file_path: str) -> str:
     return MATHCOMP_FIELD.get(top, top.lower())
 
 
+# coq-facts-props-proofs: symbolic_name -> domain (exact for top repos).
+COQ_FACTS_FIELD = {
+    "math-comp-math-comp": "algebra",
+    "math-comp-odd-order": "algebra",
+    "math-comp-multinomials": "algebra",
+    "math-comp-finmap": "algebra",
+    "math-comp-real-closed": "algebra",
+    "math-comp-mczify": "algebra",
+    "math-comp-algebra-tactics": "algebra",
+    "math-comp-dioid": "algebra",
+    "math-comp-abel": "algebra",
+    "math-comp-bigenough": "algebra",
+    "thery-mathcomp-extra": "algebra",
+    "coq-community-math-classes": "algebra",
+    "coq-contribs-algebra": "algebra",
+    "damien-pous-relation-algebra": "algebra",
+    "coq-community-buchberger": "algebra",
+    "coq-community-atbr": "algebra",
+    "coq-community-coqeal": "algebra",
+    "coq-community-aac-tactics": "algebra",
+    "coq-community-qarith-stern-brocot": "number_theory",
+    "thery-coqprime": "number_theory",
+    "coq-community-apery": "number_theory",
+    "coq-community-pocklington": "number_theory",
+    "coq-community-bertrand": "number_theory",
+    "coq-community-bignums": "number_theory",
+    "coq-community-coq-100-theorems": "number_theory",
+    "coq-contribs-amm11262": "number_theory",
+    "math-comp-analysis": "analysis",
+    "coquelicot-coquelicot": "analysis",
+    "coq-community-corn": "analysis",
+    "coq-community-coqtail-math": "analysis",
+    "roglo-puiseuxth": "analysis",
+    "coq-contribs-coinductive-reals": "analysis",
+    "math-comp-trajectories": "analysis",
+    "geocoq-geocoq": "geometry",
+    "coq-community-HighSchoolGeometry": "geometry",
+    "coq-community-gaia": "geometry",
+    "coq-community-topology": "topology",
+    "math-comp-coq-combi": "combinatorics",
+    "coq-community-fourcolor": "combinatorics",
+    "coq-community-graph-theory": "combinatorics",
+    "coq-community-hydra-battles": "combinatorics",
+    "coq-theories": "logic",
+    "coq-library-undecidability": "logic",
+    "fblanqui-color": "logic",
+    "coq-community-comp-dec-modal": "logic",
+    "coq-community-almost-full": "logic",
+    "coq-contribs-classical-realizability": "logic",
+    "deducteam-coq-hol-light": "logic",
+    "hott-coq-hott": "logic",
+    "unimath-unimath": "logic",
+    "coq-community-coq-art": "logic",
+    "fbesson-itauto": "logic",
+    "coq-community-stalmarck": "logic",
+    "coq-contribs-cats-in-zfc": "category_theory",
+    "jwiegley-category-theory": "category_theory",
+    "coq-contribs-cantor": "set_theory",
+    "coq-community-zorns-lemma": "set_theory",
+    "coq-community-alea": "probability",
+    "adampetcher-fcf": "probability",
+    "affeldt-aist-infotheo": "information_theory",
+    "coqinterval-interval": "floating_point",
+    "flocq": "floating_point",
+    "gappa-coq": "floating_point",
+    "coq-community-coq-mmaps": "algorithms",
+    "thery-hanoi": "algorithms",
+    "thery-minirubik": "algorithms",
+    "coq-contribs-concat": "algorithms",
+    "coq-contribs-bdds": "algorithms",
+    "coq-contribs-circuits": "algorithms",
+    "coq-community-regexp-Brzozowski": "algorithms",
+    "coq-community-reglang": "algorithms",
+    "coq-community-automata": "algorithms",
+    "coq-contribs-automata": "algorithms",
+    "coq-community-bits": "algorithms",
+    "coq-community-tarjan": "algorithms",
+    "coq-community-huffman": "algorithms",
+    "certigraph": "algorithms",
+    "mit-plv-fiat": "verification",
+    "iris-stdpp": "verification",
+    "imdea-software-fcsl-pcm": "verification",
+    "charguer-tlc": "verification",
+    "mit-plv-bbv": "verification",
+    "smtcoq-smtcoq": "verification",
+    "verdi": "verification",
+    "coq-community-verdi": "verification",
+    "vafeiadis-hahn": "verification",
+    "coq-contribs-distributed-reference-counting": "verification",
+    "coq-contribs-ctltctl": "verification",
+    "coq-contribs-abp": "verification",
+    "coq-community-jmlcoq": "verification",
+    "coq-community-chapar": "verification",
+    "coq-contribs-hoare-tut": "verification",
+    "deepspec-interactiontrees": "programming_languages",
+    "plclub-metalib": "programming_languages",
+    "mattam82-coq-equations": "programming_languages",
+    "mtac2-mtac2": "programming_languages",
+    "quickchick-quickchick": "programming_languages",
+    "snu-sf-paco": "programming_languages",
+    "ssprove": "programming_languages",
+    "affeldt-aist-monae": "programming_languages",
+    "coq-community-semantics": "programming_languages",
+    "xavierleroy-cdf-mech-sem": "programming_languages",
+    "imdea-software-htt": "programming_languages",
+    "coq-contribs-coq-in-coq": "programming_languages",
+    "coq-contribs-coalgebras": "programming_languages",
+    "coq-contribs-coinductive-examples": "programming_languages",
+}
+
+
+def _coqfacts_field(symbolic_name: str) -> str:
+    if symbolic_name in COQ_FACTS_FIELD:
+        return COQ_FACTS_FIELD[symbolic_name]
+    name = symbolic_name or ""
+    if "math-comp" in name:
+        return "algebra"
+    if "coqprime" in name or "apery" in name or "bertrand" in name or "pocklington" in name:
+        return "number_theory"
+    if "analysis" in name or "coquelicot" in name or "interval" in name or "flocq" in name or "gappa" in name:
+        return "analysis"
+    if "geo" in name:
+        return "geometry"
+    if "topology" in name:
+        return "topology"
+    if "graph" in name or "combi" in name or "fourcolor" in name:
+        return "combinatorics"
+    if "category" in name or "cats" in name:
+        return "category_theory"
+    if "cantor" in name or "zfc" in name or "zorn" in name:
+        return "set_theory"
+    if "prob" in name or "alea" in name or "fcf" in name or "infotheo" in name:
+        return "probability"
+    if "verif" in name or "verdi" in name or "fiat" in name or "iris" in name or "smt" in name or "hahn" in name:
+        return "verification"
+    if "pl" in name or "metalib" in name or "semantics" in name or "mtac" in name or "quickchick" in name:
+        return "programming_languages"
+    return "other"
+
+
 def _by_prefix(name: str, rules: list[tuple[str, str]]) -> str:
     for prefix, field in rules:
         if name.startswith(prefix):
@@ -149,6 +290,15 @@ def classify_field(record: dict) -> str:
     if dataset == "mathcomp":
         src = record.get("source") or {}
         return _mathcomp_field(src.get("file", ""))
+
+    if dataset == "coq-facts-props-proofs":
+        src = record.get("source") or {}
+        if isinstance(src, str):
+            try:
+                src = json.loads(src)
+            except Exception:
+                src = {}
+        return _coqfacts_field(src.get("symbolic_name", ""))
 
     if dataset == "minif2f":
         return _classify_minif2f(record.get("theorem_name", ""))
