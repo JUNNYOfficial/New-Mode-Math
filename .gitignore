@@ -4,6 +4,9 @@ data/raw/
 # Uncompressed cleaned JSONL (reproducible via pipeline); ship the .gz instead
 data/processed/*.jsonl
 
+# Combined parquet exceeds GitHub's 100MB file limit; regenerate via export_hf
+data/hf/all.parquet
+
 # Python
 __pycache__/
 *.py[cod]

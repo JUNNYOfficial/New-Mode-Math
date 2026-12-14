@@ -14,6 +14,8 @@ Lean / Coq / Isabelle / Metamath / HOL 的、可复现的**清洗后训练语料
 
 清洗后的数据以 gzip 压缩的 JSONL 形式放在 `data/processed/*.jsonl.gz`（原始 `.jsonl` 未纳入版本库，可用管线一键复现）。**每条记录都带 `license` 字段**标明其来源许可证；各数据集的具体来源、许可证与清洗方式详见 [SOURCES.md](SOURCES.md)。
 
+HuggingFace `datasets` 兼容的 parquet 导出：运行 `python3 -m src.export_hf` 生成 `data/hf/*.parquet`（含合并的 `all.parquet` 与 `dataset_info.json`），随后可 `load_dataset("parquet", data_files="data/hf/*.parquet")` 加载。
+
 > 注意：本仓库**代码**遵循仓库根目录 `LICENSE`（GPL-2.0）；`data/processed/` 下的**数据**分别遵循其上游许可证（Apache-2.0 / MIT / CC0-1.0），二者相互独立。
 
 ## 目录结构
