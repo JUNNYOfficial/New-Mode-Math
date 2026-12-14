@@ -160,7 +160,7 @@ def classify_field(record: dict) -> str:
     if prover == "metamath":
         return _classify_tokens(record.get("statement", ""), record.get("theorem_name", ""))
 
-    return _classify_tokens(record.get("statement", ""), record.get("statement_nl", ""))
+    return "other"
 
 
 def count_steps(record: dict) -> int:
@@ -175,7 +175,8 @@ def enrich_record(record: dict) -> dict:
     record["proof_len"] = len(proof)
     record["num_steps"] = count_steps(record)
     record["field"] = classify_field(record)
-    record["license"] = LICENSES.get(record.get("dataset"), "unknown")
+    if not record.get("license"):
+        record["license"] = LICENSES.get(record.get("dataset"), "unknown")
     return record
 
 

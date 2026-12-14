@@ -11,8 +11,11 @@
 | minif2f | 489 | Apache-2.0（Lean 部分） | <https://github.com/openai/miniF2F> | 仅抽取 Lean 部分（`lean/src/*.lean`）；该部分是 statement 为主的基准，部分含真实证明。 |
 | proofnet | 369 | MIT | <https://github.com/zhangir-azerbayev/ProofNet> | 自然语言 ↔ Lean 3 形式化对齐（autoformalization），`proof` 为自然语言证明。 |
 | mathcomp | 16,054 | CeCILL-B | <https://github.com/math-comp/math-comp> | SSReflect 形式化数学库，从 `.v` 抽取 `Lemma/Theorem/Proposition/Corollary/Fact`（statement + `Proof…Qed`）。 |
+| coq-facts-props-proofs | 165,978 | 逐记录（SPDX） | <https://huggingface.co/datasets/florath/coq-facts-props-proofs-gen0-v1> | 许可审计过的 Coq 语料，读 `props-proofs.parquet`（statement+proof），每条记录 `license` 为上游仓库 SPDX id（MIT/LGPL/CECILL/BSD/Apache/MPL/GPL/UniMath 混合）。 |
 
 > miniF2F 的完整许可证是**按 prover 拆分**的（Metamath=MIT、Lean/Isabelle=Apache-2.0、HOL Light=BSD-2-Clause）；本仓库只包含其 Lean 部分，故标注为 Apache-2.0。
+>
+> coq-facts-props-proofs 是**逐记录混合许可**：数据集本身不采用单一许可，每条记录按上游仓库标注 SPDX id（如 MIT / LGPL / GPL / CECILL）。用于训练前建议按 `license` 字段过滤（例如只保留宽松许可）。
 
 ## 统一 schema 关键字段
 
@@ -43,10 +46,15 @@ python3 -m src clean --dataset setmm     --raw data/raw/setmm/set.mm           -
 python3 -m src clean --dataset minif2f   --adapter lean --raw data/raw/minif2f/lean/src --out data/processed/minif2f.jsonl --no-require-proof
 python3 -m src clean --dataset proofnet  --raw data/raw/proofnet/benchmark     --out data/processed/proofnet.jsonl
 python3 -m src clean --dataset mathcomp  --raw data/raw/mathcomp               --out data/processed/mathcomp.jsonl
+# coq-facts-props-proofs 需先手动下载 parquet（见下方说明），再清洗
+python3 -m src clean --dataset coq-facts-props-proofs --raw data/raw/coq-facts-props-proofs/data --out data/processed/coq-facts-props-proofs.jsonl
 
 # 压缩以纳入版本库
 gzip -9 -k data/processed/*.jsonl
 ```
+
+> coq-facts-props-proofs 的 parquet 来自 HuggingFace，需手动下载（或使用 `HF_ENDPOINT=https://hf-mirror.com`）：
+> `data/facts.parquet`、`data/info.parquet`、`data/props-proofs.parquet`。
 
 ## 许可与合规说明
 
