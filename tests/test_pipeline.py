@@ -162,5 +162,23 @@ class TestPisaAdapter(unittest.TestCase):
         self.assertFalse(_is_trivial("by exact h"))
 
 
+class TestNearDedup(unittest.TestCase):
+    def test_drops_near_duplicate_statement(self):
+        from src.near_dedup import dedup_near
+        records = [
+            {"id": "a", "prover": "coq", "dataset": "d", "statement": "theorem t : forall x, x = x", "proof": "p"},
+            {"id": "b", "prover": "coq", "dataset": "d", "statement": "theorem t : forall y, y = y", "proof": "p"},
+            {"id": "c", "prover": "coq", "dataset": "d", "statement": "theorem t : 1 + 1 = 2", "proof": "p"},
+        ]
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "in.jsonl"
+            p.write_text("\n".join(json.dumps(r) for r in records))
+            out = Path(d) / "out.jsonl"
+            result = dedup_near([p], out, 0.5)
+            self.assertEqual(result["dropped"], 1)
+            kept = [json.loads(line)["id"] for line in open(out)]
+            self.assertEqual(kept, ["a", "c"])
+
+
 if __name__ == "__main__":
     unittest.main()

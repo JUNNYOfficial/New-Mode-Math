@@ -77,6 +77,12 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("export-hf", help="export cleaned data to HuggingFace parquet")
     sub.add_parser("split", help="split cleaned data into train/valid/test")
 
+    nd = sub.add_parser("near-dedup", help="MinHash+LSH semantic near-duplicate dedup")
+    nd.add_argument("--input", action="append", dest="inputs", required=True,
+                    help="input .jsonl/.jsonl.gz (repeatable)")
+    nd.add_argument("--out", required=True, help="output path (.jsonl.gz)")
+    nd.add_argument("--threshold", type=float, default=0.8, help="Jaccard similarity threshold")
+
     return parser
 
 
@@ -142,6 +148,13 @@ def main(argv: list[str] | None = None) -> None:
         from . import split as split_module
 
         split_module.main()
+
+    elif args.command == "near-dedup":
+        from .near_dedup import dedup_near
+        from pathlib import Path
+
+        result = dedup_near([Path(p) for p in args.inputs], Path(args.out), args.threshold)
+        print(json.dumps(result, indent=2))
 
     elif args.command == "validate-file":
         stats = pipeline.validate_file(args.file)
