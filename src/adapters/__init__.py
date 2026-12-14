@@ -1,11 +1,12 @@
 """Ingest adapters: turn raw dataset files into unified-schema records."""
 
 from .base import Adapter
+from .coq import CoqAdapter
 from .jsonl import JsonlAdapter
 from .lean import LeanAdapter
 from .metamath import MetamathAdapter
 
-__all__ = ["Adapter", "JsonlAdapter", "LeanAdapter", "MetamathAdapter", "get_adapter"]
+__all__ = ["Adapter", "CoqAdapter", "JsonlAdapter", "LeanAdapter", "MetamathAdapter", "get_adapter"]
 
 
 def get_adapter(dataset_entry: dict, name: str | None = None) -> Adapter:
@@ -14,6 +15,8 @@ def get_adapter(dataset_entry: dict, name: str | None = None) -> Adapter:
         return JsonlAdapter(dataset_entry)
     if name == "lean":
         return LeanAdapter(dataset_entry)
+    if name == "coq":
+        return CoqAdapter(dataset_entry)
     if name == "metamath":
         return MetamathAdapter(dataset_entry["name"])
     raise ValueError(

@@ -42,6 +42,20 @@ MATHLIB4_FIELD = {
     "Deprecated": "meta",
 }
 
+# mathcomp top-level directory -> canonical domain tag.
+MATHCOMP_FIELD = {
+    "algebra": "algebra",
+    "field": "algebra",
+    "finite_group": "algebra",
+    "solvable": "algebra",
+    "group_representation": "algebra",
+    "character": "algebra",
+    "all": "algebra",
+    "order": "order_theory",
+    "ssreflect": "logic",
+    "boot": "logic",
+}
+
 # Ordered rules (most specific first); markers are exact Metamath tokens.
 TOKEN_RULES = [
     ("geometry", {"TarskiG", "Point", "Line", "Ray", "Angle", "Between", "Cong", "Col", "Perp", "Para", "between", "congruent", "colinear", "parallel"}),
@@ -89,6 +103,18 @@ def _mathlib_field(file_path: str) -> str:
     return MATHLIB4_FIELD.get(top, top.lower())
 
 
+def _mathcomp_field(file_path: str) -> str:
+    parts = Path(file_path).parts
+    try:
+        idx = parts.index("mathcomp")
+        top = parts[idx + 1] if len(parts) > idx + 1 else None
+    except ValueError:
+        top = None
+    if not top or top.endswith(".v"):
+        return "mathcomp"
+    return MATHCOMP_FIELD.get(top, top.lower())
+
+
 def _by_prefix(name: str, rules: list[tuple[str, str]]) -> str:
     for prefix, field in rules:
         if name.startswith(prefix):
@@ -119,6 +145,10 @@ def classify_field(record: dict) -> str:
     if dataset == "mathlib4" or prover == "lean4":
         src = record.get("source") or {}
         return _mathlib_field(src.get("file", ""))
+
+    if dataset == "mathcomp":
+        src = record.get("source") or {}
+        return _mathcomp_field(src.get("file", ""))
 
     if dataset == "minif2f":
         return _classify_minif2f(record.get("theorem_name", ""))
@@ -156,4 +186,5 @@ LICENSES = {
     "setmm": "CC0-1.0",
     "minif2f": "Apache-2.0",
     "proofnet": "MIT",
+    "mathcomp": "CeCILL-B",
 }

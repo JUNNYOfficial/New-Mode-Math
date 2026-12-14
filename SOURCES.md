@@ -10,6 +10,7 @@
 | setmm | 48,587 | CC0-1.0（公有领域） | <https://github.com/metamath/set.mm> | Metamath 可证定理 `$p`，压缩证明已解压为完整 label 序列。 |
 | minif2f | 489 | Apache-2.0（Lean 部分） | <https://github.com/openai/miniF2F> | 仅抽取 Lean 部分（`lean/src/*.lean`）；该部分是 statement 为主的基准，部分含真实证明。 |
 | proofnet | 369 | MIT | <https://github.com/zhangir-azerbayev/ProofNet> | 自然语言 ↔ Lean 3 形式化对齐（autoformalization），`proof` 为自然语言证明。 |
+| mathcomp | 16,054 | CeCILL-B | <https://github.com/math-comp/math-comp> | SSReflect 形式化数学库，从 `.v` 抽取 `Lemma/Theorem/Proposition/Corollary/Fact`（statement + `Proof…Qed`）。 |
 
 > miniF2F 的完整许可证是**按 prover 拆分**的（Metamath=MIT、Lean/Isabelle=Apache-2.0、HOL Light=BSD-2-Clause）；本仓库只包含其 Lean 部分，故标注为 Apache-2.0。
 
@@ -20,7 +21,7 @@
 | 字段 | 说明 |
 | --- | --- |
 | `id` | 稳定唯一 id |
-| `prover` | 形式系统（lean4 / lean3 / metamath） |
+| `prover` | 形式系统（lean4 / lean3 / metamath / coq） |
 | `dataset` | 来源数据集名 |
 | `statement` | 形式化命题（已归一化为单行） |
 | `proof` | 证明（Metamath 为 label 序列；Lean 为证明脚本；ProofNet 为自然语言证明） |
@@ -41,6 +42,7 @@ python3 -m src clean --dataset mathlib4 --adapter lean --raw data/raw/mathlib4/M
 python3 -m src clean --dataset setmm     --raw data/raw/setmm/set.mm           --out data/processed/setmm.jsonl
 python3 -m src clean --dataset minif2f   --adapter lean --raw data/raw/minif2f/lean/src --out data/processed/minif2f.jsonl --no-require-proof
 python3 -m src clean --dataset proofnet  --raw data/raw/proofnet/benchmark     --out data/processed/proofnet.jsonl
+python3 -m src clean --dataset mathcomp  --raw data/raw/mathcomp               --out data/processed/mathcomp.jsonl
 
 # 压缩以纳入版本库
 gzip -9 -k data/processed/*.jsonl
