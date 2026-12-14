@@ -111,6 +111,13 @@ python scripts/upload_to_hf.py --repo-id your-org/theorem-corpus --no-readme
 数据集卡片（README.md），然后上传目录内全部数据文件。token 读取顺序：
 `--token` → `HF_TOKEN` 环境变量 → `huggingface-cli login` 缓存。
 
+国内网络直连 `huggingface.co` 可能失败，可走镜像（`huggingface_hub` 原生支持）：
+
+```bash
+HF_ENDPOINT=https://hf-mirror.com python scripts/upload_to_hf.py --repo-id your-org/theorem-corpus
+# 或等价地：python scripts/upload_to_hf.py --repo-id ... --endpoint https://hf-mirror.com
+```
+
 ## 后续路线
 
 - 完成「检索」阶段：核对注册表各条目的 URL、许可证、规模与字段，补充遗漏数据集。

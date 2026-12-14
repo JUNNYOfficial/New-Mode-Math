@@ -11,12 +11,14 @@ Examples::
 
     HF_TOKEN=hf_xxx python scripts/upload_to_hf.py --repo-id your-org/theorem-corpus
     python scripts/upload_to_hf.py --repo-id your-org/theorem-corpus --dir data/processed --private
+    HF_ENDPOINT=https://hf-mirror.com python scripts/upload_to_hf.py --repo-id your-org/theorem-corpus
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -161,13 +163,18 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--repo-id", required=True, help="target repo, e.g. your-org/theorem-corpus")
     parser.add_argument("--dir", default=str(DEFAULT_DIR), help="directory to upload (default: data/processed)")
     parser.add_argument("--token", default=None, help="HF token (default: HF_TOKEN env or cached login)")
+    parser.add_argument(
+        "--endpoint",
+        default=os.environ.get("HF_ENDPOINT", "https://huggingface.co"),
+        help="HF endpoint (default: HF_ENDPOINT env or huggingface.co; use https://hf-mirror.com in mainland)",
+    )
     parser.add_argument("--private", action="store_true", help="create a private repo")
     parser.add_argument("--no-readme", action="store_true", help="do not generate a dataset card")
     parser.add_argument("--message", default="Upload cleaned theorem corpus", help="commit message")
     args = parser.parse_args(argv)
 
     token = resolve_token(args.token)
-    api = HfApi(token=token)
+    api = HfApi(token=token, endpoint=args.endpoint)
 
     src = Path(args.dir)
     if not src.is_dir():
