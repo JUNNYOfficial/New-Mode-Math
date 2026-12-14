@@ -1,6 +1,28 @@
 {
-  "total_records": 415208,
+  "total_records": 698264,
   "datasets": {
+    "afp": {
+      "prover": "isabelle",
+      "dataset": "afp",
+      "records": 283056,
+      "with_proof": 283056,
+      "field": {
+        "other": 283056
+      },
+      "license": {
+        "BSD-3-Clause or LGPL (per entry)": 283056
+      },
+      "proof_len": {
+        "min": 1,
+        "median": 76.0,
+        "max": 219888
+      },
+      "num_steps": {
+        "min": 1,
+        "median": 1.0,
+        "max": 1572
+      }
+    },
     "coq-facts-props-proofs": {
       "prover": "coq",
       "dataset": "coq-facts-props-proofs",
