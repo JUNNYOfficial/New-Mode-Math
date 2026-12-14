@@ -1,8 +1,12 @@
 {
   "description": "AI4Science 形式化定理证明语料：跨 Lean / Coq / Metamath 的统一 schema，每条记录含 statement / proof / proof_len / num_steps / field / license 等字段。",
   "license": "mixed (see per-record 'license' field and SOURCES.md)",
-  "total_num_rows": 415208,
+  "total_num_rows": 698264,
   "splits": {
+    "afp": {
+      "file_name": "afp.parquet",
+      "num_examples": 283056
+    },
     "coq-facts-props-proofs": {
       "file_name": "coq-facts-props-proofs.parquet",
       "num_examples": 165978
@@ -30,6 +34,6 @@
   },
   "combined": {
     "file_name": "all.parquet",
-    "num_examples": 415208
+    "num_examples": 698264
   }
 }
