@@ -62,3 +62,26 @@ gzip -9 -k data/processed/*.jsonl
 - 因许可证不兼容或存在使用限制而**排除/标记**的数据集（详见 `configs/datasets.json`）：
   - `coqgym`：**excluded**（捆绑 123 个第三方 Coq 项目，许可证不兼容，arxiv 2403.12627 §3）。
   - `proverbench`：**flagged**（DeepSeek Model License 有使用场景限制，使用前需人工复核）。
+
+## LeanDojo v2 精确抽取（本地升级，可选）
+
+当前 mathlib4 用的是轻量 Lean 源码解析器（statement + proof）。如需 **tactic 级轨迹**（`state_before / state_after / tactic / premises`），需在有 Lean 工具链 + GPU 的本地机器上跑 LeanDojo v2：
+
+```bash
+curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh
+pip install lean-dojo-v2
+pip install git+https://github.com/stanford-centaur/PyPantograph
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu126
+export GITHUB_ACCESS_TOKEN=<token>
+```
+
+```python
+from lean_dojo_v2.database import DynamicDatabase
+DynamicDatabase().trace_repository(
+    url="https://github.com/leanprover-community/mathlib4",
+    commit="<固定 commit sha>",
+    build_deps=False,
+)
+```
+
+再用 `lean_dojo_v2.lean_dojo.data_extraction.dataset` 转成 JSONL 后接入本仓库的 `clean` 管线。

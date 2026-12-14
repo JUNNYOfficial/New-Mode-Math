@@ -1,0 +1,191 @@
+{
+  "total_records": 415208,
+  "datasets": {
+    "coq-facts-props-proofs": {
+      "prover": "coq",
+      "dataset": "coq-facts-props-proofs",
+      "records": 165978,
+      "with_proof": 165978,
+      "field": {
+        "other": 165978
+      },
+      "license": {
+        "MIT": 35927,
+        "LGPL-2.1-only": 31253,
+        "CECILL-1.0": 20349,
+        "LGPL-3.0-only": 11080,
+        "UniMath": 10527,
+        "MPL-2.0": 9175,
+        "CECILL-C": 8178,
+        "GPL-2.0-only": 6734,
+        "CECILL-2.1": 6072,
+        "LGPL-2.1-or-later": 5524,
+        "CECILL-B": 4164,
+        "GPL-3.0-only": 3151,
+        "Apache-2.0": 3061,
+        "BSD-3-Clause": 3002,
+        "GPL-3.0-or-later": 2973,
+        "BSD-2-Clause": 2504,
+        "LGPL-3.0-or-later": 1966,
+        "CECILL-2.0": 338
+      },
+      "proof_len": {
+        "min": 2,
+        "median": 116.0,
+        "max": 177573
+      },
+      "num_steps": {
+        "min": 1,
+        "median": 1.0,
+        "max": 1
+      }
+    },
+    "mathcomp": {
+      "prover": "coq",
+      "dataset": "mathcomp",
+      "records": 16054,
+      "with_proof": 16054,
+      "field": {
+        "algebra": 10972,
+        "logic": 3836,
+        "order_theory": 1191,
+        "test_suite": 55
+      },
+      "license": {
+        "CeCILL-B": 16054
+      },
+      "proof_len": {
+        "min": 4,
+        "median": 56.0,
+        "max": 37896
+      },
+      "num_steps": {
+        "min": 1,
+        "median": 1.0,
+        "max": 629
+      }
+    },
+    "mathlib4": {
+      "prover": "lean4",
+      "dataset": "mathlib4",
+      "records": 183731,
+      "with_proof": 183731,
+      "field": {
+        "algebra": 49646,
+        "analysis": 23088,
+        "topology": 16961,
+        "data": 15991,
+        "category_theory": 12346,
+        "order_theory": 10947,
+        "measure_theory": 9874,
+        "linear_algebra": 9817,
+        "number_theory": 5905,
+        "combinatorics": 5694,
+        "geometry": 4763,
+        "probability": 3450,
+        "logic": 3392,
+        "algebraic_geometry": 3072,
+        "set_theory": 2540,
+        "algebraic_topology": 1902,
+        "basic": 1813,
+        "meta": 1315,
+        "dynamics": 786,
+        "control_theory": 205,
+        "information_theory": 138,
+        "condensed": 86
+      },
+      "license": {
+        "Apache-2.0": 183731
+      },
+      "proof_len": {
+        "min": 1,
+        "median": 84,
+        "max": 20502
+      },
+      "num_steps": {
+        "min": 1,
+        "median": 3,
+        "max": 553
+      }
+    },
+    "minif2f": {
+      "prover": "lean3",
+      "dataset": "minif2f",
+      "records": 489,
+      "with_proof": 155,
+      "field": {
+        "algebra": 192,
+        "olympiad": 157,
+        "number_theory": 136,
+        "other": 4
+      },
+      "license": {
+        "Apache-2.0": 489
+      },
+      "proof_len": {
+        "min": 0,
+        "median": 0,
+        "max": 2082
+      },
+      "num_steps": {
+        "min": 0,
+        "median": 0,
+        "max": 88
+      }
+    },
+    "proofnet": {
+      "prover": "lean3",
+      "dataset": "proofnet",
+      "records": 369,
+      "with_proof": 369,
+      "field": {
+        "algebra": 115,
+        "other": 108,
+        "topology": 60,
+        "analysis": 58,
+        "linear_algebra": 28
+      },
+      "license": {
+        "MIT": 369
+      },
+      "proof_len": {
+        "min": 73,
+        "median": 589,
+        "max": 3926
+      },
+      "num_steps": {
+        "min": 3,
+        "median": 7,
+        "max": 115
+      }
+    },
+    "setmm": {
+      "prover": "metamath",
+      "dataset": "setmm",
+      "records": 48587,
+      "with_proof": 48587,
+      "field": {
+        "set_theory": 25743,
+        "propositional_logic": 9587,
+        "analysis": 4357,
+        "number_theory": 4083,
+        "other": 3157,
+        "predicate_logic": 1640,
+        "geometry": 20
+      },
+      "license": {
+        "CC0-1.0": 48587
+      },
+      "proof_len": {
+        "min": 3,
+        "median": 741,
+        "max": 3932038
+      },
+      "num_steps": {
+        "min": 1,
+        "median": 184,
+        "max": 1141361
+      }
+    }
+  }
+}
