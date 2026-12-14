@@ -95,19 +95,50 @@ def _yaml_scalar(value: str) -> str:
     return value
 
 
-def build_card(files: list[Path], repo_id: str) -> str:
-    """Generate a minimal dataset card with YAML frontmatter."""
+_VALID_LICENSES = [
+    "cc-by-nc-nd-4.0", "cc-by-nc-sa-4.0", "cc-by-nc-4.0", "cc-by-sa-4.0",
+    "cc-by-nc-nd-3.0", "cc-by-nc-sa-3.0", "cc-by-nc-3.0", "cc-by-sa-3.0",
+    "cc-by-4.0", "cc-by-3.0", "cc-by-2.5", "cc-by-2.0", "cc0-1.0",
+    "apache-2.0", "bsd-3-clause", "bsd-2-clause", "cecill-2.1", "cecill-b",
+    "cecill-c", "lgpl-3.0", "lgpl-2.1", "gpl-3.0", "gpl-2.0", "agpl-3.0",
+    "mpl-2.0", "epl-2.0", "eupl-1.2", "eupl-1.1", "odbl", "odc-by", "pddl",
+    "wtfpl", "unlicense", "zlib", "isc", "afl-3.0", "artistic-2.0", "ofl-1.1",
+    "mit",
+]
+
+
+def normalize_license(raw: str) -> str:
+    """Map a human-readable license string to an HF-accepted identifier."""
+    text = raw.lower()
+    matches = [lid for lid in _VALID_LICENSES if lid in text]
+    return matches[0] if len(matches) == 1 else "other"
+
+
+def _collect_meta(files: list[Path]) -> tuple[set[str], set[str]]:
     registry = _load_registry()
     licenses: set[str] = set()
     provers: set[str] = set()
-    total_rows = 0
-
     for f in files:
         entry = registry.get(f.stem)
         if entry:
             if entry.get("license"):
                 licenses.add(str(entry["license"]))
             provers.update(entry.get("provers", []))
+    return licenses, provers
+
+
+def resolve_license(files: list[Path]) -> str:
+    licenses, _ = _collect_meta(files)
+    raw = ", ".join(sorted(licenses))
+    return normalize_license(raw) if raw else "other"
+
+
+def build_card(files: list[Path], repo_id: str) -> str:
+    """Generate a minimal dataset card with YAML frontmatter."""
+    _, provers = _collect_meta(files)
+    total_rows = 0
+
+    for f in files:
         if f.suffix.lower() in LINE_SUFFIXES:
             try:
                 total_rows += _count_lines(f)
@@ -116,7 +147,7 @@ def build_card(files: list[Path], repo_id: str) -> str:
 
     tags = {"formal-proofs", "theorem-proving", "ai4science", *sorted(provers)}
     pretty = repo_id.split("/")[-1]
-    license_val = ", ".join(sorted(licenses)) if licenses else "other"
+    license_val = resolve_license(files)
 
     lines = [
         "---",
@@ -195,6 +226,16 @@ def main(argv: list[str] | None = None) -> None:
     if not args.no_readme and not readme.exists():
         readme.write_text(build_card(files, args.repo_id), encoding="utf-8")
         print(f"Generated dataset card -> {readme}")
+
+    license_file = src / "LICENSE"
+    if resolve_license(files) == "other" and not license_file.exists():
+        licenses, _ = _collect_meta(files)
+        license_file.write_text(
+            "Mixed / per-source licenses. See configs/datasets.json for details:\n"
+            + "".join(f"- {lic}\n" for lic in sorted(licenses)),
+            encoding="utf-8",
+        )
+        print(f"Wrote LICENSE note (license=other) -> {license_file}")
 
     print(f"Uploading {len(files)} data file(s) from {src} ...")
     api.upload_folder(
