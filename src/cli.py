@@ -76,6 +76,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("stats", help="generate data/stats.json from cleaned data")
     sub.add_parser("export-hf", help="export cleaned data to HuggingFace parquet")
     sub.add_parser("split", help="split cleaned data into train/valid/test")
+    sub.add_parser("reproduce", help="one-command full reproduction (download->clean->export)")
 
     nd = sub.add_parser("near-dedup", help="MinHash+LSH semantic near-duplicate dedup")
     nd.add_argument("--input", action="append", dest="inputs", required=True,
@@ -148,6 +149,11 @@ def main(argv: list[str] | None = None) -> None:
         from . import split as split_module
 
         split_module.main()
+
+    elif args.command == "reproduce":
+        from . import reproduce as reproduce_module
+
+        reproduce_module.main()
 
     elif args.command == "near-dedup":
         from .near_dedup import dedup_near

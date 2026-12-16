@@ -39,6 +39,8 @@
 
 版本已固定（见 `configs/datasets.json` 的 `commit` / `release` / `revision` 字段），重跑可得到确定性结果。
 
+> 或直接运行 `python3 -m src reproduce` 一键完成「下载 → 清洗 → 压缩 → stats → export-hf → split」全部步骤（`raw_path` 已记录在 registry 中）。
+
 ```bash
 # 下载原始数据（全部 7 个数据集，含 afp tarball 与 coq-facts parquet）
 python3 -m src download --dataset mathlib4 --dataset setmm --dataset minif2f --dataset proofnet --dataset mathcomp --dataset afp --dataset coq-facts-props-proofs
