@@ -10,9 +10,11 @@ from .registry import load_datasets
 DEFAULT_RAW = Path("data/raw")
 
 # Datasets pulled as a single file rather than a git clone.
+# The commit is read from the registry (single source of truth); falls back
+# to the repo's default branch when no commit is pinned.
 FILE_DOWNLOADS = {
     "setmm": {
-        "url": "https://raw.githubusercontent.com/metamath/set.mm/develop/set.mm",
+        "repo": "metamath/set.mm",
         "file": "set.mm",
     },
 }
@@ -54,8 +56,10 @@ def download_one(dataset: dict, raw_root: Path) -> tuple[str, str]:
         target = dest / spec["file"]
         if target.exists():
             return "skip", "already present"
-        subprocess.run(["curl", "-fsSL", "-o", str(target), spec["url"]], check=True)
-        return "ok", f"file -> {target.name}"
+        commit = dataset.get("commit", "develop")
+        url = f"https://raw.githubusercontent.com/{spec['repo']}/{commit}/{spec['file']}"
+        subprocess.run(["curl", "-fsSL", "-o", str(target), url], check=True)
+        return "ok", f"file -> {target.name} @ {commit[:7]}"
 
     if name in HF_PARQUET:
         spec = HF_PARQUET[name]
@@ -88,6 +92,13 @@ def download_one(dataset: dict, raw_root: Path) -> tuple[str, str]:
         if (dest / ".git").exists():
             return "skip", "already present"
         subprocess.run(["git", "clone", "--depth", "1", url, str(dest)], check=True)
+        commit = dataset.get("commit")
+        if commit:
+            subprocess.run(
+                ["git", "-C", str(dest), "fetch", "--depth", "1", "origin", commit], check=True
+            )
+            subprocess.run(["git", "-C", str(dest), "checkout", commit], check=True)
+            return "ok", f"git clone @ {commit[:7]}"
         return "ok", "git clone"
 
     return "skip", f"no download strategy for {url}"
