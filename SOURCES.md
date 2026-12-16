@@ -37,25 +37,29 @@
 
 ## 复现方式
 
+版本已固定（见 `configs/datasets.json` 的 `commit` / `release` / `revision` 字段），重跑可得到确定性结果。
+
 ```bash
-# 下载原始数据
-python3 -m src download --dataset mathlib4 --dataset setmm --dataset minif2f --dataset proofnet
+# 下载原始数据（全部 7 个数据集，含 afp tarball 与 coq-facts parquet）
+python3 -m src download --dataset mathlib4 --dataset setmm --dataset minif2f --dataset proofnet --dataset mathcomp --dataset afp --dataset coq-facts-props-proofs
 
 # 清洗（默认阶段：normalize -> enrich -> dedup -> filter -> validate）
-python3 -m src clean --dataset mathlib4 --adapter lean --raw data/raw/mathlib4/Mathlib --out data/processed/mathlib4.jsonl
-python3 -m src clean --dataset setmm     --raw data/raw/setmm/set.mm           --out data/processed/setmm.jsonl
-python3 -m src clean --dataset minif2f   --adapter lean --raw data/raw/minif2f/lean/src --out data/processed/minif2f.jsonl --no-require-proof
-python3 -m src clean --dataset proofnet  --raw data/raw/proofnet/benchmark     --out data/processed/proofnet.jsonl
-python3 -m src clean --dataset mathcomp  --raw data/raw/mathcomp               --out data/processed/mathcomp.jsonl
-# coq-facts-props-proofs 需先手动下载 parquet（见下方说明），再清洗
+python3 -m src clean --dataset mathlib4 --raw data/raw/mathlib4/Mathlib --out data/processed/mathlib4.jsonl
+python3 -m src clean --dataset setmm    --raw data/raw/setmm/set.mm       --out data/processed/setmm.jsonl
+python3 -m src clean --dataset minif2f  --raw data/raw/minif2f/lean/src   --out data/processed/minif2f.jsonl --no-require-proof
+python3 -m src clean --dataset proofnet --raw data/raw/proofnet/benchmark --out data/processed/proofnet.jsonl
+python3 -m src clean --dataset mathcomp --raw data/raw/mathcomp           --out data/processed/mathcomp.jsonl
+python3 -m src clean --dataset afp      --raw data/raw/afp                --out data/processed/afp.jsonl
 python3 -m src clean --dataset coq-facts-props-proofs --raw data/raw/coq-facts-props-proofs/data --out data/processed/coq-facts-props-proofs.jsonl
 
 # 压缩以纳入版本库
-gzip -9 -k data/processed/*.jsonl
+gzip -9 -kf data/processed/*.jsonl
+
+# 下游导出
+python3 -m src stats && python3 -m src export-hf && python3 -m src split
 ```
 
-> coq-facts-props-proofs 的 parquet 来自 HuggingFace，需手动下载（或使用 `HF_ENDPOINT=https://hf-mirror.com`）：
-> `data/facts.parquet`、`data/info.parquet`、`data/props-proofs.parquet`。
+> 版本固定：`mathlib4/mathcomp/minif2f/proofnet/setmm` 用 `commit`（git SHA）；`afp` 用 `release`（`afp-2026-12-12.tar.gz`）；`coq-facts-props-proofs` 用 `revision`（HuggingFace SHA）。
 
 ## 许可与合规说明
 
