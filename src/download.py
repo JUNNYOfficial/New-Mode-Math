@@ -27,14 +27,16 @@ SKIP = {
     "pisa": "8GB archive.org tarball (https://archive.org/download/afp_extractions.tar/afp_extractions.tar.gz); download manually",
 }
 
-# Datasets pulled as a .tar.gz archive and extracted.
+# Datasets pulled as a .tar.gz archive and extracted. The release date is read
+# from the registry (single source of truth); "current" means latest.
 TARBALL_DOWNLOADS = {
     "afp": {
-        "url": "https://www.isa-afp.org/release/afp-current.tar.gz",
+        "url_template": "https://www.isa-afp.org/release/afp-{release}.tar.gz",
     },
 }
 
-# HuggingFace parquet datasets (downloaded via hf-mirror).
+# HuggingFace parquet datasets (downloaded via hf-mirror). The revision is read
+# from the registry; "main" means the default branch.
 HF_PARQUET = {
     "coq-facts-props-proofs": {
         "repo": "florath/coq-facts-props-proofs-gen0-v1",
@@ -63,7 +65,8 @@ def download_one(dataset: dict, raw_root: Path) -> tuple[str, str]:
 
     if name in HF_PARQUET:
         spec = HF_PARQUET[name]
-        base = f"https://hf-mirror.com/datasets/{spec['repo']}/resolve/main/data"
+        revision = dataset.get("revision", "main")
+        base = f"https://hf-mirror.com/datasets/{spec['repo']}/resolve/{revision}/data"
         data_dir = dest / "data"
         data_dir.mkdir(parents=True, exist_ok=True)
         for fname in spec["files"]:
@@ -73,19 +76,21 @@ def download_one(dataset: dict, raw_root: Path) -> tuple[str, str]:
             subprocess.run(
                 ["curl", "-fsSL", "-o", str(target), f"{base}/{fname}.parquet"], check=True
             )
-        return "ok", "hf parquet"
+        return "ok", f"hf parquet @ {revision[:7]}"
 
     if name in TARBALL_DOWNLOADS:
         spec = TARBALL_DOWNLOADS[name]
+        release = dataset.get("release", "current")
+        url = spec["url_template"].format(release=release)
         marker = dest / ".extracted"
         if marker.exists():
             return "skip", "already present"
         tarball = dest / "archive.tar.gz"
-        subprocess.run(["curl", "-fsSL", "-o", str(tarball), spec["url"]], check=True)
+        subprocess.run(["curl", "-fsSL", "-o", str(tarball), url], check=True)
         subprocess.run(["tar", "-xzf", str(tarball), "-C", str(dest)], check=True)
         tarball.unlink(missing_ok=True)
         marker.touch()
-        return "ok", "tar.gz extracted"
+        return "ok", f"tar.gz extracted @ {release}"
 
     url = dataset.get("url", "")
     if "github.com" in url or url.endswith(".git"):
