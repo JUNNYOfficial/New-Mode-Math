@@ -7,7 +7,7 @@
       "url": "https://github.com/openai/miniF2F",
       "provers": ["lean3", "metamath", "isabelle", "hol-light"],
       "format": "source",
-      "adapter": "minif2f",
+      "adapter": "lean",
       "license": "split-by-prover: Metamath=MIT, Lean/Isabelle=Apache-2.0, HOL Light=BSD-2-Clause (FreeBSD)",
       "size_hint": "244 statements (x2 splits); HOL Light 165",
       "status": "verified",
