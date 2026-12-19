@@ -76,7 +76,9 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("stats", help="generate data/stats.json from cleaned data")
     sub.add_parser("export-hf", help="export cleaned data to HuggingFace parquet")
     sub.add_parser("split", help="split cleaned data into train/valid/test")
-    sub.add_parser("reproduce", help="one-command full reproduction (download->clean->export)")
+    rep = sub.add_parser("reproduce", help="one-command full reproduction (download->clean->export)")
+    rep.add_argument("--near-dedup", action="store_true",
+                     help="run cross-dataset MinHash+LSH near-dedup after cleaning")
 
     nd = sub.add_parser("near-dedup", help="MinHash+LSH semantic near-duplicate dedup")
     nd.add_argument("--input", action="append", dest="inputs", required=True,
@@ -153,7 +155,7 @@ def main(argv: list[str] | None = None) -> None:
     elif args.command == "reproduce":
         from . import reproduce as reproduce_module
 
-        reproduce_module.main()
+        reproduce_module.main(near_dedup=args.near_dedup)
 
     elif args.command == "near-dedup":
         from .near_dedup import dedup_near

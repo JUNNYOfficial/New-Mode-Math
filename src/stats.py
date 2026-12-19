@@ -50,6 +50,8 @@ def main(argv: list[str] | None = None) -> None:
         lens: list[int] = []
         steps: list[int] = []
         prover = dataset = None
+        max_len = (0, None)
+        max_steps = (0, None)
 
         for r in _iter(path):
             records += 1
@@ -59,8 +61,14 @@ def main(argv: list[str] | None = None) -> None:
             licenses[r.get("license", "?")] = licenses.get(r.get("license", "?"), 0) + 1
             if r.get("proof"):
                 with_proof += 1
-            lens.append(r.get("proof_len", 0))
-            steps.append(r.get("num_steps", 0))
+            pl = r.get("proof_len", 0)
+            ns = r.get("num_steps", 0)
+            if pl > max_len[0]:
+                max_len = (pl, r.get("theorem_name"))
+            if ns > max_steps[0]:
+                max_steps = (ns, r.get("theorem_name"))
+            lens.append(pl)
+            steps.append(ns)
 
         total += records
         datasets[name] = {
@@ -70,8 +78,8 @@ def main(argv: list[str] | None = None) -> None:
             "with_proof": with_proof,
             "field": dict(sorted(fields.items(), key=lambda kv: -kv[1])),
             "license": dict(sorted(licenses.items(), key=lambda kv: -kv[1])),
-            "proof_len": {"min": min(lens), "median": _median(lens), "max": max(lens)},
-            "num_steps": {"min": min(steps), "median": _median(steps), "max": max(steps)},
+            "proof_len": {"min": min(lens), "median": _median(lens), "max": max(lens), "max_theorem": max_len[1]},
+            "num_steps": {"min": min(steps), "median": _median(steps), "max": max(steps), "max_theorem": max_steps[1]},
         }
 
     result = {"total_records": total, "datasets": datasets}

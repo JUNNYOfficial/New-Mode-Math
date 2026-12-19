@@ -23,7 +23,15 @@ def _gzip_jsonl() -> None:
     print("gzip done")
 
 
-def main(argv: list[str] | None = None) -> None:
+def _near_dedup_all(processed: Path = PROCESSED, threshold: float = 0.8) -> None:
+    from .near_dedup import dedup_near
+
+    inputs = [p for p in sorted(processed.glob("*.jsonl.gz")) if p.name != "near_dedup.jsonl.gz"]
+    result = dedup_near(inputs, processed / "near_dedup.jsonl.gz", threshold)
+    print(f"  near-dedup: {result}")
+
+
+def main(argv: list[str] | None = None, near_dedup: bool = False) -> None:
     targets = [d for d in load_datasets() if d.get("raw_path")]
 
     for d in targets:
@@ -40,6 +48,10 @@ def main(argv: list[str] | None = None) -> None:
         print(f"  clean: records={stats['output.records']} invalid={invalid}")
 
     _gzip_jsonl()
+
+    if near_dedup:
+        print("=== near-dedup ===")
+        _near_dedup_all()
 
     from . import export_hf as export_mod
     from . import split as split_mod
