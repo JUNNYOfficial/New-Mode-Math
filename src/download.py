@@ -17,6 +17,10 @@ FILE_DOWNLOADS = {
         "repo": "metamath/set.mm",
         "file": "set.mm",
     },
+    "isetmm": {
+        "repo": "metamath/set.mm",
+        "file": "iset.mm",
+    },
 }
 
 # Datasets we deliberately do not auto-download (with the reason).

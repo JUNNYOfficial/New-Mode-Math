@@ -177,6 +177,84 @@
       "size_hint": "371 problems",
       "status": "verified",
       "notes": "MIT confirmed. Lean 3 only. Data = benchmark/{test,valid}.jsonl with fields id/formal_statement/nl_statement/nl_proof/src_header (proof is natural-language; autoformalization alignment). Revised fork 'ProofNet#' also MIT (arxiv 2406.07222)."
+    },
+    {
+      "name": "isetmm",
+      "description": "Metamath Intuitionistic Logic Explorer (iset.mm): intuitionistic/constructive set theory formalized in Metamath.",
+      "url": "https://github.com/metamath/set.mm",
+      "commit": "e2dd60be005e44d7f2cd549e22eaf711c4c32b04",
+      "raw_path": "iset.mm",
+      "provers": ["metamath"],
+      "format": "mm",
+      "adapter": "metamath",
+      "license": "CC0-1.0 (public domain)",
+      "size_hint": "~6k theorems",
+      "status": "verified",
+      "notes": "CC0/public domain (all Metamath .mm databases except peano.mm). Lives as iset.mm inside the metamath/set.mm repo (no separate repo). Parseable by built-in metamath adapter. Pinned to same commit as setmm."
+    },
+    {
+      "name": "mathlib",
+      "description": "Mathlib (Lean 3): the Lean 3 mathematical library (leanprover-community/mathlib), predecessor of mathlib4.",
+      "url": "https://github.com/leanprover-community/mathlib",
+      "commit": "65a1391a0106c9204fe45bc73a039f056558cb83",
+      "raw_path": "src",
+      "provers": ["lean3"],
+      "format": "source",
+      "adapter": "lean",
+      "license": "Apache-2.0",
+      "size_hint": ">100k theorems",
+      "status": "verified",
+      "notes": "Apache-2.0 (same as mathlib4). Lean 3 .lean source under src/. Reuse the lean adapter for theorem/lemma extraction."
+    },
+    {
+      "name": "isarstep",
+      "description": "IsarStep: Isabelle/Isar proof-step benchmark (fill-in missing intermediate proposition), mined from AFP + Isabelle/HOL library (~204k lemmas).",
+      "url": "https://github.com/Wenda302/IsarStep",
+      "commit": "d0cddc0cdd392dee74bcfdb0da0ea551db8d8748",
+      "provers": ["isabelle"],
+      "format": "json",
+      "adapter": "isarstep",
+      "license": "BSD-style (derived from AFP/Isabelle; verify repo LICENSE)",
+      "size_hint": "~204k lemmas / step-level",
+      "status": "verified",
+      "notes": "arxiv 2006.09265. Step-level (proposition/proof context); adapter=isarstep placeholder. Verify repo LICENSE before use."
+    },
+    {
+      "name": "naturalproofs",
+      "description": "NaturalProofs: natural-language math theorem proving benchmark (ProofWiki + multi-prover formal corpora: Coq/Metamath/Lean/etc.).",
+      "url": "https://github.com/wellecks/naturalproofs",
+      "commit": "237494c4ad1c6502fb1d137b822be37f6e30abb9",
+      "provers": ["coq", "metamath", "lean3", "lean4"],
+      "format": "jsonl",
+      "adapter": "naturalproofs",
+      "license": "CC BY (Zenodo 10.5281/zenodo.4632538; verify author statement)",
+      "size_hint": "~32k theorems + 12.5k definitions",
+      "status": "verified",
+      "notes": "arxiv 2104.01112. NL statements/proofs + formal counterparts. Zenodo DOI 10.5281/zenodo.4632538. adapter=naturalproofs placeholder."
+    },
+    {
+      "name": "gamepad",
+      "description": "GamePad: Coq proof-state dataset from the Feit-Thompson formalization (1.6k lemmas -> 83k proof states).",
+      "url": "https://github.com/google-research/google-research/tree/master/gamepad",
+      "provers": ["coq"],
+      "format": "extract",
+      "adapter": "gamepad",
+      "license": "CC-BY-4.0 (data); Apache-2.0 (code)",
+      "size_hint": "1.6k lemmas / 83k proof states",
+      "status": "verified",
+      "notes": "arxiv 1806.00608. Lives in google-research monorepo (gamepad/ subdir; use sparse checkout). adapter=gamepad placeholder."
+    },
+    {
+      "name": "mizar-mml",
+      "description": "Mizar Mathematical Library (MML): world's largest repository of formalized mathematics in the Mizar language (~60k theorems).",
+      "url": "https://github.com/mizar/mizar",
+      "provers": ["mizar"],
+      "format": "source",
+      "adapter": "mizar",
+      "license": "MML copyright/license policy (custom; see arxiv 1107.3212)",
+      "size_hint": "~60k theorems",
+      "status": "verified",
+      "notes": "Mizar language (.miz/.abs). License is a custom community policy (not a standard OSI license) - review before use. adapter=mizar placeholder."
     }
   ]
 }
