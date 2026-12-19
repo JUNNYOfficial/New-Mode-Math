@@ -146,6 +146,11 @@ class TestAfpField(unittest.TestCase):
              "source": {"file": "data/raw/afp/thys/SomeUnknownEntry/SomeUnknownEntry.thy"}}
         self.assertEqual(enrich.classify_field(r), "other")
 
+    def test_authoritative_topic_and_license(self):
+        # "Green" has no keyword hint; the authoritative metadata maps it to analysis.
+        self.assertEqual(enrich._afp_field("data/raw/afp/thys/Green/Green.thy"), "analysis")
+        self.assertEqual(enrich._afp_license("data/raw/afp/thys/Green/Green.thy"), "BSD-3-Clause")
+
 
 class TestPushHf(unittest.TestCase):
     def test_normalize_flattens_nested_and_fills(self):
