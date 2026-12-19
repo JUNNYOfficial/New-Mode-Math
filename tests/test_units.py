@@ -6,6 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src import enrich
+from src import push_hf
 from src import split
 from src.adapters.coq import CoqAdapter
 from src.adapters.coqfacts import CoqFactsPropsProofsAdapter, _strip_proof
@@ -127,6 +128,46 @@ class TestSplit(unittest.TestCase):
             self.assertGreaterEqual(b, 0)
             self.assertLess(b, 100)
         self.assertEqual(split._bucket("abc"), split._bucket("abc"))
+
+
+class TestAfpField(unittest.TestCase):
+    def test_number_theory_entry(self):
+        r = {"dataset": "afp", "prover": "isabelle",
+             "source": {"file": "data/raw/afp/thys/Prime_Number_Theorem/Prime_Number_Theorem.thy"}}
+        self.assertEqual(enrich.classify_field(r), "number_theory")
+
+    def test_algebra_entry(self):
+        r = {"dataset": "afp", "prover": "isabelle",
+             "source": {"file": "data/raw/afp/thys/Polynomial_Factorization/Polynomial_Factorization.thy"}}
+        self.assertEqual(enrich.classify_field(r), "algebra")
+
+    def test_unknown_entry(self):
+        r = {"dataset": "afp", "prover": "isabelle",
+             "source": {"file": "data/raw/afp/thys/SomeUnknownEntry/SomeUnknownEntry.thy"}}
+        self.assertEqual(enrich.classify_field(r), "other")
+
+
+class TestPushHf(unittest.TestCase):
+    def test_normalize_flattens_nested_and_fills(self):
+        rec = {"id": "x", "prover": "lean4", "dataset": "d", "statement": "s",
+               "proof": "p", "imports": ["A"], "source": {"file": "a.lean"},
+               "proof_len": 2, "num_steps": 1}
+        out = push_hf._normalize(rec)
+        self.assertEqual(out["imports"], '["A"]')
+        self.assertEqual(out["source"], '{"file": "a.lean"}')
+        self.assertEqual(out["proof_len"], 2)
+        self.assertIsNone(out["statement_nl"])
+        self.assertEqual(len(out), 14)
+
+    def test_build_card_contains_sections(self):
+        names = ["mathlib4", "setmm", "minif2f", "proofnet", "mathcomp",
+                 "coq-facts-props-proofs", "afp"]
+        card = push_hf.build_card("acme/theorem-corpus", names, include_splits=True)
+        self.assertIn("## Statistics", card)
+        self.assertIn("## Splits", card)
+        self.assertIn("## Data sources", card)
+        self.assertIn("coq_facts_props_proofs", card)
+        self.assertIn("train", card)
 
 
 if __name__ == "__main__":

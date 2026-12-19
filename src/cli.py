@@ -80,6 +80,14 @@ def build_parser() -> argparse.ArgumentParser:
     rep.add_argument("--near-dedup", action="store_true",
                      help="run cross-dataset MinHash+LSH near-dedup after cleaning")
 
+    ph = sub.add_parser("push-hf", help="push cleaned data + splits to a HuggingFace dataset repo")
+    ph.add_argument("--repo-id", required=True, help="target repo, e.g. user/theorem-corpus")
+    ph.add_argument("--token", default=None, help="HF token (default: HF_TOKEN env or cached login)")
+    ph.add_argument("--endpoint", default=None, help="HF endpoint (default: HF_ENDPOINT env or huggingface.co)")
+    ph.add_argument("--private", action="store_true", help="create a private repo")
+    ph.add_argument("--no-splits", action="store_true", help="skip train/valid/test splits")
+    ph.add_argument("--no-card", action="store_true", help="skip custom card + LICENSE upload")
+
     nd = sub.add_parser("near-dedup", help="MinHash+LSH semantic near-duplicate dedup")
     nd.add_argument("--input", action="append", dest="inputs", required=True,
                     help="input .jsonl/.jsonl.gz (repeatable)")
@@ -156,6 +164,19 @@ def main(argv: list[str] | None = None) -> None:
         from . import reproduce as reproduce_module
 
         reproduce_module.main(near_dedup=args.near_dedup)
+
+    elif args.command == "push-hf":
+        from . import push_hf as push_module
+
+        result = push_module.push(
+            args.repo_id,
+            token=args.token,
+            endpoint=args.endpoint,
+            private=args.private,
+            include_splits=not args.no_splits,
+            no_card=args.no_card,
+        )
+        print(json.dumps(result, indent=2))
 
     elif args.command == "near-dedup":
         from .near_dedup import dedup_near

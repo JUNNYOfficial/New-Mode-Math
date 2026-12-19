@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 # mathlib4 top-level directory -> canonical domain tag (fallback: lowercased dir).
@@ -279,6 +280,45 @@ def _classify_minif2f(name: str) -> str:
     return "other"
 
 
+# AFP entry directory -> canonical domain tag. Lightweight keyword first pass;
+# the authoritative mapping is AFP's metadata/topics.toml (not captured here).
+AFP_FIELD_RULES = [
+    ("prime number", "number_theory"), ("number theory", "number_theory"),
+    ("zeta", "number_theory"), ("gauss", "number_theory"), ("quadratic", "number_theory"),
+    ("bertrand", "number_theory"), ("pnt", "number_theory"),
+    ("polynomial", "algebra"), ("galois", "algebra"), ("group", "algebra"),
+    ("ring", "algebra"), ("jordan", "algebra"), ("linear", "linear_algebra"),
+    ("matrix", "linear_algebra"), ("vector", "linear_algebra"), ("algebra", "algebra"),
+    ("analysis", "analysis"), ("integration", "analysis"), ("cauchy", "analysis"),
+    ("fourier", "analysis"), ("dirichlet", "analysis"),
+    ("measure", "measure_theory"), ("probability", "probability"), ("markov", "probability"),
+    ("topology", "topology"), ("category", "category_theory"), ("homology", "algebraic_topology"),
+    ("combinatorics", "combinatorics"), ("graph", "combinatorics"), ("ramsey", "combinatorics"),
+    ("geometry", "geometry"), ("triangle", "geometry"), ("projective", "geometry"),
+    ("logic", "logic"), ("lambda", "logic"), ("modal", "logic"), ("sequent", "logic"),
+    ("saturation", "logic"), ("resolution", "logic"), ("set theory", "set_theory"),
+    ("ordinal", "set_theory"), ("cardinal", "set_theory"), ("zfc", "set_theory"),
+    ("automata", "algorithms"), ("verification", "verification"), ("crypto", "verification"),
+    ("security", "verification"), ("program", "programming_languages"), ("semantics", "programming_languages"),
+]
+
+
+def _afp_field(file_path: str) -> str:
+    parts = Path(file_path).parts
+    entry = ""
+    if "thys" in parts:
+        idx = parts.index("thys")
+        if idx + 1 < len(parts):
+            entry = parts[idx + 1]
+    if not entry and len(parts) >= 2:
+        entry = parts[-2]
+    name = entry.lower().replace("_", " ").replace("-", " ")
+    for keyword, field in AFP_FIELD_RULES:
+        if re.search(r"\b" + re.escape(keyword) + r"\b", name):
+            return field
+    return "other"
+
+
 def classify_field(record: dict) -> str:
     dataset = record.get("dataset")
     prover = record.get("prover")
@@ -309,6 +349,15 @@ def classify_field(record: dict) -> str:
 
     if prover == "metamath":
         return _classify_tokens(record.get("statement", ""), record.get("theorem_name", ""))
+
+    if dataset == "afp":
+        src = record.get("source") or {}
+        if isinstance(src, str):
+            try:
+                src = json.loads(src)
+            except Exception:
+                src = {}
+        return _afp_field(src.get("file", ""))
 
     return "other"
 
