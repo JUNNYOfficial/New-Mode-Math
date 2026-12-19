@@ -77,7 +77,8 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("export-hf", help="export cleaned data to HuggingFace parquet")
     sub.add_parser("split", help="split cleaned data into train/valid/test")
     sub.add_parser("reproduce", help="one-command full reproduction (download->clean->export)")
-    sub.add_parser("refresh-afp", help="refresh AFP classification + regenerate stats/splits/parquet")
+    raf = sub.add_parser("refresh-afp", help="refresh AFP classification + regenerate stats/splits/parquet")
+    raf.add_argument("--fetch", action="store_true", help="force re-fetch AFP metadata")
 
     nd = sub.add_parser("near-dedup", help="MinHash+LSH semantic near-duplicate dedup")
     nd.add_argument("--input", action="append", dest="inputs", required=True,
@@ -159,7 +160,7 @@ def main(argv: list[str] | None = None) -> None:
     elif args.command == "refresh-afp":
         from . import refresh_afp as refresh_module
 
-        refresh_module.main()
+        refresh_module.main(argv=["--fetch"] if args.fetch else [])
 
     elif args.command == "near-dedup":
         from .near_dedup import dedup_near
