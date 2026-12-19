@@ -7,9 +7,11 @@ from .isabelle import IsabelleAdapter
 from .jsonl import JsonlAdapter
 from .lean import LeanAdapter
 from .metamath import MetamathAdapter
+from .mizar import MizarAdapter
+from .naturalproofs import NaturalProofsAdapter
 from .pisa import PisaAdapter
 
-__all__ = ["Adapter", "CoqAdapter", "CoqFactsPropsProofsAdapter", "IsabelleAdapter", "JsonlAdapter", "LeanAdapter", "MetamathAdapter", "PisaAdapter", "get_adapter"]
+__all__ = ["Adapter", "CoqAdapter", "CoqFactsPropsProofsAdapter", "IsabelleAdapter", "JsonlAdapter", "LeanAdapter", "MetamathAdapter", "MizarAdapter", "NaturalProofsAdapter", "PisaAdapter", "get_adapter"]
 
 
 def get_adapter(dataset_entry: dict, name: str | None = None) -> Adapter:
@@ -28,6 +30,10 @@ def get_adapter(dataset_entry: dict, name: str | None = None) -> Adapter:
         return PisaAdapter(dataset_entry)
     if name == "metamath":
         return MetamathAdapter(dataset_entry["name"])
+    if name == "mizar":
+        return MizarAdapter(dataset_entry)
+    if name == "naturalproofs":
+        return NaturalProofsAdapter(dataset_entry)
     raise ValueError(
         f"unknown adapter {name!r} for dataset {dataset_entry['name']!r} "
         "(implement a new adapter under src/adapters/)"
