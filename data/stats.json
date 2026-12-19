@@ -7,10 +7,27 @@
       "records": 283056,
       "with_proof": 283056,
       "field": {
-        "other": 283056
+        "algorithms": 59904,
+        "programming_languages": 47024,
+        "verification": 39592,
+        "logic": 29144,
+        "other": 24046,
+        "algebra": 21877,
+        "analysis": 13251,
+        "number_theory": 10986,
+        "combinatorics": 9216,
+        "geometry": 6865,
+        "category_theory": 6374,
+        "set_theory": 5592,
+        "probability": 5304,
+        "order_theory": 1914,
+        "topology": 1544,
+        "measure_theory": 423
       },
       "license": {
-        "BSD-3-Clause or LGPL (per entry)": 283056
+        "BSD-3-Clause": 266389,
+        "LGPL": 10014,
+        "BSD-3-Clause or LGPL (per entry)": 6653
       },
       "proof_len": {
         "min": 1,

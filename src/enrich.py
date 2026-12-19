@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 # mathlib4 top-level directory -> canonical domain tag (fallback: lowercased dir).
@@ -279,6 +280,148 @@ def _classify_minif2f(name: str) -> str:
     return "other"
 
 
+# Authoritative AFP topic -> canonical domain tag. Topics come from
+# metadata/entries/<name>.toml (snapshotted in configs/afp_metadata.json); we use
+# the first topic as the primary domain.
+AFP_TOPIC_FIELD = {
+    "Mathematics/Algebra": "algebra",
+    "Mathematics/Order": "order_theory",
+    "Mathematics/Analysis": "analysis",
+    "Mathematics/Measure and integration": "measure_theory",
+    "Mathematics/Probability theory": "probability",
+    "Mathematics/Number theory": "number_theory",
+    "Mathematics/Games and economics": "other",
+    "Mathematics/Geometry": "geometry",
+    "Mathematics/Topology": "topology",
+    "Mathematics/Graph theory": "combinatorics",
+    "Mathematics/Combinatorics": "combinatorics",
+    "Mathematics/Category theory": "category_theory",
+    "Mathematics/Physics": "other",
+    "Mathematics/Physics/Quantum information": "other",
+    "Mathematics/Misc": "other",
+    "Mathematics": "other",
+    "Logic": "logic",
+    "Logic/Philosophical aspects": "logic",
+    "Logic/General logic": "logic",
+    "Logic/General logic/Classical propositional logic": "logic",
+    "Logic/General logic/Classical first-order logic": "logic",
+    "Logic/General logic/Decidability of theories": "logic",
+    "Logic/General logic/Mechanization of proofs": "logic",
+    "Logic/General logic/Logics of knowledge and belief": "logic",
+    "Logic/General logic/Temporal logic": "logic",
+    "Logic/General logic/Modal logic": "logic",
+    "Logic/General logic/Paraconsistent logics": "logic",
+    "Logic/Computability": "logic",
+    "Logic/Set theory": "set_theory",
+    "Logic/Proof theory": "logic",
+    "Logic/Rewriting": "logic",
+    "Computer science": "other",
+    "Computer science/Artificial intelligence": "other",
+    "Computer science/Automata and formal languages": "algorithms",
+    "Computer science/Algorithms": "algorithms",
+    "Computer science/Algorithms/Graph": "algorithms",
+    "Computer science/Algorithms/Distributed": "algorithms",
+    "Computer science/Algorithms/Concurrent": "algorithms",
+    "Computer science/Algorithms/Online": "algorithms",
+    "Computer science/Algorithms/Geometry": "algorithms",
+    "Computer science/Algorithms/Approximation": "algorithms",
+    "Computer science/Algorithms/Mathematical": "algorithms",
+    "Computer science/Algorithms/Optimization": "algorithms",
+    "Computer science/Algorithms/Quantum computing": "algorithms",
+    "Computer science/Algorithms/Randomized": "algorithms",
+    "Computer science/Concurrency": "verification",
+    "Computer science/Concurrency/Process calculi": "verification",
+    "Computer science/Data management systems": "other",
+    "Computer science/Data structures": "algorithms",
+    "Computer science/Functional programming": "programming_languages",
+    "Computer science/Hardware": "verification",
+    "Computer science/Machine learning": "other",
+    "Computer science/Networks": "other",
+    "Computer science/Programming languages": "programming_languages",
+    "Computer science/Programming languages/Language definitions": "programming_languages",
+    "Computer science/Programming languages/Lambda calculi": "programming_languages",
+    "Computer science/Programming languages/Type systems": "programming_languages",
+    "Computer science/Programming languages/Logics": "programming_languages",
+    "Computer science/Programming languages/Compiling": "programming_languages",
+    "Computer science/Programming languages/Static analysis": "programming_languages",
+    "Computer science/Programming languages/Misc": "programming_languages",
+    "Computer science/Security": "verification",
+    "Computer science/Security/Cryptography": "verification",
+    "Computer science/Semantics and reasoning": "verification",
+    "Computer science/System description languages": "other",
+    "Tools": "other",
+}
+
+AFP_LICENSE_MAP = {"bsd": "BSD-3-Clause", "lgpl": "LGPL"}
+
+# Keyword fallback for entries missing from the metadata snapshot (e.g. renamed
+# since the release used to build data/processed).
+AFP_FIELD_RULES = [
+    ("prime number", "number_theory"), ("number theory", "number_theory"),
+    ("zeta", "number_theory"), ("gauss", "number_theory"), ("quadratic", "number_theory"),
+    ("bertrand", "number_theory"), ("pnt", "number_theory"),
+    ("polynomial", "algebra"), ("galois", "algebra"), ("group", "algebra"),
+    ("ring", "algebra"), ("jordan", "algebra"), ("linear", "linear_algebra"),
+    ("matrix", "linear_algebra"), ("vector", "linear_algebra"), ("algebra", "algebra"),
+    ("analysis", "analysis"), ("integration", "analysis"), ("cauchy", "analysis"),
+    ("fourier", "analysis"), ("dirichlet", "analysis"),
+    ("measure", "measure_theory"), ("probability", "probability"), ("markov", "probability"),
+    ("topology", "topology"), ("category", "category_theory"), ("homology", "algebraic_topology"),
+    ("combinatorics", "combinatorics"), ("graph", "combinatorics"), ("ramsey", "combinatorics"),
+    ("geometry", "geometry"), ("triangle", "geometry"), ("projective", "geometry"),
+    ("logic", "logic"), ("lambda", "logic"), ("modal", "logic"), ("sequent", "logic"),
+    ("saturation", "logic"), ("resolution", "logic"), ("set theory", "set_theory"),
+    ("ordinal", "set_theory"), ("cardinal", "set_theory"), ("zfc", "set_theory"),
+    ("automata", "algorithms"), ("verification", "verification"), ("crypto", "verification"),
+    ("security", "verification"), ("program", "programming_languages"), ("semantics", "programming_languages"),
+]
+
+_AFP_META: dict | None = None
+
+
+def _afp_metadata() -> dict:
+    global _AFP_META
+    if _AFP_META is None:
+        path = Path(__file__).resolve().parents[1] / "configs" / "afp_metadata.json"
+        try:
+            _AFP_META = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            _AFP_META = {}
+    return _AFP_META
+
+
+def _afp_entry(file_path: str) -> str:
+    parts = Path(file_path).parts
+    if "thys" in parts:
+        idx = parts.index("thys")
+        if idx + 1 < len(parts):
+            return parts[idx + 1]
+    if len(parts) >= 2:
+        return parts[-2]
+    return ""
+
+
+def _afp_field(file_path: str) -> str:
+    entry = _afp_entry(file_path)
+    meta = _afp_metadata().get(entry)
+    if meta and meta.get("topics"):
+        field = AFP_TOPIC_FIELD.get(meta["topics"][0])
+        if field:
+            return field
+    name = entry.lower().replace("_", " ").replace("-", " ")
+    for keyword, field in AFP_FIELD_RULES:
+        if re.search(r"\b" + re.escape(keyword) + r"\b", name):
+            return field
+    return "other"
+
+
+def _afp_license(file_path: str) -> str | None:
+    meta = _afp_metadata().get(_afp_entry(file_path))
+    if meta:
+        return AFP_LICENSE_MAP.get(meta.get("license"))
+    return None
+
+
 def classify_field(record: dict) -> str:
     dataset = record.get("dataset")
     prover = record.get("prover")
@@ -310,6 +453,15 @@ def classify_field(record: dict) -> str:
     if prover == "metamath":
         return _classify_tokens(record.get("statement", ""), record.get("theorem_name", ""))
 
+    if dataset == "afp":
+        src = record.get("source") or {}
+        if isinstance(src, str):
+            try:
+                src = json.loads(src)
+            except Exception:
+                src = {}
+        return _afp_field(src.get("file", ""))
+
     return "other"
 
 
@@ -327,6 +479,16 @@ def enrich_record(record: dict) -> dict:
     record["field"] = classify_field(record)
     if not record.get("license"):
         record["license"] = LICENSES.get(record.get("dataset"), "unknown")
+    if record.get("dataset") == "afp":
+        src = record.get("source") or {}
+        if isinstance(src, str):
+            try:
+                src = json.loads(src)
+            except Exception:
+                src = {}
+        per_entry = _afp_license(src.get("file", ""))
+        if per_entry:
+            record["license"] = per_entry
     return record
 
 

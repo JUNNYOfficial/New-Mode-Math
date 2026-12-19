@@ -1,0 +1,6621 @@
+{
+  "ABY3_Protocols": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security"
+    ]
+  },
+  "ADS_Functor": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "AI_Planning_Languages_Semantics": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Artificial intelligence"
+    ]
+  },
+  "AODV": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Concurrency/Process calculi"
+    ]
+  },
+  "AOT": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic",
+      "Mathematics"
+    ]
+  },
+  "AVL-Trees": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "AWN": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Concurrency/Process calculi"
+    ]
+  },
+  "Abel_Limit_Theorem": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Abortable_Linearizable_Modules": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Distributed"
+    ]
+  },
+  "Abs_Int_ITP2012": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Static analysis"
+    ]
+  },
+  "Abstract-Hoare-Logics": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Logics"
+    ]
+  },
+  "Abstract-Rewriting": {
+    "license": "lgpl",
+    "topics": [
+      "Logic/Rewriting"
+    ]
+  },
+  "Abstract_Argumentation": {
+    "_error": "HTTPError",
+    "license": "",
+    "topics": []
+  },
+  "Abstract_Completeness": {
+    "_error": "TimeoutError",
+    "license": "",
+    "topics": []
+  },
+  "Abstract_Consistency_Property": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Classical first-order logic",
+      "Logic/General logic/Mechanization of proofs",
+      "Logic/General logic/Modal logic",
+      "Logic/Proof theory",
+      "Logic/General logic"
+    ]
+  },
+  "Abstract_Soundness": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Proof theory"
+    ]
+  },
+  "Abstract_Substitution": {
+    "license": "bsd",
+    "topics": [
+      "Logic"
+    ]
+  },
+  "Ackermanns_not_PR": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Computability"
+    ]
+  },
+  "Actuarial_Mathematics": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Games and economics"
+    ]
+  },
+  "Adaptive_State_Counting": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages",
+      "Computer science/Algorithms"
+    ]
+  },
+  "Affine_Arithmetic": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Aggregation_Algebras": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Aho_Corasick": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms"
+    ]
+  },
+  "Akra_Bazzi": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Algebra_Towers": {
+    "_error": "HTTPError",
+    "license": "",
+    "topics": []
+  },
+  "Algebraic_Numbers": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Algebraic_VCs": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Allen_Calculus": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Temporal logic",
+      "Mathematics/Order"
+    ]
+  },
+  "Alpha_Beta_Pruning": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms",
+      "Mathematics/Games and economics"
+    ]
+  },
+  "Amicable_Numbers": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Amortized_Complexity": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Andrew_Monotone_Chain": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Geometry"
+    ]
+  },
+  "AnselmGod": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Philosophical aspects"
+    ]
+  },
+  "Applicative_Lifting": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Functional programming"
+    ]
+  },
+  "Approximate_Model_Counting": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Approximation",
+      "Computer science/Algorithms/Randomized"
+    ]
+  },
+  "Approximation_Algorithms": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Approximation"
+    ]
+  },
+  "Arbitrage_Probability_Correspondence": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Probability theory",
+      "Mathematics/Games and economics"
+    ]
+  },
+  "Archimedes_Cattle": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Architectural_Design_Patterns": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/System description languages"
+    ]
+  },
+  "Aristotles_Assertoric_Syllogistic": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Philosophical aspects"
+    ]
+  },
+  "Arith_Prog_Rel_Primes": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Arithmetic_Geometric_Mean": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "ArrowImpossibilityGS": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Games and economics"
+    ]
+  },
+  "Attack_Trees": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security"
+    ]
+  },
+  "Auto2_HOL": {
+    "license": "bsd",
+    "topics": [
+      "Tools"
+    ]
+  },
+  "Auto2_Imperative_HOL": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms",
+      "Computer science/Data structures"
+    ]
+  },
+  "AutoCorres2": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Logics",
+      "Computer science/Semantics and reasoning",
+      "Tools",
+      "Computer science/Programming languages/Language definitions"
+    ]
+  },
+  "AutoFocus-Stream": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Language definitions"
+    ]
+  },
+  "Automated_Stateful_Protocol_Verification": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security",
+      "Tools"
+    ]
+  },
+  "Automatic_Refinement": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Logics"
+    ]
+  },
+  "Axiom_Free_Ontological_Trinity": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Philosophical aspects",
+      "Logic/General logic/Mechanization of proofs",
+      "Logic/General logic/Modal logic"
+    ]
+  },
+  "BDD": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "BD_Security_Compositional": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security"
+    ]
+  },
+  "BMSSP_Correctness": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Graph"
+    ]
+  },
+  "BMSSP_Runtime_Extensions": {
+    "_error": "HTTPError",
+    "license": "",
+    "topics": []
+  },
+  "BNF_CC": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Functional programming",
+      "Tools"
+    ]
+  },
+  "BNF_Operations": {
+    "license": "bsd",
+    "topics": [
+      "Tools"
+    ]
+  },
+  "BTree": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data management systems",
+      "Computer science/Data structures"
+    ]
+  },
+  "Babai_Nearest_Plane": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security/Cryptography",
+      "Computer science/Algorithms/Mathematical"
+    ]
+  },
+  "Balog_Szemeredi_Gowers": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics",
+      "Mathematics/Graph theory"
+    ]
+  },
+  "Banach_Steinhaus": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Banach_Tarski": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Geometry"
+    ]
+  },
+  "Belief_Revision": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Logics of knowledge and belief"
+    ]
+  },
+  "Bell_Numbers_Spivey": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "BenOr_Kozen_Reif": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Mathematical"
+    ]
+  },
+  "Berlekamp_Zassenhaus": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Bernoulli": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis",
+      "Mathematics/Number theory"
+    ]
+  },
+  "Bertrands_Postulate": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Bessel": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "BinarySearchTree": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Binary_Code_Imprimitive": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Binding_Syntax_Theory": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Lambda calculi",
+      "Computer science/Functional programming",
+      "Logic/General logic/Mechanization of proofs"
+    ]
+  },
+  "Binomial-Heaps": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Binomial-Queues": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "BirdKMP": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Functional programming"
+    ]
+  },
+  "Birkhoff_Finite_Distributive_Lattices": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Bisimulation_Logic": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Modal logic"
+    ]
+  },
+  "Blue_Eyes": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Logics of knowledge and belief"
+    ]
+  },
+  "Bondy": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Boolean_Expression_Checkers": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms",
+      "Logic/General logic/Mechanization of proofs"
+    ]
+  },
+  "Boolos_Curious_Inference": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Philosophical aspects"
+    ]
+  },
+  "Boolos_Curious_Inference_Automated": {
+    "license": "bsd",
+    "topics": [
+      "Logic",
+      "Logic/Philosophical aspects",
+      "Logic/Computability",
+      "Logic/Proof theory",
+      "Logic/General logic",
+      "Computer science/Artificial intelligence",
+      "Tools"
+    ]
+  },
+  "Bounded_Deducibility_Security": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security"
+    ]
+  },
+  "Boustrophedon_Transform": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Broadcast_Psi": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Concurrency/Process calculi"
+    ]
+  },
+  "Brownian_Motion": {
+    "_error": "HTTPError",
+    "license": "",
+    "topics": []
+  },
+  "Budan_Fourier": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Buffons_Needle": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Probability theory",
+      "Mathematics/Geometry"
+    ]
+  },
+  "Buildings": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra",
+      "Mathematics/Geometry"
+    ]
+  },
+  "BurrowsWheeler": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms"
+    ]
+  },
+  "Busy_Beaver": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Computability"
+    ]
+  },
+  "BytecodeLogicJmlTypes": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Logics"
+    ]
+  },
+  "C2KA_DistributedSystems": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages",
+      "Mathematics/Algebra"
+    ]
+  },
+  "CAVA_Automata": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "CAVA_LTL_Modelchecker": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "CCS": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Concurrency/Process calculi"
+    ]
+  },
+  "CHERI-C_Memory_Model": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Semantics and reasoning"
+    ]
+  },
+  "CISC-Kernel": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security"
+    ]
+  },
+  "CNF_DNF_Exp_Blowup": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Classical propositional logic"
+    ]
+  },
+  "CRDT": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Distributed",
+      "Computer science/Data structures"
+    ]
+  },
+  "CRT_Product_Tree": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "CRYSTALS-Kyber": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security"
+    ]
+  },
+  "CRYSTALS-Kyber_Security": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security/Cryptography"
+    ]
+  },
+  "CSP_RefTK": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Concurrency/Process calculi",
+      "Computer science/Semantics and reasoning"
+    ]
+  },
+  "CVM_Distinct_Elements": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Randomized"
+    ]
+  },
+  "CVP_Hardness": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security/Cryptography",
+      "Mathematics/Misc"
+    ]
+  },
+  "CYK": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms",
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "CZH_Elementary_Categories": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Category theory"
+    ]
+  },
+  "CZH_Foundations": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Category theory",
+      "Logic/Set theory"
+    ]
+  },
+  "CZH_Universal_Constructions": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Category theory"
+    ]
+  },
+  "CakeML": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Language definitions"
+    ]
+  },
+  "CakeML_Codegen": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Compiling",
+      "Logic/Rewriting"
+    ]
+  },
+  "Call_Arity": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Static analysis"
+    ]
+  },
+  "Card_Equiv_Relations": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Card_Multisets": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Card_Number_Partitions": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Card_Partitions": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Cardinality_Continuum": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Set theory"
+    ]
+  },
+  "Cartan_FP": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Case_Labeling": {
+    "license": "bsd",
+    "topics": [
+      "Tools",
+      "Computer science/Programming languages/Misc"
+    ]
+  },
+  "Catalan_Numbers": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Category": {
+    "license": "lgpl",
+    "topics": [
+      "Mathematics/Category theory"
+    ]
+  },
+  "Category2": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Category theory"
+    ]
+  },
+  "Category_Set": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Set theory",
+      "Mathematics/Category theory"
+    ]
+  },
+  "Catoids": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra",
+      "Mathematics/Category theory"
+    ]
+  },
+  "Cauchy": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Cauchy_Davenport_Vosper": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory",
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Cauchy_Functional_Equation": {
+    "_error": "HTTPError",
+    "license": "",
+    "topics": []
+  },
+  "Cayley_Hamilton": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Certification_Monads": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Functional programming"
+    ]
+  },
+  "Ceva": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Geometry"
+    ]
+  },
+  "Chandy_Lamport": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Distributed"
+    ]
+  },
+  "Chebyshev_Polynomials": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Chebyshev_Prime_Bounds": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Chevalley_Warning": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Chomsky_Schuetzenberger": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Chord_Segments": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Geometry"
+    ]
+  },
+  "Chvatal_Tree_Ramsey": {
+    "_error": "HTTPError",
+    "license": "",
+    "topics": []
+  },
+  "Circle_Torus_Algebraic_Topology": {
+    "_error": "HTTPError",
+    "license": "",
+    "topics": []
+  },
+  "Circus": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Concurrency/Process calculi",
+      "Computer science/System description languages"
+    ]
+  },
+  "Clean": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages",
+      "Computer science/Semantics and reasoning"
+    ]
+  },
+  "Clique_and_Monotone_Circuits": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "ClockSynchInst": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Distributed"
+    ]
+  },
+  "Closest_Pair_Points": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Geometry"
+    ]
+  },
+  "CoCon": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security"
+    ]
+  },
+  "CoSMeDis": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security"
+    ]
+  },
+  "CoSMed": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security"
+    ]
+  },
+  "CofGroups": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Coinductive": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Functional programming"
+    ]
+  },
+  "Coinductive_Languages": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Collections": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Combinable_Wands": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Logics"
+    ]
+  },
+  "Combinatorial_Enumeration_Algorithms": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics",
+      "Computer science/Algorithms"
+    ]
+  },
+  "Combinatorial_Nullstellensatz": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Combinatorial_Q_Analogues": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Combinatorics_Words": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Combinatorics_Words_Graph_Lemma": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Combinatorics_Words_Lyndon": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "CommCSL": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Logics",
+      "Computer science/Concurrency",
+      "Computer science/Security"
+    ]
+  },
+  "Commuting_Hermitian": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Comparison_Sort_Lower_Bound": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms"
+    ]
+  },
+  "Compiling-Exceptions-Correctly": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Compiling"
+    ]
+  },
+  "Complete_Non_Orders": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Order"
+    ]
+  },
+  "Completeness": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Proof theory"
+    ]
+  },
+  "Completeness_Decreasing_Diagrams_for_N1": {
+    "license": "lgpl",
+    "topics": [
+      "Logic/Rewriting"
+    ]
+  },
+  "Complex_Bounded_Operators": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Complex_Geometry": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Geometry"
+    ]
+  },
+  "Complx": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Logics",
+      "Computer science/Programming languages/Language definitions"
+    ]
+  },
+  "ComponentDependencies": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/System description languages"
+    ]
+  },
+  "Compressed_Oracles": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security/Cryptography",
+      "Mathematics/Physics/Quantum information"
+    ]
+  },
+  "Computational_pAdics": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Concentrated_Liquidity_Market_Making_Operations": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms"
+    ]
+  },
+  "Concentration_Inequalities": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Probability theory"
+    ]
+  },
+  "ConcurrentGC": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Concurrent"
+    ]
+  },
+  "ConcurrentHOL": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Concurrency"
+    ]
+  },
+  "ConcurrentIMP": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Logics"
+    ]
+  },
+  "Concurrent_Ref_Alg": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Concurrency"
+    ]
+  },
+  "Concurrent_Revisions": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Concurrency"
+    ]
+  },
+  "CondNormReasHOL": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Philosophical aspects",
+      "Logic/General logic"
+    ]
+  },
+  "Conditional_Transfer_Rule": {
+    "license": "bsd",
+    "topics": [
+      "Tools"
+    ]
+  },
+  "Consensus_Refined": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Distributed"
+    ]
+  },
+  "Constructive_Cryptography": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security/Cryptography",
+      "Mathematics/Probability theory"
+    ]
+  },
+  "Constructive_Cryptography_CM": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security/Cryptography",
+      "Mathematics/Probability theory"
+    ]
+  },
+  "Containers": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Context_Free_Grammar": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Continued_Fractions": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Conway_Circle": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Geometry"
+    ]
+  },
+  "Cook_Levin": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages",
+      "Logic/Computability"
+    ]
+  },
+  "Coppersmith_Method": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms",
+      "Computer science/Security/Cryptography"
+    ]
+  },
+  "Coproduct_Measure": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Measure and integration"
+    ]
+  },
+  "CoreC++": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Language definitions"
+    ]
+  },
+  "Core_DOM": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Core_SC_DOM": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Correctness_Algebras": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Logics"
+    ]
+  },
+  "Cotangent_PFD_Formula": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Count_Complex_Roots": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Countable_Multiset": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Countable_Sums_and_Discrete_Distributions": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Mechanization of proofs",
+      "Mathematics/Probability theory",
+      "Mathematics/Algebra"
+    ]
+  },
+  "Coupledsim_Contrasim": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Concurrency",
+      "Mathematics/Games and economics",
+      "Logic/General logic/Modal logic"
+    ]
+  },
+  "CryptHOL": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security/Cryptography",
+      "Computer science/Functional programming",
+      "Mathematics/Probability theory"
+    ]
+  },
+  "CryptoBasedCompositionalProperties": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security"
+    ]
+  },
+  "Crypto_Standards": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security/Cryptography"
+    ]
+  },
+  "Cube_Dissection": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Geometry"
+    ]
+  },
+  "Cubic_Quartic_Equations": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "CubicalCategories": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Category theory"
+    ]
+  },
+  "DCR-ExecutionEquivalence": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/System description languages"
+    ]
+  },
+  "DFS_Framework": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Graph"
+    ]
+  },
+  "DOM_Components": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "DPDA_Complement_HU": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "DPRM_Theorem": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Computability",
+      "Mathematics/Number theory"
+    ]
+  },
+  "DP_QBS": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Semantics and reasoning"
+    ]
+  },
+  "DataRefinementIBP": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Logics"
+    ]
+  },
+  "Datatype_Order_Generator": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Decl_Sem_Fun_PL": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages"
+    ]
+  },
+  "Decreasing-Diagrams": {
+    "license": "lgpl",
+    "topics": [
+      "Logic/Rewriting"
+    ]
+  },
+  "Decreasing-Diagrams-II": {
+    "license": "lgpl",
+    "topics": [
+      "Logic/Rewriting"
+    ]
+  },
+  "Dedekind_Real": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Dedekind_Sums": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Deep_Learning": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Machine learning",
+      "Mathematics/Analysis"
+    ]
+  },
+  "Delta_System_Lemma": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics",
+      "Logic/Set theory"
+    ]
+  },
+  "Density_Compiler": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Probability theory",
+      "Computer science/Programming languages/Compiling"
+    ]
+  },
+  "Dependent_SIFUM_Refinement": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security"
+    ]
+  },
+  "Dependent_SIFUM_Type_Systems": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security",
+      "Computer science/Programming languages/Type systems"
+    ]
+  },
+  "Depth-First-Search": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Graph"
+    ]
+  },
+  "Derandomization_Conditional_Expectations": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Randomized",
+      "Computer science/Algorithms/Graph"
+    ]
+  },
+  "Derangements": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Deriving": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Descartes_Sign_Rule": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Design_Theory": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Detour_Calculus": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Diagonal_Ramsey": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Dict_Construction": {
+    "license": "bsd",
+    "topics": [
+      "Tools"
+    ]
+  },
+  "Difference_Bound_Matrices": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Graph",
+      "Computer science/Data structures"
+    ]
+  },
+  "Differential_Dynamic_Logic": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Modal logic",
+      "Computer science/Programming languages/Logics"
+    ]
+  },
+  "Differential_Game_Logic": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Logics"
+    ]
+  },
+  "Differential_Privacy": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Semantics and reasoning",
+      "Computer science/Security"
+    ]
+  },
+  "Digit_Expansions": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "DigitsInBase": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Dijkstra_Shortest_Path": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Graph"
+    ]
+  },
+  "Dilworth": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Order",
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Dilworth_Countable": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics",
+      "Mathematics/Graph theory",
+      "Logic/General logic/Classical propositional logic",
+      "Logic/Set theory",
+      "Logic/General logic/Mechanization of proofs"
+    ]
+  },
+  "Dinitz_Garg_Goemans_Counterexample": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Graph",
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Diophantine_Eqns_Lin_Hom": {
+    "license": "lgpl",
+    "topics": [
+      "Computer science/Algorithms/Mathematical",
+      "Mathematics/Number theory",
+      "Tools"
+    ]
+  },
+  "Diophantine_Universal_Pairs": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Directed_Sets": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Order"
+    ]
+  },
+  "Dirichlet_L": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory",
+      "Mathematics/Algebra"
+    ]
+  },
+  "Dirichlet_Series": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Discrete-UCB": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Machine learning"
+    ]
+  },
+  "DiscretePricing": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Probability theory",
+      "Mathematics/Games and economics"
+    ]
+  },
+  "Discrete_Summation": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Disintegration": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Measure and integration",
+      "Mathematics/Probability theory"
+    ]
+  },
+  "DiskPaxos": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Distributed"
+    ]
+  },
+  "Distributed_Distinct_Elements": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Distributed",
+      "Computer science/Algorithms/Approximation",
+      "Computer science/Algorithms/Randomized"
+    ]
+  },
+  "Dominance_CHK": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Static analysis"
+    ]
+  },
+  "Doob_Convergence": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Probability theory"
+    ]
+  },
+  "Dottie_Number": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Misc"
+    ]
+  },
+  "Dyck_Language": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "DynamicArchitectures": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/System description languages"
+    ]
+  },
+  "Dynamic_Pushdown_Networks": {
+    "license": "bsd",
+    "topics": [
+      "Computer science",
+      "Computer science/Concurrency",
+      "Computer science/Automata and formal languages",
+      "Computer science/Programming languages/Static analysis"
+    ]
+  },
+  "Dynamic_Tables": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "E_Transcendental": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis",
+      "Mathematics/Number theory"
+    ]
+  },
+  "Earley_Parser": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms"
+    ]
+  },
+  "Echelon_Form": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Mathematical",
+      "Mathematics/Algebra"
+    ]
+  },
+  "EdmondsKarp_Maxflow": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Graph"
+    ]
+  },
+  "Edwards_Elliptic_Curves_Group": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Efficient-Mergesort": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms"
+    ]
+  },
+  "Efficient_Weighted_Path_Order": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Rewriting",
+      "Computer science/Algorithms"
+    ]
+  },
+  "Elementary_Ultrametric_Spaces": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Topology"
+    ]
+  },
+  "Elimination_Of_Repeated_Factors": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Elliptic_Curves_Group_Law": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security/Cryptography"
+    ]
+  },
+  "Elliptic_Functions": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Encodability_Process_Calculi": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Concurrency/Process calculi"
+    ]
+  },
+  "Epistemic_Logic": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Logics of knowledge and belief"
+    ]
+  },
+  "Equality_Saturation_Checker": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Rewriting"
+    ]
+  },
+  "Equivalence_Relation_Enumeration": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics",
+      "Computer science/Algorithms/Mathematical"
+    ]
+  },
+  "Erdos_Ginzburg_Ziv": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Ergodic_Theory": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Probability theory"
+    ]
+  },
+  "Error_Function": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Eudoxus_Reals": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Euler_Exponential": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Euler_MacLaurin": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Euler_Partition": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Euler_Polyhedron_Formula": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Topology"
+    ]
+  },
+  "Eval_FO": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data management systems",
+      "Logic/General logic/Classical first-order logic"
+    ]
+  },
+  "Example-Submission": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis",
+      "Mathematics/Number theory"
+    ]
+  },
+  "Executable_Randomized_Algorithms": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Randomized"
+    ]
+  },
+  "Exp_Log_Integral": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Expander_Graphs": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Graph",
+      "Computer science/Algorithms/Randomized",
+      "Mathematics/Graph theory"
+    ]
+  },
+  "Extended_Finite_State_Machine_Inference": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Extended_Finite_State_Machines": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Extreme_Value_Theory": {
+    "_error": "HTTPError",
+    "license": "",
+    "topics": []
+  },
+  "FFT": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Mathematical"
+    ]
+  },
+  "FLP": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Concurrency"
+    ]
+  },
+  "FOL-Fitting": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Classical first-order logic"
+    ]
+  },
+  "FOL_Axiomatic": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Classical first-order logic",
+      "Logic/Proof theory"
+    ]
+  },
+  "FOL_Compactness": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Classical first-order logic"
+    ]
+  },
+  "FOL_Harrison": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Mechanization of proofs"
+    ]
+  },
+  "FOL_Seq_Calc1": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Proof theory"
+    ]
+  },
+  "FOL_Seq_Calc2": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Classical first-order logic",
+      "Logic/Proof theory",
+      "Logic/General logic/Mechanization of proofs"
+    ]
+  },
+  "FOL_Seq_Calc3": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Classical first-order logic",
+      "Logic/Proof theory",
+      "Logic/General logic/Mechanization of proofs"
+    ]
+  },
+  "FO_Theory_Rewriting": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages",
+      "Logic/Rewriting",
+      "Logic/Proof theory"
+    ]
+  },
+  "FSM_Tests": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages",
+      "Computer science/Algorithms"
+    ]
+  },
+  "Factor_Algebraic_Polynomial": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Factored_Transition_System_Bounding": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages",
+      "Mathematics/Graph theory"
+    ]
+  },
+  "Fair_Games_Theorem": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Probability theory"
+    ]
+  },
+  "FaithfulPMLinHOL": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Modal logic",
+      "Logic/General logic"
+    ]
+  },
+  "Falling_Factorial_Sum": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Farey_Sequences": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Farkas": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "FeatherweightJava": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Language definitions"
+    ]
+  },
+  "Featherweight_OCL": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/System description languages"
+    ]
+  },
+  "Fermat3_4": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Feuerbach": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Geometry"
+    ]
+  },
+  "FileRefinement": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "FinFun": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Finger-Trees": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Finite-Map-Extras": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Finite_Automata_HF": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Finite_Fields": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Finitely_Generated_Abelian_Groups": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "First_Order_Clause": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Classical first-order logic",
+      "Logic/General logic"
+    ]
+  },
+  "First_Order_Rewriting": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Rewriting"
+    ]
+  },
+  "First_Order_Terms": {
+    "license": "lgpl",
+    "topics": [
+      "Logic/Rewriting",
+      "Computer science/Algorithms"
+    ]
+  },
+  "First_Welfare_Theorem": {
+    "license": "lgpl",
+    "topics": [
+      "Mathematics/Games and economics"
+    ]
+  },
+  "Fishburn_Impossibility": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Games and economics"
+    ]
+  },
+  "Fisher_Yates": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Randomized"
+    ]
+  },
+  "Fishers_Inequality": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics",
+      "Mathematics/Algebra"
+    ]
+  },
+  "Fixed_Length_Vector": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Flow_Networks": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Graph theory"
+    ]
+  },
+  "Floyd_Warshall": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Graph"
+    ]
+  },
+  "Flyspeck-Tame": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Graph theory"
+    ]
+  },
+  "FocusStreamsCaseStudies": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Language definitions"
+    ]
+  },
+  "Foldes_Hammer": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Graph theory"
+    ]
+  },
+  "Forcing": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Set theory"
+    ]
+  },
+  "Formal_Puiseux_Series": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Formal_SSA": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Compiling"
+    ]
+  },
+  "Formula_Derivatives": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages",
+      "Logic/General logic/Decidability of theories"
+    ]
+  },
+  "Foundation_of_geometry": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Geometry"
+    ]
+  },
+  "Fourier": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Free-Boolean-Algebra": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Classical propositional logic"
+    ]
+  },
+  "Free-Groups": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Freiman_3k_4": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Frequency_Moments": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Approximation",
+      "Computer science/Algorithms/Randomized"
+    ]
+  },
+  "Fresh_Identifiers": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "FunWithFunctions": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Misc"
+    ]
+  },
+  "FunWithTilings": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Misc"
+    ]
+  },
+  "Functional-Automata": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Functional_Ordered_Resolution_Prover": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Mechanization of proofs"
+    ]
+  },
+  "Fundamental_Group_Circle": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Topology"
+    ]
+  },
+  "Furstenberg_Topology": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "GPU_Kernel_PL": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Language definitions"
+    ]
+  },
+  "Gabbay_Labelled_Natural_Deduction": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Proof theory"
+    ]
+  },
+  "Gabow_SCC": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Graph",
+      "Mathematics/Graph theory"
+    ]
+  },
+  "GaleStewart_Games": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Games and economics"
+    ]
+  },
+  "Gale_Shapley": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms",
+      "Mathematics/Games and economics"
+    ]
+  },
+  "Galois_Energy_Games": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Games and economics",
+      "Computer science/Algorithms/Graph"
+    ]
+  },
+  "Game_Based_Crypto": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security/Cryptography"
+    ]
+  },
+  "Gauss-Jordan-Elim-Fun": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Mathematical",
+      "Mathematics/Algebra"
+    ]
+  },
+  "Gauss_Jordan": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Mathematical"
+    ]
+  },
+  "Gauss_Sums": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Gaussian_Integers": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Gelfand_Naimark_Segal": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra",
+      "Mathematics/Analysis",
+      "Mathematics/Physics"
+    ]
+  },
+  "GenClock": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Distributed"
+    ]
+  },
+  "General-Triangle": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Geometry"
+    ]
+  },
+  "General_Weierstrass": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra",
+      "Mathematics/Geometry",
+      "Mathematics/Number theory"
+    ]
+  },
+  "Generalized_Cauchy_Davenport": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics",
+      "Mathematics/Algebra"
+    ]
+  },
+  "Generalized_Counting_Sort": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms",
+      "Computer science/Functional programming"
+    ]
+  },
+  "Generalized_Hypergeometric_Series": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Generic_Deriving": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Generic_Join": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data management systems",
+      "Computer science/Algorithms"
+    ]
+  },
+  "GewirthPGCProof": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Philosophical aspects"
+    ]
+  },
+  "Girth_Chromatic": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Graph theory"
+    ]
+  },
+  "Given_Clause_Loops": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Classical first-order logic"
+    ]
+  },
+  "Go": {
+    "license": "bsd",
+    "topics": [
+      "Tools"
+    ]
+  },
+  "Goedel_HFSet_Semantic": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Proof theory"
+    ]
+  },
+  "Goedel_HFSet_Semanticless": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Proof theory"
+    ]
+  },
+  "Goedel_Incompleteness": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Proof theory"
+    ]
+  },
+  "Goodstein_Lambda": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Rewriting"
+    ]
+  },
+  "GraphMarkingIBP": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Graph"
+    ]
+  },
+  "Graph_Algorithms": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Graph"
+    ]
+  },
+  "Graph_Saturation": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Rewriting",
+      "Mathematics/Graph theory"
+    ]
+  },
+  "Graph_Theory": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Graph theory"
+    ]
+  },
+  "Gray_Codes": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics",
+      "Computer science/Algorithms/Mathematical"
+    ]
+  },
+  "Green": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Greibach_Hardest": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Greibach_Normal_Form": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Groebner_Bases": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra",
+      "Computer science/Algorithms/Mathematical"
+    ]
+  },
+  "Groebner_Macaulay": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Gromov_Hyperbolicity": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Geometry"
+    ]
+  },
+  "Grothendieck_Schemes": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra",
+      "Mathematics/Geometry"
+    ]
+  },
+  "Group-Ring-Module": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "GyrovectorSpaces": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Physics"
+    ]
+  },
+  "HOL-CSP": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Concurrency/Process calculi",
+      "Computer science/Semantics and reasoning"
+    ]
+  },
+  "HOL-CSPM": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Concurrency/Process calculi",
+      "Computer science/Semantics and reasoning"
+    ]
+  },
+  "HOL-CSP_OpSem": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Concurrency/Process calculi",
+      "Computer science/Semantics and reasoning"
+    ]
+  },
+  "HOL-CSP_PTick": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Concurrency/Process calculi",
+      "Computer science/Semantics and reasoning"
+    ]
+  },
+  "HOL-CSP_Proc-Omata": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Concurrency/Process calculi",
+      "Computer science/Semantics and reasoning",
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "HOL-CSP_RS": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Semantics and reasoning",
+      "Computer science/Concurrency/Process calculi"
+    ]
+  },
+  "HOLCF-Prelude": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Functional programming"
+    ]
+  },
+  "HOL_in_HOL_Deep": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Mechanization of proofs",
+      "Logic/General logic"
+    ]
+  },
+  "HOL_in_HOL_Deep_Infinity_ZFC": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Mechanization of proofs",
+      "Logic/Set theory",
+      "Logic/General logic"
+    ]
+  },
+  "HRB-Slicing": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Static analysis"
+    ]
+  },
+  "Hahn_Jordan_Decomposition": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Measure and integration"
+    ]
+  },
+  "Hales_Jewett": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Heard_Of": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Distributed"
+    ]
+  },
+  "Height_Balanced_Tree_Bounds": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Hello_World": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Functional programming"
+    ]
+  },
+  "HereditarilyFinite": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Set theory"
+    ]
+  },
+  "Hermite": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Mathematical",
+      "Mathematics/Algebra"
+    ]
+  },
+  "Hermite_Lindemann": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Hermitian_Functional_Calculus": {
+    "_error": "HTTPError",
+    "license": "",
+    "topics": []
+  },
+  "Hidden_Markov_Models": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Probability theory",
+      "Computer science/Algorithms"
+    ]
+  },
+  "Hidden_Number_Problem": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security/Cryptography",
+      "Mathematics/Geometry"
+    ]
+  },
+  "Higher_Order_Terms": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Lambda calculi"
+    ]
+  },
+  "Hilbert_Basis": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics"
+    ]
+  },
+  "Hilbert_Space_Tensor_Product": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "HoTT_HIT_Metatheory": {
+    "_error": "HTTPError",
+    "license": "",
+    "topics": []
+  },
+  "HoTT_Object_Logic": {
+    "_error": "HTTPError",
+    "license": "",
+    "topics": []
+  },
+  "HoareForDivergence": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Logics"
+    ]
+  },
+  "Hoare_Time": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Logics"
+    ]
+  },
+  "Hood_Melville_Queue": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "HotelKeyCards": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security"
+    ]
+  },
+  "Huffman": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Hybrid_Logic": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Modal logic"
+    ]
+  },
+  "Hybrid_Multi_Lane_Spatial_Logic": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Modal logic"
+    ]
+  },
+  "Hybrid_Systems_VCs": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra",
+      "Mathematics/Analysis"
+    ]
+  },
+  "HyperCTL": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security",
+      "Logic/General logic/Temporal logic"
+    ]
+  },
+  "HyperHoareLogic": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Logics"
+    ]
+  },
+  "Hyperdual": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra",
+      "Mathematics/Analysis"
+    ]
+  },
+  "Hypergraph_Basics": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Hypergraph_Colourings": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics",
+      "Mathematics/Probability theory"
+    ]
+  },
+  "IEEE_Floating_Point": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "IFC_Tracking": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security"
+    ]
+  },
+  "ILL": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Modal logic"
+    ]
+  },
+  "IMAP-CRDT": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Distributed",
+      "Computer science/Data structures"
+    ]
+  },
+  "IMO2019": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Misc"
+    ]
+  },
+  "IMP2": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Logics",
+      "Computer science/Algorithms"
+    ]
+  },
+  "IMP2_Binary_Heap": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures",
+      "Computer science/Algorithms"
+    ]
+  },
+  "IMP_Compiler": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Compiling"
+    ]
+  },
+  "IMP_Compiler_Reuse": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Compiling"
+    ]
+  },
+  "IMP_Noninterference": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Type systems",
+      "Computer science/Programming languages/Static analysis",
+      "Computer science/Security"
+    ]
+  },
+  "IMP_Noninterference_Extension": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Type systems",
+      "Computer science/Programming languages/Static analysis",
+      "Computer science/Security",
+      "Computer science/Semantics and reasoning"
+    ]
+  },
+  "IMP_With_Speculation": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages",
+      "Computer science/Security",
+      "Computer science/Semantics and reasoning"
+    ]
+  },
+  "IMP_concur": {
+    "license": "bsd",
+    "topics": [
+      "Computer science",
+      "Computer science/Concurrency",
+      "Computer science/Concurrency/Process calculi",
+      "Computer science/Programming languages"
+    ]
+  },
+  "IO_Language_Conformance": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "IP_Addresses": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Networks"
+    ]
+  },
+  "Imperative_Insertion_Sort": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms"
+    ]
+  },
+  "Implicational_Logic": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Classical propositional logic",
+      "Logic/Proof theory"
+    ]
+  },
+  "Impossible_Geometry": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra",
+      "Mathematics/Geometry"
+    ]
+  },
+  "Incomplete_Gamma": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Incompleteness": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Proof theory"
+    ]
+  },
+  "Incredible_Proof_Machine": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Proof theory"
+    ]
+  },
+  "Independence_CH": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Set theory"
+    ]
+  },
+  "Inductive_Confidentiality": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security"
+    ]
+  },
+  "Inductive_Inference": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Computability",
+      "Computer science/Machine learning"
+    ]
+  },
+  "InfPathElimination": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Static analysis"
+    ]
+  },
+  "Infinite_Descent_Criteria": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "InformationFlowSlicing": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security"
+    ]
+  },
+  "InformationFlowSlicing_Inter": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security"
+    ]
+  },
+  "Integration": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Interpolation_Polynomials_HOL_Algebra": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Interpreter_Optimizations": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Misc"
+    ]
+  },
+  "Interval_Analysis": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis",
+      "Mathematics"
+    ]
+  },
+  "Interval_Arithmetic_Word32": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Intro_Dest_Elim": {
+    "license": "bsd",
+    "topics": [
+      "Tools"
+    ]
+  },
+  "Involutions2Squares": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Iptables_Semantics": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Networks"
+    ]
+  },
+  "Irrational_Series_Erdos_Straus": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory",
+      "Mathematics/Analysis"
+    ]
+  },
+  "Irrationality_J_Hancl": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory",
+      "Mathematics/Analysis"
+    ]
+  },
+  "Irrationals_From_THEBOOK": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "IsaGeoCoq": {
+    "license": "lgpl",
+    "topics": [
+      "Mathematics/Geometry"
+    ]
+  },
+  "IsaNet": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security",
+      "Computer science/Networks"
+    ]
+  },
+  "Isabelle-Solidity": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Semantics and reasoning",
+      "Computer science/Programming languages",
+      "Tools"
+    ]
+  },
+  "Isabelle_DOF": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Semantics and reasoning"
+    ]
+  },
+  "Isabelle_Lex-Yacc": {
+    "license": "bsd",
+    "topics": [
+      "Tools",
+      "Computer science/Programming languages/Misc"
+    ]
+  },
+  "Isabelle_Marries_Dirac": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Quantum computing",
+      "Mathematics/Physics/Quantum information"
+    ]
+  },
+  "Isabelle_Meta_Model": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Language definitions"
+    ]
+  },
+  "Isabelle_hoops": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Isoperimetric": {
+    "_error": "HTTPError",
+    "license": "",
+    "topics": []
+  },
+  "Iteration_Algebra": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Modal logic"
+    ]
+  },
+  "Jacobian_Counterexample": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra",
+      "Mathematics/Analysis",
+      "Logic/General logic/Mechanization of proofs"
+    ]
+  },
+  "Jacobson_Basic_Algebra": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Jinja": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Language definitions"
+    ]
+  },
+  "JinjaDCI": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Language definitions"
+    ]
+  },
+  "JinjaThreads": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Language definitions"
+    ]
+  },
+  "JiveDataStoreModel": {
+    "license": "lgpl",
+    "topics": [
+      "Computer science/Programming languages/Misc"
+    ]
+  },
+  "Joinable_BST_Work_Bounds": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Jordan_Hoelder": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Jordan_Normal_Form": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "KAD": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Logics",
+      "Computer science/Automata and formal languages",
+      "Mathematics/Algebra"
+    ]
+  },
+  "KAT_and_DRA": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Logics",
+      "Computer science/Automata and formal languages",
+      "Mathematics/Algebra"
+    ]
+  },
+  "KBPs": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "KD_Tree": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Karatsuba": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms",
+      "Computer science/Algorithms/Mathematical"
+    ]
+  },
+  "Karatsuba_Sqrt": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms"
+    ]
+  },
+  "Key_Agreement_Strong_Adversaries": {
+    "license": "lgpl",
+    "topics": [
+      "Computer science/Security"
+    ]
+  },
+  "Khovanskii_Theorem": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Kleene_Algebra": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Logics",
+      "Computer science/Automata and formal languages",
+      "Mathematics/Algebra"
+    ]
+  },
+  "Kneser_Cauchy_Davenport": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Knights_Tour": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Graph theory"
+    ]
+  },
+  "Knot_Theory": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Topology"
+    ]
+  },
+  "KnuthMorrisPratt": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms"
+    ]
+  },
+  "Knuth_Bendix_Order": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Rewriting"
+    ]
+  },
+  "Knuth_Morris_Pratt": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms"
+    ]
+  },
+  "Koenigsberg_Friendship": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Graph theory"
+    ]
+  },
+  "Kolmogorov_Chentsov": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Probability theory"
+    ]
+  },
+  "Kraus_Maps": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Physics/Quantum information",
+      "Mathematics/Analysis"
+    ]
+  },
+  "Kruskal": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Graph"
+    ]
+  },
+  "Kummer_Congruence": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Kuratowski_Closure_Complement": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Topology"
+    ]
+  },
+  "LL1_Parser": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms",
+      "Computer science/Programming languages/Compiling"
+    ]
+  },
+  "LLL_Basis_Reduction": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Mathematical",
+      "Mathematics/Algebra"
+    ]
+  },
+  "LLL_Factorization": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "LOFT": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Networks"
+    ]
+  },
+  "LP_Duality": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "LTL": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Temporal logic",
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "LTL3_Semantics": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Temporal logic",
+      "Computer science/Concurrency",
+      "Computer science/Semantics and reasoning"
+    ]
+  },
+  "LTL_Master_Theorem": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "LTL_Normal_Form": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages",
+      "Logic/General logic/Temporal logic"
+    ]
+  },
+  "LTL_to_DRA": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "LTL_to_GBA": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Labeled_Transition_Systems": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages",
+      "Computer science"
+    ]
+  },
+  "Lam-ml-Normalization": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Lambda calculi"
+    ]
+  },
+  "LambdaAuth": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security",
+      "Computer science/Programming languages/Lambda calculi"
+    ]
+  },
+  "LambdaMu": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Lambda calculi"
+    ]
+  },
+  "Lambda_Free_EPO": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Rewriting"
+    ]
+  },
+  "Lambda_Free_KBOs": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Rewriting"
+    ]
+  },
+  "Lambda_Free_RPOs": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Rewriting"
+    ]
+  },
+  "Lambert_Series": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Lambert_W": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Landau_Symbols": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Laplace_Transform": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Latin_Square": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "LatticeProperties": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Order"
+    ]
+  },
+  "Launchbury": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Lambda calculi",
+      "Computer science/Semantics and reasoning"
+    ]
+  },
+  "Laurent_Annulus": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Laws_of_Large_Numbers": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Probability theory"
+    ]
+  },
+  "Lazy-Lists-II": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Lazy_Case": {
+    "license": "bsd",
+    "topics": [
+      "Tools"
+    ]
+  },
+  "Lebesgue_Stieltjes_Integral": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Lehmer": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Levy_Prokhorov_Metric": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Measure and integration",
+      "Mathematics/Topology",
+      "Mathematics/Probability theory"
+    ]
+  },
+  "Lexicographic_BFS": {
+    "_error": "HTTPError",
+    "license": "",
+    "topics": []
+  },
+  "Lie_Groups": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra",
+      "Mathematics/Geometry"
+    ]
+  },
+  "Lifting_Definition_Option": {
+    "license": "lgpl",
+    "topics": [
+      "Computer science/Functional programming"
+    ]
+  },
+  "Lifting_the_Exponent": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "LightweightJava": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Language definitions"
+    ]
+  },
+  "LinearQuantifierElim": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Decidability of theories"
+    ]
+  },
+  "Linear_Diophantine_Preprocessor": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Mathematical"
+    ]
+  },
+  "Linear_Inequalities": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Linear_Programming": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Linear_Recurrences": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Liouville_Numbers": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis",
+      "Mathematics/Number theory"
+    ]
+  },
+  "List-Index": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "List-Infinite": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "List_Interleaving": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "List_Inversions": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms"
+    ]
+  },
+  "List_Power": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Functional programming",
+      "Computer science/Data structures",
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "List_Update": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Online",
+      "Computer science/Algorithms/Randomized"
+    ]
+  },
+  "LocalLexing": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Localization_Ring": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Locally-Nameless-Sigma": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Language definitions"
+    ]
+  },
+  "Logging_Independent_Anonymity": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security"
+    ]
+  },
+  "Lovasz_Local": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Probability theory",
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Lowe_Ontological_Argument": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Philosophical aspects"
+    ]
+  },
+  "Lower_Bound_Certificates_Planning": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Optimization",
+      "Logic/General logic"
+    ]
+  },
+  "Lower_Semicontinuous": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Lp": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Lucas_Theorem": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "MDP-Algorithms": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Probability theory",
+      "Computer science/Algorithms"
+    ]
+  },
+  "MDP-Rewards": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Probability theory"
+    ]
+  },
+  "MFMC_Countable": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Graph theory"
+    ]
+  },
+  "MFODL_Monitor_Optimized": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms",
+      "Logic/General logic/Modal logic",
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "MFOTL_Checker": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data management systems",
+      "Computer science/Algorithms",
+      "Logic/General logic/Temporal logic"
+    ]
+  },
+  "MFOTL_Monitor": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms",
+      "Logic/General logic/Temporal logic",
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "MHComputation": {
+    "license": "bsd",
+    "topics": [
+      "Computer science",
+      "Logic/Computability",
+      "Mathematics/Physics"
+    ]
+  },
+  "MLSS_Decision_Proc": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Classical propositional logic",
+      "Logic/Set theory",
+      "Logic/General logic/Decidability of theories"
+    ]
+  },
+  "MLSSmf_to_MLSS": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Set theory",
+      "Logic/General logic/Decidability of theories"
+    ]
+  },
+  "ML_Unification": {
+    "license": "bsd",
+    "topics": [
+      "Tools"
+    ]
+  },
+  "MSO_Regex_Equivalence": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages",
+      "Logic/General logic/Decidability of theories"
+    ]
+  },
+  "MSOinHOL": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic",
+      "Logic/General logic/Classical first-order logic",
+      "Computer science/Programming languages/Logics",
+      "Computer science/Semantics and reasoning",
+      "Logic/General logic/Mechanization of proofs"
+    ]
+  },
+  "Markov_Models": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Probability theory",
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Marriage": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Martingales": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Probability theory"
+    ]
+  },
+  "Mason_Stothers": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Matrices_for_ODEs": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis",
+      "Mathematics/Algebra"
+    ]
+  },
+  "Matrix": {
+    "license": "lgpl",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Matrix_Tensor": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures",
+      "Mathematics/Algebra"
+    ]
+  },
+  "Matroids": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Max-Card-Matching": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Graph theory"
+    ]
+  },
+  "Maximum_Segment_Sum": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms"
+    ]
+  },
+  "Mechanized_Metasemantics": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Philosophical aspects",
+      "Logic/General logic/Mechanization of proofs",
+      "Logic/General logic/Modal logic"
+    ]
+  },
+  "Median_Method": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Randomized"
+    ]
+  },
+  "Median_Of_Medians_Selection": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms"
+    ]
+  },
+  "Menger": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Graph theory"
+    ]
+  },
+  "Mereology": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Philosophical aspects"
+    ]
+  },
+  "Mersenne_Primes": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Metalogic_ProofChecker": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic"
+    ]
+  },
+  "Min_Max_Least_Greatest": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Order"
+    ]
+  },
+  "MiniML": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Type systems"
+    ]
+  },
+  "MiniSail": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Type systems"
+    ]
+  },
+  "Minimal_SSA": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Compiling"
+    ]
+  },
+  "Minkowskis_Theorem": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Geometry",
+      "Mathematics/Number theory"
+    ]
+  },
+  "Minsky_Machines": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Computability"
+    ]
+  },
+  "Miquel": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Geometry"
+    ]
+  },
+  "Mission_Time_LTL": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages",
+      "Logic/General logic/Temporal logic"
+    ]
+  },
+  "Mission_Time_LTL_Formula_Progression": {
+    "license": "bsd",
+    "topics": [
+      "Computer science",
+      "Logic/General logic/Temporal logic"
+    ]
+  },
+  "Mission_Time_LTL_Language_Partition": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages",
+      "Logic/General logic/Temporal logic"
+    ]
+  },
+  "Mission_Time_LTL_to_Regular_Expression": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages",
+      "Logic/General logic/Temporal logic"
+    ]
+  },
+  "Modal_Logics_for_NTS": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Concurrency/Process calculi",
+      "Logic/General logic/Modal logic"
+    ]
+  },
+  "Modular_Assembly_Kit_Security": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security"
+    ]
+  },
+  "Modular_Forms": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Modular_arithmetic_LLL_and_HNF_algorithms": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Mathematical"
+    ]
+  },
+  "Monad_Memo_DP": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms",
+      "Computer science/Functional programming"
+    ]
+  },
+  "Monad_Normalisation": {
+    "license": "bsd",
+    "topics": [
+      "Tools",
+      "Computer science/Functional programming",
+      "Logic/Rewriting"
+    ]
+  },
+  "MonoBoolTranAlgebra": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Logics"
+    ]
+  },
+  "Monomorphic_Monad": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Functional programming"
+    ]
+  },
+  "More_LazyLists": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Functional programming"
+    ]
+  },
+  "Morley_Theorem": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics"
+    ]
+  },
+  "Mostowski_Collapse": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Set theory"
+    ]
+  },
+  "MuchAdoAboutTwo": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms"
+    ]
+  },
+  "Multi_Party_Computation": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security"
+    ]
+  },
+  "Multirelations": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Multirelations_Heterogeneous": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Multiset_Ordering_NPC": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Rewriting"
+    ]
+  },
+  "Multitape_Alphabet_Enlargement": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Multitape_Alphabet_Reduction": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Multitape_Alphabet_Roundtrip": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Multitape_TM_Substrate": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Multitape_To_Singletape_TM": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Computability",
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Munta_Certificate_Checker": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages",
+      "Tools"
+    ]
+  },
+  "Munta_Model_Checker": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages",
+      "Tools"
+    ]
+  },
+  "Myhill-Nerode": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "NREST": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Semantics and reasoning"
+    ]
+  },
+  "Nagata-Factoriality": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Name_Carrying_Type_Inference": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Type systems"
+    ]
+  },
+  "Nano_JSON": {
+    "license": "bsd",
+    "topics": [
+      "Tools",
+      "Computer science/Data structures"
+    ]
+  },
+  "Nano_Refine": {
+    "_error": "HTTPError",
+    "license": "",
+    "topics": []
+  },
+  "Napoleon": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Geometry",
+      "Logic/General logic/Mechanization of proofs"
+    ]
+  },
+  "Nash_Equilibrium": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Games and economics"
+    ]
+  },
+  "Nash_Williams": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Nat-Interval-Logic": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Temporal logic"
+    ]
+  },
+  "Native_Word": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Negative_Association": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Probability theory"
+    ]
+  },
+  "Nested_Multisets_Ordinals": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Rewriting"
+    ]
+  },
+  "Network_Security_Policy_Verification": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security"
+    ]
+  },
+  "Neumann_Morgenstern_Utility": {
+    "license": "lgpl",
+    "topics": [
+      "Mathematics/Games and economics"
+    ]
+  },
+  "Neural_Networks": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Artificial intelligence",
+      "Tools",
+      "Computer science/Data structures"
+    ]
+  },
+  "No_FTL_observers": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Physics"
+    ]
+  },
+  "No_FTL_observers_Gen_Rel": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Physics"
+    ]
+  },
+  "No_Free_Lunch_ML": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Machine learning",
+      "Mathematics/Probability theory"
+    ]
+  },
+  "Nominal2": {
+    "license": "bsd",
+    "topics": [
+      "Tools"
+    ]
+  },
+  "Nominal_Myhill_Nerode": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Nominal_Unification": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms"
+    ]
+  },
+  "Noninterference_CSP": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security"
+    ]
+  },
+  "Noninterference_Concurrent_Composition": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security",
+      "Computer science/Concurrency/Process calculi"
+    ]
+  },
+  "Noninterference_Generic_Unwinding": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security",
+      "Computer science/Concurrency/Process calculi"
+    ]
+  },
+  "Noninterference_Inductive_Unwinding": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security"
+    ]
+  },
+  "Noninterference_Ipurge_Unwinding": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security"
+    ]
+  },
+  "Noninterference_Sequential_Composition": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security",
+      "Computer science/Concurrency/Process calculi"
+    ]
+  },
+  "NormByEval": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Compiling"
+    ]
+  },
+  "Notes_On_Goedels_Ontological_Argument": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Philosophical aspects",
+      "Logic/General logic/Modal logic"
+    ]
+  },
+  "Nullstellensatz": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra",
+      "Mathematics/Geometry"
+    ]
+  },
+  "Number_Theoretic_Transform": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Mathematical"
+    ]
+  },
+  "Octonions": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra",
+      "Mathematics/Geometry"
+    ]
+  },
+  "OmegaCatoidsQuantales": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Category theory",
+      "Mathematics/Algebra"
+    ]
+  },
+  "Oneway2Hiding": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security/Cryptography",
+      "Mathematics/Physics/Quantum information"
+    ]
+  },
+  "OpSets": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Distributed",
+      "Computer science/Data structures"
+    ]
+  },
+  "Open_Induction": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Optics": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Functional programming",
+      "Mathematics/Algebra"
+    ]
+  },
+  "Optimal_BST": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms",
+      "Computer science/Data structures"
+    ]
+  },
+  "Orbit_Stabiliser": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Order_Lattice_Props": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Order"
+    ]
+  },
+  "Ordered_Resolution_Prover": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Mechanization of proofs"
+    ]
+  },
+  "Ordinal": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Set theory"
+    ]
+  },
+  "Ordinal_Partitions": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics",
+      "Logic/Set theory"
+    ]
+  },
+  "Ordinary_Differential_Equations": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Orient_Rewrite_Rule_Undecidable": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Rewriting"
+    ]
+  },
+  "PAC_Checker": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms"
+    ]
+  },
+  "PAL": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Logics of knowledge and belief"
+    ]
+  },
+  "PAPP_Impossibility": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Games and economics"
+    ]
+  },
+  "PCF": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Lambda calculi"
+    ]
+  },
+  "PLM": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Philosophical aspects"
+    ]
+  },
+  "PNT_with_Remainder": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "POPLmark-deBruijn": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Lambda calculi"
+    ]
+  },
+  "PSemigroupsConvolution": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Package_logic": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Logics"
+    ]
+  },
+  "Padic_Field": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory",
+      "Mathematics/Algebra"
+    ]
+  },
+  "Padic_Ints": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Pairing_Heap": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Paraconsistency": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Paraconsistent logics"
+    ]
+  },
+  "Parallel_Shear_Sort": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms"
+    ]
+  },
+  "Parikh": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Parity_Game": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Games and economics",
+      "Mathematics/Graph theory"
+    ]
+  },
+  "Partial_Function_MR": {
+    "license": "lgpl",
+    "topics": [
+      "Computer science/Functional programming"
+    ]
+  },
+  "Password_Authentication_Protocol": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security"
+    ]
+  },
+  "Path_Automation": {
+    "license": "bsd",
+    "topics": [
+      "Tools"
+    ]
+  },
+  "Pattern_Completeness": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Rewriting"
+    ]
+  },
+  "Pell": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Pentagonal_Number_Theorem": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Perfect-Number-Thm": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Perfect_Fields": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Perron_Frobenius": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Perrons_Formula": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Physical_Quantities": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Physics",
+      "Computer science/Programming languages/Type systems"
+    ]
+  },
+  "Pi_Calculus": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Concurrency/Process calculi"
+    ]
+  },
+  "Pi_Irrational": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Pi_Transcendental": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Picks_Theorem": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Geometry"
+    ]
+  },
+  "Planarity_Certificates": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Graph theory"
+    ]
+  },
+  "Platonic_Solids": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Geometry",
+      "Computer science/Algorithms/Geometry"
+    ]
+  },
+  "Pluennecke_Ruzsa_Inequality": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Poincare_Bendixson": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Poincare_Disc": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Geometry"
+    ]
+  },
+  "Polygonal_Number_Theorem": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory",
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Polylog": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Polynomial_Commitment_Schemes": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security/Cryptography"
+    ]
+  },
+  "Polynomial_Crit_Geometry": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Polynomial_Factorization": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Polynomial_Interpolation": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Polynomials": {
+    "license": "lgpl",
+    "topics": [
+      "Mathematics/Analysis",
+      "Mathematics/Algebra",
+      "Computer science/Algorithms/Mathematical"
+    ]
+  },
+  "Pop_Refinement": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Misc"
+    ]
+  },
+  "Posix-Lexing": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Possibilistic_Noninterference": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security",
+      "Computer science/Programming languages/Type systems"
+    ]
+  },
+  "Power_Sum_Polynomials": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Pratt_Certificate": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Pre_Star_CFG": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Prefix_Free_Code_Combinators": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms",
+      "Computer science/Data structures"
+    ]
+  },
+  "Presburger-Automata": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages",
+      "Logic/General logic/Decidability of theories"
+    ]
+  },
+  "Prim_Dijkstra_Simple": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Graph"
+    ]
+  },
+  "Prime_Distribution_Elementary": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Prime_Harmonic_Series": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Prime_Number_Theorem": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Printing_Parsing_Roundtrip": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Optimization",
+      "Computer science/Programming languages/Type systems"
+    ]
+  },
+  "Priority_Queue_Braun": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Priority_Search_Trees": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Probabilistic_Noninterference": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security"
+    ]
+  },
+  "Probabilistic_Prime_Tests": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Randomized",
+      "Mathematics/Number theory"
+    ]
+  },
+  "Probabilistic_System_Zoo": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Probabilistic_Timed_Automata": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Probability theory",
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Probabilistic_While": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Functional programming",
+      "Mathematics/Probability theory",
+      "Computer science/Algorithms/Randomized"
+    ]
+  },
+  "Probability_Inequality_Completeness": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Probability theory",
+      "Logic/General logic/Classical propositional logic",
+      "Logic/General logic"
+    ]
+  },
+  "ProcessComposition": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Concurrency/Process calculi"
+    ]
+  },
+  "Program-Conflict-Analysis": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Static analysis"
+    ]
+  },
+  "Progress_Tracking": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Distributed"
+    ]
+  },
+  "Projected_Gradient_Descent": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Optimization",
+      "Mathematics/Analysis"
+    ]
+  },
+  "Projective_Geometry": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Geometry"
+    ]
+  },
+  "Projective_Measurements": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Quantum computing",
+      "Mathematics/Physics/Quantum information"
+    ]
+  },
+  "Promela": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/System description languages"
+    ]
+  },
+  "Proof_Strategy_Language": {
+    "license": "bsd",
+    "topics": [
+      "Tools"
+    ]
+  },
+  "Proof_Terms_Term_Rewriting": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Rewriting"
+    ]
+  },
+  "PropResPI": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Mechanization of proofs"
+    ]
+  },
+  "Prop_Compactness": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Classical propositional logic",
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Propositional_Logic_Class": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Classical propositional logic",
+      "Logic/Proof theory"
+    ]
+  },
+  "Propositional_Proof_Systems": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Proof theory"
+    ]
+  },
+  "Prpu_Maxflow": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Graph",
+      "Mathematics/Graph theory"
+    ]
+  },
+  "PseudoHoops": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Psi_Calculi": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Concurrency/Process calculi"
+    ]
+  },
+  "Ptolemys_Theorem": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Geometry"
+    ]
+  },
+  "Public_Announcement_Logic": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Logics of knowledge and belief"
+    ]
+  },
+  "Pushdown_Automata": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Pushdown_Systems": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages",
+      "Computer science"
+    ]
+  },
+  "Q0_Completeness": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic",
+      "Logic/General logic/Mechanization of proofs"
+    ]
+  },
+  "Q0_Metatheory": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic"
+    ]
+  },
+  "Q0_Soundness": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic"
+    ]
+  },
+  "QBF_Solver_Verification": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms",
+      "Logic/General logic/Classical propositional logic"
+    ]
+  },
+  "QHLProver": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Logics",
+      "Computer science/Semantics and reasoning"
+    ]
+  },
+  "QR_Decomposition": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Mathematical",
+      "Mathematics/Algebra"
+    ]
+  },
+  "Quantales": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Quantales_Converse": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Semantics and reasoning",
+      "Mathematics/Algebra",
+      "Mathematics/Order"
+    ]
+  },
+  "Quantifier_Elimination_Hybrid": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Mathematical"
+    ]
+  },
+  "Quantum_Fourier_Transform": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Quantum computing",
+      "Mathematics/Physics/Quantum information"
+    ]
+  },
+  "Quasi_Borel_Spaces": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Probability theory",
+      "Computer science/Semantics and reasoning"
+    ]
+  },
+  "Quaternions": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra",
+      "Mathematics/Geometry"
+    ]
+  },
+  "Query_Optimization": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data management systems"
+    ]
+  },
+  "Quick_Sort_Cost": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms",
+      "Computer science/Algorithms/Randomized"
+    ]
+  },
+  "RG_Locks": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Concurrency",
+      "Computer science/Programming languages/Logics",
+      "Computer science/Algorithms/Concurrent"
+    ]
+  },
+  "RG_VDM_Garbage_Collector": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Concurrency"
+    ]
+  },
+  "ROBDD": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms",
+      "Computer science/Data structures"
+    ]
+  },
+  "RSAPSS": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security/Cryptography"
+    ]
+  },
+  "Rademacher_Series": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Ramsey-Infinite": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Ramsey_Bounds": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Random_BSTs": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures",
+      "Computer science/Algorithms/Randomized"
+    ]
+  },
+  "Random_Graph_Subgraph_Threshold": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Graph theory",
+      "Mathematics/Probability theory"
+    ]
+  },
+  "Randomised_BSTs": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures",
+      "Computer science/Algorithms/Randomized"
+    ]
+  },
+  "Randomised_Social_Choice": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Games and economics"
+    ]
+  },
+  "Randomized_Closest_Pair": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Randomized"
+    ]
+  },
+  "Rank_Nullity_Theorem": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Rankings": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Order"
+    ]
+  },
+  "Real_Impl": {
+    "license": "lgpl",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Real_Power": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Real_Time_Deque": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Recursion-Addition": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Set theory"
+    ]
+  },
+  "Recursion-Theory-I": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Computability"
+    ]
+  },
+  "Refine_Imperative_HOL": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Semantics and reasoning",
+      "Computer science/Data structures"
+    ]
+  },
+  "Refine_Monadic": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Semantics and reasoning"
+    ]
+  },
+  "Regex_Equivalence": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Region_Quadtrees": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Registers": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Quantum computing",
+      "Computer science/Programming languages/Logics",
+      "Computer science/Semantics and reasoning"
+    ]
+  },
+  "Regression_Test_Selection": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms"
+    ]
+  },
+  "Regular-Sets": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Regular_Algebras": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages",
+      "Mathematics/Algebra"
+    ]
+  },
+  "Regular_Tree_Relations": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Regular_Variation": {
+    "_error": "HTTPError",
+    "license": "",
+    "topics": []
+  },
+  "Relation_Algebra": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Relational-Incorrectness-Logic": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Logics",
+      "Computer science/Security"
+    ]
+  },
+  "Relational_Cardinality": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Relational_Disjoint_Set_Forests": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Relational_Divisibility": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Order"
+    ]
+  },
+  "Relational_Forests": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Graph theory"
+    ]
+  },
+  "Relational_Method": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security"
+    ]
+  },
+  "Relational_Minimum_Spanning_Trees": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Graph"
+    ]
+  },
+  "Relational_Paths": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Graph theory"
+    ]
+  },
+  "Relative_Security": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security"
+    ]
+  },
+  "Rensets": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Logics"
+    ]
+  },
+  "Rep_Fin_Groups": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Residuated_Lattices": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Resolution_FOL": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Mechanization of proofs"
+    ]
+  },
+  "Restriction_Spaces": {
+    "license": "bsd",
+    "topics": [
+      "Tools",
+      "Mathematics/Analysis",
+      "Mathematics/Topology",
+      "Computer science/Semantics and reasoning"
+    ]
+  },
+  "Restriction_Spaces-Examples": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis",
+      "Mathematics/Topology",
+      "Mathematics/Algebra",
+      "Computer science/Concurrency/Process calculi"
+    ]
+  },
+  "Restriction_Spaces-Ultrametric": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis",
+      "Mathematics/Topology",
+      "Computer science/Semantics and reasoning"
+    ]
+  },
+  "Rewrite_Properties_Reduction": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Rewriting"
+    ]
+  },
+  "Rewriting_Z": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Rewriting"
+    ]
+  },
+  "Ribbon_Proofs": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Logics"
+    ]
+  },
+  "Riesz_Representation": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Topology",
+      "Mathematics/Measure and integration"
+    ]
+  },
+  "Right_Forward_Closures": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Rewriting"
+    ]
+  },
+  "Risk_Free_Lending": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Games and economics"
+    ]
+  },
+  "Robbins-Conjecture": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Robinson_Arithmetic": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Proof theory"
+    ]
+  },
+  "Rogers_Ramanujan": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory",
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Root_Balanced_Tree": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Roth_Arithmetic_Progressions": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Graph theory",
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Routing": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Networks"
+    ]
+  },
+  "Roy_Floyd_Warshall": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Graph"
+    ]
+  },
+  "SATSolverVerification": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms"
+    ]
+  },
+  "SAT_Not_Const_Time": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages",
+      "Logic/Computability"
+    ]
+  },
+  "SCC_Bloemen_Sequential": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Graph"
+    ]
+  },
+  "SCL_Simulates_Ground_Resolution": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Classical first-order logic"
+    ]
+  },
+  "SC_DOM_Components": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "SDS_Impossibility": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Games and economics"
+    ]
+  },
+  "SIFPL": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Logics",
+      "Computer science/Security"
+    ]
+  },
+  "SIFUM_Type_Systems": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security",
+      "Computer science/Programming languages/Type systems"
+    ]
+  },
+  "SPARCv8": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security",
+      "Computer science/Hardware"
+    ]
+  },
+  "SWF_Impossibility": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Games and economics"
+    ]
+  },
+  "S_Finite_Measure_Monad": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Semantics and reasoning",
+      "Mathematics/Measure and integration",
+      "Mathematics/Probability theory"
+    ]
+  },
+  "Safe_Distance": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Mathematical",
+      "Mathematics/Physics"
+    ]
+  },
+  "Safe_OCL": {
+    "license": "lgpl",
+    "topics": [
+      "Computer science/Programming languages/Language definitions"
+    ]
+  },
+  "Safe_Range_RC": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data management systems",
+      "Logic/General logic/Classical first-order logic"
+    ]
+  },
+  "Saturation_Framework": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Mechanization of proofs"
+    ]
+  },
+  "Saturation_Framework_Extensions": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Mechanization of proofs"
+    ]
+  },
+  "Sauer_Shelah_Lemma": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Schoenhage_Strassen": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Mathematical",
+      "Mathematics/Algebra"
+    ]
+  },
+  "Schutz_Spacetime": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Physics",
+      "Mathematics/Geometry"
+    ]
+  },
+  "Schwartz_Zippel": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Randomized",
+      "Mathematics/Algebra"
+    ]
+  },
+  "Secondary_Sylow": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Secret_Directed_Unwinding": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security"
+    ]
+  },
+  "Security_Protocol_Refinement": {
+    "license": "lgpl",
+    "topics": [
+      "Computer science/Security"
+    ]
+  },
+  "Seifert-Van-Kampen": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Topology"
+    ]
+  },
+  "Selection_Heap_Sort": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms"
+    ]
+  },
+  "SenSocialChoice": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Games and economics"
+    ]
+  },
+  "Separata": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Logics",
+      "Tools"
+    ]
+  },
+  "Separation_Algebra": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Logics"
+    ]
+  },
+  "Separation_Logic_Imperative_HOL": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Logics"
+    ]
+  },
+  "Separation_Logic_Unbounded": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Logics"
+    ]
+  },
+  "SequentInvertibility": {
+    "license": "lgpl",
+    "topics": [
+      "Logic/Proof theory"
+    ]
+  },
+  "Serializable": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data management systems",
+      "Computer science/Concurrency"
+    ]
+  },
+  "Set_Reconciliation": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms"
+    ]
+  },
+  "Shadow_DOM": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Shadow_SC_DOM": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Shallow_Expressions": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Semantics and reasoning",
+      "Computer science/Programming languages/Logics"
+    ]
+  },
+  "Shivers-CFA": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Static analysis"
+    ]
+  },
+  "ShortestPath": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Graph theory"
+    ]
+  },
+  "Show": {
+    "license": "lgpl",
+    "topics": [
+      "Computer science/Functional programming"
+    ]
+  },
+  "Sigma_Commit_Crypto": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security/Cryptography"
+    ]
+  },
+  "Sigmoid_Universal_Approximation": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Artificial intelligence",
+      "Computer science/Machine learning",
+      "Mathematics/Analysis"
+    ]
+  },
+  "Signature_Groebner": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra",
+      "Computer science/Algorithms/Mathematical"
+    ]
+  },
+  "Simpl": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Language definitions",
+      "Computer science/Programming languages/Logics"
+    ]
+  },
+  "Simple_Clause_Learning": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Mechanization of proofs"
+    ]
+  },
+  "Simple_Firewall": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Networks"
+    ]
+  },
+  "Simplex": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Optimization"
+    ]
+  },
+  "Simplicial_complexes_and_boolean_functions": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Topology"
+    ]
+  },
+  "SimplifiedOntologicalArgument": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Philosophical aspects",
+      "Logic/General logic/Modal logic"
+    ]
+  },
+  "Simson": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Geometry"
+    ]
+  },
+  "Skew_Heap": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Skip_Lists": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures",
+      "Computer science/Algorithms/Randomized"
+    ]
+  },
+  "Slicing": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Static analysis"
+    ]
+  },
+  "Sliding_Window_Algorithm": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms"
+    ]
+  },
+  "Smith_Normal_Form": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra",
+      "Computer science/Algorithms/Mathematical"
+    ]
+  },
+  "Smooth_Manifolds": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis",
+      "Mathematics/Topology"
+    ]
+  },
+  "Solidity": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages",
+      "Computer science/Semantics and reasoning"
+    ]
+  },
+  "Solidity_Type_Safety": {
+    "_error": "HTTPError",
+    "license": "",
+    "topics": []
+  },
+  "Sophie_Germain": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Sophomores_Dream": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Sort_Encodings": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Mechanization of proofs"
+    ]
+  },
+  "Sorted_Rewriting": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Rewriting"
+    ]
+  },
+  "Sorted_Terms": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Rewriting",
+      "Mathematics/Algebra"
+    ]
+  },
+  "Source_Coding_Theorem": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Probability theory"
+    ]
+  },
+  "Special_Function_Bounds": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Splay_Tree": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Splitting_Framework": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Mechanization of proofs"
+    ]
+  },
+  "Sqrt_Babylonian": {
+    "license": "lgpl",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Stable_Matching": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Games and economics"
+    ]
+  },
+  "Stalnaker_Logic": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Logics of knowledge and belief"
+    ]
+  },
+  "Standard_Borel_Spaces": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis",
+      "Mathematics/Topology"
+    ]
+  },
+  "Statecharts": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Stateful_Protocol_Composition_and_Typing": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security"
+    ]
+  },
+  "Steiner_Deltoid": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Geometry"
+    ]
+  },
+  "Steiner_Line_Theorem": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Geometry"
+    ]
+  },
+  "Stellar_Quorums": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Distributed"
+    ]
+  },
+  "Stern_Brocot": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Stewart_Apollonius": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Geometry"
+    ]
+  },
+  "Stirling_Formula": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Stochastic_Matrices": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra",
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Stone_Algebras": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Order"
+    ]
+  },
+  "Stone_Cech": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Topology"
+    ]
+  },
+  "Stone_Kleene_Relation_Algebras": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Stone_Relation_Algebras": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Store_Buffer_Reduction": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Concurrency"
+    ]
+  },
+  "Stratified_Datalog": {
+    "license": "bsd",
+    "topics": [
+      "Computer science",
+      "Computer science/Artificial intelligence",
+      "Computer science/Programming languages",
+      "Computer science/Programming languages/Static analysis"
+    ]
+  },
+  "Stream-Fusion": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Functional programming"
+    ]
+  },
+  "Stream_Fusion_Code": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Functional programming"
+    ]
+  },
+  "StrictOmegaCategories": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Category theory"
+    ]
+  },
+  "Strong_Security": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security",
+      "Computer science/Programming languages/Type systems"
+    ]
+  },
+  "Sturm_Sequences": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Sturm_Tarski": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Stuttering_Equivalence": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Submodular_Greedy": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Approximation",
+      "Computer science/Algorithms/Optimization",
+      "Computer science/Algorithms/Mathematical"
+    ]
+  },
+  "Subresultants": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Subset_Boolean_Algebras": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Substitutions_Lambda_Free": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Rewriting"
+    ]
+  },
+  "SuffixArray": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms",
+      "Computer science/Data structures"
+    ]
+  },
+  "SumSquares": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Sum_Of_Squares_Count": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Sumcheck_Protocol": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security",
+      "Computer science/Algorithms/Distributed",
+      "Computer science/Algorithms/Randomized"
+    ]
+  },
+  "Sunflowers": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "SuperCalc": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Proof theory"
+    ]
+  },
+  "Superposition_Calculus": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Mechanization of proofs"
+    ]
+  },
+  "Suppes_Theorem": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Classical propositional logic",
+      "Mathematics/Probability theory"
+    ]
+  },
+  "Surprise_Paradox": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Proof theory"
+    ]
+  },
+  "Swap_Distance": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Symmetric_Polynomials": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Syntax_Independent_Logic": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Proof theory"
+    ]
+  },
+  "Synthetic_Completeness": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic",
+      "Logic/Proof theory"
+    ]
+  },
+  "System_F_Normalization": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Lambda calculi",
+      "Computer science/Programming languages/Type systems",
+      "Logic/General logic/Mechanization of proofs"
+    ]
+  },
+  "Szemeredi_Regularity": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Graph theory",
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Szpilrajn": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Order"
+    ]
+  },
+  "TESL_Language": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/System description languages",
+      "Computer science/Semantics and reasoning",
+      "Computer science/Concurrency"
+    ]
+  },
+  "TIGER_Lexer_Parser": {
+    "_error": "HTTPError",
+    "license": "",
+    "topics": []
+  },
+  "TLA": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Logics"
+    ]
+  },
+  "TSP_Dyn_Prog": {
+    "_error": "HTTPError",
+    "license": "",
+    "topics": []
+  },
+  "Tabulation_Hashing": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Randomized"
+    ]
+  },
+  "Tail_Recursive_Functions": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Functional programming"
+    ]
+  },
+  "Tarskis_Geometry": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Geometry"
+    ]
+  },
+  "Taylor_Models": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Mathematical",
+      "Computer science/Data structures",
+      "Mathematics/Analysis",
+      "Mathematics/Algebra"
+    ]
+  },
+  "Teichmuller_Tukey_Lemma": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Set theory"
+    ]
+  },
+  "Term_Indexing": {
+    "_error": "HTTPError",
+    "license": "",
+    "topics": []
+  },
+  "Theorema_Egregium": {
+    "_error": "HTTPError",
+    "license": "",
+    "topics": []
+  },
+  "Theta_Functions": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Thomistic_Causal_Arguments": {
+    "_error": "HTTPError",
+    "license": "",
+    "topics": []
+  },
+  "Three_Circles": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Three_Squares": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Timed_Automata": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Top_Down_Solver": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms"
+    ]
+  },
+  "Topological_Groups": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Topological_Semantics": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic"
+    ]
+  },
+  "Topology": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Topology"
+    ]
+  },
+  "TortoiseHare": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms"
+    ]
+  },
+  "Trace_Based_Rely_Guarantee": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Concurrency",
+      "Computer science/Semantics and reasoning"
+    ]
+  },
+  "Transcendence_Series_Hancl_Rucki": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis",
+      "Mathematics/Number theory"
+    ]
+  },
+  "Transformer_Semantics": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra",
+      "Computer science/Semantics and reasoning"
+    ]
+  },
+  "Transitive-Closure": {
+    "license": "lgpl",
+    "topics": [
+      "Computer science/Algorithms/Graph"
+    ]
+  },
+  "Transitive-Closure-II": {
+    "license": "lgpl",
+    "topics": [
+      "Computer science/Algorithms/Graph"
+    ]
+  },
+  "Transitive_Models": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Set theory"
+    ]
+  },
+  "Transitive_Union_Closed_Families": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Transport": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Lambda calculi",
+      "Computer science/Programming languages/Type systems",
+      "Computer science/Semantics and reasoning",
+      "Mathematics/Order"
+    ]
+  },
+  "Treaps": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Tree-Automata": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Tree_Decomposition": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Graph theory"
+    ]
+  },
+  "Tree_Enumeration": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Graph",
+      "Mathematics/Graph theory",
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Triangle": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Geometry"
+    ]
+  },
+  "Trie": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "TsirelsonBound": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra",
+      "Mathematics/Physics/Quantum information"
+    ]
+  },
+  "Turans_Graph_Theorem": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Graph theory"
+    ]
+  },
+  "Twelvefold_Way": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Two_Generated_Word_Monoids_Intersection": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Two_Hermitian_Results": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Two_Way_DFA_HF": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Tycon": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Functional programming"
+    ]
+  },
+  "Typed_Ordered_Resolution": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Mechanization of proofs"
+    ]
+  },
+  "Types_Tableaus_and_Goedels_God": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Philosophical aspects"
+    ]
+  },
+  "Types_To_Sets_Extension": {
+    "license": "bsd",
+    "topics": [
+      "Tools"
+    ]
+  },
+  "UPF": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security"
+    ]
+  },
+  "UPF_Firewall": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security",
+      "Computer science/Networks"
+    ]
+  },
+  "UTP": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Logics"
+    ]
+  },
+  "Uncertainty_Principle": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Physics/Quantum information"
+    ]
+  },
+  "Unconstrained_Optimization": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Optimization",
+      "Mathematics/Analysis"
+    ]
+  },
+  "Undirected_Graph_Theory": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Graph theory"
+    ]
+  },
+  "Universal_Hash_Families": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Randomized"
+    ]
+  },
+  "Universal_Turing_Machine": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Computability",
+      "Computer science/Automata and formal languages"
+    ]
+  },
+  "Unsolvable_Quintic": {
+    "_error": "HTTPError",
+    "license": "",
+    "topics": []
+  },
+  "UpDown_Scheme": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Mathematical"
+    ]
+  },
+  "VYDRA_MDL": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms"
+    ]
+  },
+  "Valuation": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "Van_Emde_Boas_Trees": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Van_der_Waerden": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "VectorSpace": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Algebra"
+    ]
+  },
+  "VeriComp": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Compiling"
+    ]
+  },
+  "Verified-Prover": {
+    "license": "bsd",
+    "topics": [
+      "Logic/General logic/Mechanization of proofs"
+    ]
+  },
+  "Verified_SAT_Based_AI_Planning": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Artificial intelligence"
+    ]
+  },
+  "VerifyThis2018": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms"
+    ]
+  },
+  "VerifyThis2019": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms"
+    ]
+  },
+  "Vickrey_Clarke_Groves": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Games and economics"
+    ]
+  },
+  "Virtual_Substitution": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Mathematical"
+    ]
+  },
+  "VolpanoSmith": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Type systems",
+      "Computer science/Security"
+    ]
+  },
+  "WHATandWHERE_Security": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Security",
+      "Computer science/Programming languages/Type systems"
+    ]
+  },
+  "WOOT_Strong_Eventual_Consistency": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Distributed"
+    ]
+  },
+  "Weak_Spectroscopy": {
+    "license": "lgpl",
+    "topics": [
+      "Computer science/Concurrency",
+      "Computer science/Semantics and reasoning",
+      "Logic/General logic/Modal logic",
+      "Mathematics/Games and economics"
+    ]
+  },
+  "WebAssembly": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Language definitions"
+    ]
+  },
+  "Weight_Balanced_Trees": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Weighted_Arithmetic_Geometric_Mean": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "Weighted_Path_Order": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Rewriting"
+    ]
+  },
+  "Weighted_Set": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "Well_Quasi_Orders": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Combinatorics"
+    ]
+  },
+  "Wetzels_Problem": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis",
+      "Logic/Set theory"
+    ]
+  },
+  "Wieferich_Kempner": {
+    "license": "lgpl",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Winding_Number_Eval": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "With_Type": {
+    "license": "bsd",
+    "topics": [
+      "Tools"
+    ]
+  },
+  "Wlog": {
+    "license": "bsd",
+    "topics": [
+      "Tools"
+    ]
+  },
+  "Wooley_Elementary_Discrete_Inequality": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Word_Lib": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Data structures"
+    ]
+  },
+  "WorkerWrapper": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Functional programming"
+    ]
+  },
+  "Workflow_Net_Fitness_Measures": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Automata and formal languages",
+      "Computer science/Data structures"
+    ]
+  },
+  "Worklist_Algorithms": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Algorithms/Graph"
+    ]
+  },
+  "X86_Semantics": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Hardware",
+      "Computer science/Semantics and reasoning"
+    ]
+  },
+  "XML": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Functional programming",
+      "Computer science/Data structures"
+    ]
+  },
+  "Youngs_Inequality": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Analysis"
+    ]
+  },
+  "ZFC_in_HOL": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Set theory"
+    ]
+  },
+  "ZF_finite": {
+    "license": "bsd",
+    "topics": [
+      "Logic/Set theory"
+    ]
+  },
+  "Z_Toolkit": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Semantics and reasoning"
+    ]
+  },
+  "Zeckendorf": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Zeta_3_Irrational": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory"
+    ]
+  },
+  "Zeta_5_Irrational": {
+    "_error": "HTTPError",
+    "license": "",
+    "topics": []
+  },
+  "Zeta_Function": {
+    "license": "bsd",
+    "topics": [
+      "Mathematics/Number theory",
+      "Mathematics/Analysis"
+    ]
+  },
+  "Zippy": {
+    "license": "bsd",
+    "topics": [
+      "Tools"
+    ]
+  },
+  "pGCL": {
+    "license": "bsd",
+    "topics": [
+      "Computer science/Programming languages/Language definitions"
+    ]
+  }
+}
