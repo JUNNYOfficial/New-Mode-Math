@@ -1,5 +1,5 @@
 {
-  "total_records": 1050958,
+  "total_records": 1148687,
   "datasets": {
     "afp": {
       "prover": "isabelle",
@@ -157,6 +157,48 @@
         "min": 0,
         "median": 0.0,
         "max": 303
+      }
+    },
+    "leandojo": {
+      "prover": "lean3",
+      "dataset": "leandojo",
+      "records": 97729,
+      "with_proof": 55,
+      "field": {
+        "data": 21579,
+        "algebra": 19611,
+        "analysis": 10726,
+        "topology": 8889,
+        "order_theory": 7087,
+        "measure_theory": 5728,
+        "linear_algebra": 4589,
+        "category_theory": 4239,
+        "logic": 2891,
+        "set_theory": 2269,
+        "geometry": 1876,
+        "number_theory": 1807,
+        "combinatorics": 1618,
+        "other": 1369,
+        "probability": 1074,
+        "algebraic_geometry": 854,
+        "meta": 660,
+        "dynamics": 340,
+        "algebraic_topology": 284,
+        "control_theory": 187,
+        "information_theory": 52
+      },
+      "license": {
+        "unknown": 97729
+      },
+      "proof_len": {
+        "min": 0,
+        "median": 0,
+        "max": 1629
+      },
+      "num_steps": {
+        "min": 0,
+        "median": 0,
+        "max": 29
       }
     },
     "mathcomp": {

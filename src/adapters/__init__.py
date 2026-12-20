@@ -6,6 +6,7 @@ from .coqfacts import CoqFactsPropsProofsAdapter
 from .isabelle import IsabelleAdapter
 from .jsonl import JsonlAdapter
 from .lean import LeanAdapter
+from .leandojo import LeanDojoAdapter
 from .leangithub import LeanGithubAdapter
 from .leanworkbook import LeanWorkbookAdapter
 from .metamath import MetamathAdapter
@@ -13,7 +14,7 @@ from .mizar import MizarAdapter
 from .naturalproofs import NaturalProofsAdapter
 from .pisa import PisaAdapter
 
-__all__ = ["Adapter", "CoqAdapter", "CoqFactsPropsProofsAdapter", "IsabelleAdapter", "JsonlAdapter", "LeanAdapter", "LeanGithubAdapter", "LeanWorkbookAdapter", "MetamathAdapter", "MizarAdapter", "NaturalProofsAdapter", "PisaAdapter", "get_adapter"]
+__all__ = ["Adapter", "CoqAdapter", "CoqFactsPropsProofsAdapter", "IsabelleAdapter", "JsonlAdapter", "LeanAdapter", "LeanDojoAdapter", "LeanGithubAdapter", "LeanWorkbookAdapter", "MetamathAdapter", "MizarAdapter", "NaturalProofsAdapter", "PisaAdapter", "get_adapter"]
 
 
 def get_adapter(dataset_entry: dict, name: str | None = None) -> Adapter:
@@ -22,6 +23,8 @@ def get_adapter(dataset_entry: dict, name: str | None = None) -> Adapter:
         return JsonlAdapter(dataset_entry)
     if name == "lean":
         return LeanAdapter(dataset_entry)
+    if name == "leandojo":
+        return LeanDojoAdapter(dataset_entry)
     if name == "coq":
         return CoqAdapter(dataset_entry)
     if name == "coq-facts-props-proofs":

@@ -32,15 +32,18 @@
     },
     {
       "name": "leandojo",
-      "description": "LeanDojo: extracts proof states/tactics/premises from Lean repos; benchmark = theorems+proofs from mathlib (Lean3) and mathlib4 (Lean4).",
+      "description": "LeanDojo benchmark: theorem statements (corpus.jsonl) from mathlib (Lean3) with canonical random/novel_premises splits.",
       "url": "https://github.com/lean-dojo/LeanDojo",
-      "provers": ["lean3", "lean4"],
-      "format": "extract",
+      "revision": "10114157",
+      "raw_path": "leandojo_benchmark/corpus.jsonl",
+      "no_require_proof": true,
+      "provers": ["lean3"],
+      "format": "jsonl",
       "adapter": "leandojo",
-      "license": "MIT (code); data follows mathlib/mathlib4 = Apache-2.0",
-      "size_hint": "~98k theorems / ~3M tactic steps (benchmark)",
+      "license": "MIT (code); data follows mathlib = Apache-2.0",
+      "size_hint": "~98.7k theorem statements (Lean3 mathlib)",
       "status": "verified",
-      "notes": "Original LeanDojo repo is deprecated -> use LeanDojo-v2. Extraction emits *.ast.json + *.trace.xml per .lean file (TracedTheorem: file_path/full_name/start/end/theorem_statement; TracedTactic: state_before/state_after/tactic/annotated_tactic/premises). Benchmark data on Zenodo: doi 10.5281/zenodo.8016385 (mathlib), 10.5281/zenodo.8040109 (mathlib4)."
+      "notes": "Zenodo doi 10.5281/zenodo.8016385 (leandojo_benchmark_v5.tar.gz, Lean3 mathlib). corpus.jsonl = statement-only declarations (no tactic traces; those live in the full LeanDojo extraction). adapter=leandojo implemented."
     },
     {
       "name": "pisa",
@@ -285,6 +288,30 @@
       "size_hint": "28.6k theorems / 218k tactics",
       "status": "verified",
       "notes": "arxiv 2407.17227. Tactic-level (state_before/tactic/state_after) grouped by (repo,file,full_name) into theorem-level records (statement=initial goal, proof=ordered tactics)."
+    },
+    {
+      "name": "hol4",
+      "description": "HOL4: the HOL4 theorem prover's standard library (theorems formalized in Higher-Order Logic).",
+      "url": "https://github.com/HOL-Theorem-Prover/HOL",
+      "provers": ["hol4"],
+      "format": "source",
+      "adapter": null,
+      "license": "BSD-3-Clause",
+      "size_hint": "large standard library",
+      "status": "deferred",
+      "notes": "Theorems live in Standard ML (.sml) theory files (store_thm / Theorem). Needs a HOL4/SML source adapter; deferred."
+    },
+    {
+      "name": "flyspeck",
+      "description": "Flyspeck: HOL Light formalization of the Kepler conjecture (sphere packing).",
+      "url": "https://github.com/flyspeck/flyspeck",
+      "provers": ["hol-light"],
+      "format": "source",
+      "adapter": null,
+      "license": "BSD-style (HOL Light)",
+      "size_hint": "specialized (geometry/optimization)",
+      "status": "deferred",
+      "notes": "HOL Light .ml files with prove/new_axiom. Also included in HOList's TFRecord data (see holist). Needs an OCaml/HOL Light source adapter; deferred."
     }
   ]
 }

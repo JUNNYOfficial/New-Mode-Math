@@ -19,6 +19,7 @@
 | mizar-mml | 76,840 | GPL 和/或 CC-BY-SA（copyleft） | <https://mizar.uwb.edu.pl/system/> | Mizar 数学库（MML），从 `.miz` 抽取 `theorem`（statement + `proof…end`）。**copyleft 许可，使用前需复核**。 |
 | lean-workbook | 140,214 | Apache-2.0 | <https://huggingface.co/datasets/InternLM/Lean-Workbook> | Lean 4 问题集：自然语言表述 + `formal_statement` + 可选 tactic 证明（多数为 statement-only，`:= by sorry`）。字段来自 tags/NL 关键词。 |
 | lean-github | 21,009 | Apache-2.0 | <https://huggingface.co/datasets/InternLM/Lean-GitHub> | 147 个开源 Lean 4 仓库的定理+证明，按 (repo,file,theorem) 把 tactic 步骤聚合为 theorem 级（statement=初始 goal，proof=有序 tactics）。 |
+| leandojo | 97,729 | MIT(code)/Apache-2.0(data) | <https://zenodo.org/records/10114157> | LeanDojo benchmark（Lean3 mathlib）的 `corpus.jsonl`：98.7k 定理签名（statement-only，无 tactic trace），含标准 random/novel_premises 划分。 |
 
 > miniF2F 的完整许可证是**按 prover 拆分**的（Metamath=MIT、Lean/Isabelle=Apache-2.0、HOL Light=BSD-2-Clause）；本仓库只包含其 Lean 部分，故标注为 Apache-2.0。
 >

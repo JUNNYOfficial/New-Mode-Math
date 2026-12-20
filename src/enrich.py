@@ -632,6 +632,10 @@ def classify_field(record: dict) -> str:
         src = record.get("source") or {}
         return _mathlib3_field(src.get("file", ""))
 
+    if dataset == "leandojo":
+        src = record.get("source") or {}
+        return _mathlib3_field(src.get("file", ""))
+
     if dataset == "mathcomp":
         src = record.get("source") or {}
         return _mathcomp_field(src.get("file", ""))
