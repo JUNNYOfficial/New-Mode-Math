@@ -244,7 +244,22 @@
       "records": 76840,
       "with_proof": 76840,
       "field": {
-        "other": 76840
+        "algebra": 12019,
+        "analysis": 11757,
+        "number_theory": 10816,
+        "logic": 8529,
+        "topology": 7072,
+        "combinatorics": 5745,
+        "order_theory": 4518,
+        "verification": 4445,
+        "set_theory": 2994,
+        "geometry": 2717,
+        "linear_algebra": 2209,
+        "measure_theory": 2147,
+        "category_theory": 1164,
+        "probability": 561,
+        "algorithms": 82,
+        "information_theory": 65
       },
       "license": {
         "GPL and/or CC-BY-SA (copyleft; review before use)": 76840
@@ -266,7 +281,19 @@
       "records": 27588,
       "with_proof": 27588,
       "field": {
-        "other": 27588
+        "algebraic_geometry": 12456,
+        "analysis": 3617,
+        "algebra": 2798,
+        "number_theory": 2754,
+        "set_theory": 2029,
+        "other": 1216,
+        "topology": 968,
+        "linear_algebra": 763,
+        "geometry": 344,
+        "logic": 285,
+        "combinatorics": 249,
+        "probability": 66,
+        "order_theory": 43
       },
       "license": {
         "CC-BY-4.0": 27588

@@ -327,6 +327,264 @@ def _classify_minif2f(name: str) -> str:
     return "other"
 
 
+# Mizar article-name prefix -> domain tag (ordered, most specific first).
+MIZAR_FIELD_RULES = [
+    # category theory
+    ("cat_", "category_theory"), ("altcat", "category_theory"), ("isocat", "category_theory"),
+    ("oppcat", "category_theory"), ("grcat", "category_theory"), ("commacat", "category_theory"),
+    ("functor", "category_theory"), ("semcat", "category_theory"), ("ens_", "category_theory"),
+    ("opcat", "category_theory"), ("catalg", "category_theory"), ("nattra", "category_theory"),
+    ("modcat", "category_theory"), ("yoneda", "category_theory"), ("arrow", "category_theory"),
+    # order theory / lattices
+    ("yellow", "order_theory"), ("waybel", "order_theory"), ("orders", "order_theory"),
+    ("oposet", "order_theory"), ("knaster", "order_theory"), ("latsum", "order_theory"),
+    ("lattice", "order_theory"), ("rewrite", "order_theory"), ("poset", "order_theory"),
+    ("dickson", "order_theory"), ("quantal", "order_theory"), ("conlat", "order_theory"),
+    ("latquasi", "order_theory"), ("latstone", "order_theory"), ("latsubgr", "order_theory"),
+    ("lattad", "order_theory"), ("lattba", "order_theory"), ("latwal", "order_theory"),
+    ("lfuzzy", "order_theory"), ("ordeq", "order_theory"), ("tdlat", "order_theory"),
+    ("openlatt", "order_theory"), ("substlat", "order_theory"), ("filter", "order_theory"),
+    # algebra: groups
+    ("group", "algebra"), ("grsolv", "algebra"), ("grnilp", "algebra"), ("autgroup", "algebra"),
+    ("cayley", "algebra"), ("dirort", "algebra"), ("gr_cy", "algebra"), ("gr_free", "algebra"),
+    ("grfunc", "algebra"), ("tdgroup", "algebra"), ("weddwitt", "algebra"),
+    # algebra: rings/fields/modules/vectors/universal
+    ("ring", "algebra"), ("rlvect", "algebra"), ("vectsp", "algebra"), ("algstr", "algebra"),
+    ("alg_", "algebra"), ("algnum", "algebra"), ("algseq", "algebra"), ("alggeo", "algebra"),
+    ("autalg", "algebra"), ("clvect", "algebra"), ("mod_", "algebra"), ("field", "algebra"),
+    ("polynom", "algebra"), ("polyeq", "algebra"), ("binop", "algebra"), ("bilinear", "algebra"),
+    ("clopban", "algebra"), ("bcialg", "algebra"), ("bciideal", "algebra"), ("aimloop", "algebra"),
+    ("monoid", "algebra"), ("morph", "algebra"), ("nbvectsp", "algebra"), ("o_ring", "algebra"),
+    ("prvect", "algebra"), ("qmax", "algebra"), ("quatern", "algebra"), ("quaterni", "algebra"),
+    ("quofield", "algebra"), ("rmod", "algebra"), ("lmod", "algebra"), ("lmodfree", "algebra"),
+    ("unialg", "algebra"), ("pralg", "algebra"), ("osalg", "algebra"), ("osafree", "algebra"),
+    ("msualg", "algebra"), ("msafree", "algebra"), ("msaterm", "algebra"), ("msuhom", "algebra"),
+    ("msalimit", "algebra"), ("msscyc", "algebra"), ("mssub", "algebra"), ("msinst", "algebra"),
+    ("freealg", "algebra"), ("instalg", "algebra"), ("genealg", "algebra"), ("equation", "algebra"),
+    ("algspec", "algebra"), ("ali2", "algebra"), ("endalg", "algebra"), ("cayldick", "algebra"),
+    ("descip", "algebra"), ("ideal", "algebra"), ("hilbasis", "algebra"), ("hurwitz", "algebra"),
+    ("galois", "algebra"), ("groeb", "algebra"), ("termord", "algebra"), ("polyalg", "algebra"),
+    ("polyalgx", "algebra"), ("polydiff", "algebra"), ("polyform", "algebra"), ("polyred", "algebra"),
+    ("polyvie", "algebra"), ("ratfunc", "algebra"), ("realalg", "algebra"), ("realset", "algebra"),
+    ("valuat", "algebra"), ("valued", "algebra"), ("uniroots", "algebra"), ("uproots", "algebra"),
+    ("struct", "algebra"), ("zmodul", "algebra"), ("zmodlat", "algebra"), ("normform", "algebra"),
+    ("pua2mss", "algebra"), ("abcmiz", "algebra"), ("abian", "algebra"), ("absred", "algebra"),
+    ("absvalue", "algebra"), ("fvsum", "algebra"), ("rusub", "algebra"), ("rvsum", "algebra"),
+    # linear algebra
+    ("matrix", "linear_algebra"), ("matr", "linear_algebra"), ("vectmetr", "linear_algebra"),
+    ("matgrp", "linear_algebra"), ("ranknull", "linear_algebra"), ("zmatrlin", "linear_algebra"),
+    ("rlaffin", "linear_algebra"), ("rlsub", "linear_algebra"),
+    # number theory / arithmetic / number systems
+    ("nat_", "number_theory"), ("nat_d", "number_theory"), ("int_", "number_theory"),
+    ("rat_", "number_theory"), ("arytm", "number_theory"), ("arithm", "number_theory"),
+    ("newton", "number_theory"), ("divis", "number_theory"), ("fib_num", "number_theory"),
+    ("pepin", "number_theory"), ("prepower", "number_theory"), ("pythagtri", "number_theory"),
+    ("radix", "number_theory"), ("bagord", "number_theory"), ("bagorder", "number_theory"),
+    ("basel", "number_theory"), ("euclid", "number_theory"), ("euler", "number_theory"),
+    ("eulrpart", "number_theory"), ("fib_fusc", "number_theory"), ("gaussint", "number_theory"),
+    ("gcd_", "number_theory"), ("diophan", "number_theory"), ("irrat", "number_theory"),
+    ("lagra4sq", "number_theory"), ("liouvil", "number_theory"), ("moebius", "number_theory"),
+    ("niven", "number_theory"), ("ntalgo", "number_theory"), ("pells_eq", "number_theory"),
+    ("peterson", "number_theory"), ("primreci", "number_theory"), ("pythtrip", "number_theory"),
+    ("xprimes", "number_theory"), ("xprimet", "number_theory"), ("numpoly", "number_theory"),
+    ("number", "number_theory"), ("numbers", "number_theory"), ("numeral", "number_theory"),
+    ("numerals", "number_theory"), ("hilb10", "number_theory"), ("idea", "number_theory"),
+    ("ackerman", "number_theory"),
+    # analysis
+    ("seq_", "analysis"), ("series", "analysis"), ("limfunc", "analysis"), ("cfcont", "analysis"),
+    ("fcont", "analysis"), ("fdiff", "analysis"), ("cfdiff", "analysis"), ("integra", "analysis"),
+    ("integr", "analysis"), ("rfunct", "analysis"), ("cfunct", "analysis"), ("cfuncdom", "analysis"),
+    ("partfun", "analysis"), ("sin_cos", "analysis"), ("asympt", "analysis"), ("convex", "analysis"),
+    ("convfun", "analysis"), ("ascoli", "analysis"), ("real_", "analysis"), ("complex", "analysis"),
+    ("comseq", "analysis"), ("diffl", "analysis"), ("diff_", "analysis"), ("dyadic", "analysis"),
+    ("bhsp", "analysis"), ("hermitan", "analysis"), ("c0sp", "analysis"), ("cc0sp", "analysis"),
+    ("clopban", "analysis"), ("nagata", "analysis"), ("lpspace", "analysis"), ("lp_space", "analysis"),
+    ("lpspacc", "analysis"), ("lopban", "analysis"), ("lopclset", "analysis"), ("mazurulm", "analysis"),
+    ("hahnban", "analysis"), ("holder", "analysis"), ("leibniz", "analysis"), ("rolle", "analysis"),
+    ("taylor", "analysis"), ("wallis", "analysis"), ("laplace", "analysis"), ("l_hospit", "analysis"),
+    ("cousin", "analysis"), ("dblseq", "analysis"), ("seqfunc", "analysis"), ("seqm", "analysis"),
+    ("rcomp", "analysis"), ("interva", "analysis"), ("intpro", "analysis"), ("nfcont", "analysis"),
+    ("ncfcont", "analysis"), ("ndiff", "analysis"), ("pdiff", "analysis"), ("pdiffeq", "analysis"),
+    ("hfdiff", "analysis"), ("vfunct", "analysis"), ("vsdiff", "analysis"), ("jct_misc", "analysis"),
+    ("treal", "analysis"), ("rinfsup", "analysis"), ("wsierp", "analysis"), ("rsspace", "analysis"),
+    ("ckspace", "analysis"), ("csspace", "analysis"), ("quin", "analysis"), ("mathmorp", "analysis"),
+    ("xcmplx", "analysis"), ("xreal", "analysis"), ("xxreal", "analysis"), ("extreal", "analysis"),
+    ("sincos10", "analysis"), ("square", "analysis"), ("comptrig", "analysis"), ("compl_sp", "analysis"),
+    ("complfld", "analysis"), ("complsp", "analysis"), ("compts", "analysis"), ("curve", "analysis"),
+    ("bspace", "analysis"), ("dualsp", "analysis"), ("nomin", "analysis"), ("normsp", "analysis"),
+    ("real", "analysis"),
+    # measure / probability / information
+    ("mesfunc", "measure_theory"), ("measure", "measure_theory"), ("measur", "measure_theory"),
+    ("mesfun", "measure_theory"), ("supinf", "measure_theory"), ("srings", "measure_theory"),
+    ("dynkin", "measure_theory"), ("prob_", "probability"), ("dist_", "probability"),
+    ("rndreal", "probability"), ("bor_cant", "probability"), ("random", "probability"),
+    ("finance", "probability"), ("kolmog", "probability"), ("rpr", "probability"),
+    ("entropy", "information_theory"),
+    # topology
+    ("tops_", "topology"), ("topgen", "topology"), ("topreal", "topology"), ("borsuk", "topology"),
+    ("cantor", "topology"), ("compmetr", "topology"), ("compact", "topology"), ("tsep", "topology"),
+    ("tsp_", "topology"), ("urysohn", "topology"), ("tietze", "topology"), ("frechet", "topology"),
+    ("kurato", "topology"), ("brouwer", "topology"), ("pcomps", "topology"), ("tmap", "topology"),
+    ("weierstr", "topology"), ("birkhoff", "topology"), ("chain", "topology"), ("alex", "topology"),
+    ("connsp", "topology"), ("hausdorf", "topology"), ("heine", "topology"), ("isomichi", "topology"),
+    ("metrizts", "topology"), ("metric", "topology"), ("net_", "topology"), ("pre_topc", "topology"),
+    ("pscomp", "topology"), ("setlim", "topology"), ("simplex", "topology"), ("sppol", "topology"),
+    ("sprect", "topology"), ("suszko", "topology"), ("t_0topsp", "topology"), ("t_1topsp", "topology"),
+    ("taxonom", "topology"), ("tbsp", "topology"), ("tex_", "topology"), ("topalg", "topology"),
+    ("topdim", "topology"), ("topgrp", "topology"), ("topmetr", "topology"), ("toprns", "topology"),
+    ("topzari", "topology"), ("triang", "topology"), ("uniform", "topology"), ("wallace", "topology"),
+    ("xregular", "topology"), ("fintopo", "topology"), ("fin_topo", "topology"), ("jordan", "topology"),
+    ("mfold", "topology"), ("coh_sp", "topology"), ("cohsp", "topology"), ("closure", "topology"),
+    ("decomp", "topology"), ("circled", "topology"), ("rltopsp", "topology"),
+    # set theory
+    ("zfmisc", "set_theory"), ("ordinal", "set_theory"), ("card_", "set_theory"),
+    ("cardfil", "set_theory"), ("cardfin", "set_theory"), ("card_f", "set_theory"),
+    ("wellord", "set_theory"), ("zf_", "set_theory"), ("classes", "set_theory"), ("zeta", "set_theory"),
+    ("cfl", "set_theory"), ("card_l", "set_theory"), ("extens", "set_theory"), ("fraenkel", "set_theory"),
+    ("index", "set_theory"), ("power", "set_theory"), ("pzfmisc", "set_theory"), ("surreal", "set_theory"),
+    ("wellfnd", "set_theory"), ("wellset", "set_theory"), ("zfrefle", "set_theory"),
+    # logic / foundations
+    ("relat", "logic"), ("funct", "logic"), ("domain", "logic"), ("subset", "logic"),
+    ("xboole", "logic"), ("boole", "logic"), ("boolealg", "logic"), ("tarski", "logic"),
+    ("boolean", "logic"), ("models", "logic"), ("zfmodel", "logic"), ("margrel", "logic"),
+    ("bvfunc", "logic"), ("predic", "logic"), ("schems", "logic"), ("calcul", "logic"),
+    ("sets", "logic"), ("setfam", "logic"), ("lang", "logic"), ("compos", "logic"),
+    ("comput", "logic"), ("cqc_", "logic"), ("qc_lang", "logic"), ("qc_trans", "logic"),
+    ("fomodel", "logic"), ("henmodel", "logic"), ("hilbert", "logic"), ("modal", "logic"),
+    ("modelc", "logic"), ("nelson", "logic"), ("prelamb", "logic"), ("proofs", "logic"),
+    ("sheffer", "logic"), ("robbins", "logic"), ("heyting", "logic"), ("ltlaxio", "logic"),
+    ("lukasi", "logic"), ("goedel", "logic"), ("goedcpuc", "logic"), ("grzlog", "logic"),
+    ("turing", "logic"), ("recdef", "logic"), ("substut", "logic"), ("sublemma", "logic"),
+    ("toler", "logic"), ("sysrel", "logic"), ("flexary", "logic"), ("fuzzy", "logic"),
+    ("fuzimpl", "logic"), ("fuznorm", "logic"), ("fuznum", "logic"), ("fvaluat", "logic"),
+    ("binari", "logic"), ("binarith", "logic"), ("binpack", "logic"), ("boolmark", "logic"),
+    ("mboolean", "logic"), ("mcart", "logic"), ("member", "logic"), ("membered", "logic"),
+    ("multop", "logic"), ("enumset", "logic"), ("eqrel", "logic"), ("partit", "logic"),
+    ("partpr", "logic"), ("pboole", "logic"), ("pcs", "logic"), ("pdlax", "logic"),
+    ("polnot", "logic"), ("prefer", "logic"), ("procal", "logic"), ("prsubset", "logic"),
+    ("relset", "logic"), ("scheme", "logic"), ("setwise", "logic"), ("setwop", "logic"),
+    ("xtuple", "logic"), ("finset", "logic"), ("finsop", "logic"), ("finsub", "logic"),
+    ("funcop", "logic"), ("funcsdom", "logic"), ("dtconstr", "logic"), ("counters", "logic"),
+    ("music_s", "logic"), ("axioms", "logic"), ("e_siec", "logic"), ("e_trans", "logic"),
+    ("pl_axiom", "logic"), ("pre_circ", "logic"), ("pre_ff", "logic"), ("pre_poly", "logic"),
+    ("mmlquer", "logic"), ("mmlquery", "logic"), ("roughif", "logic"), ("roughs", "logic"),
+    # combinatorics / graph theory / algorithms
+    ("graph", "combinatorics"), ("glib", "combinatorics"), ("sgraph", "combinatorics"),
+    ("combin", "combinatorics"), ("stirl", "combinatorics"), ("ballot", "combinatorics"),
+    ("binom", "combinatorics"), ("binomi", "combinatorics"), ("catalan", "combinatorics"),
+    ("dilworth", "combinatorics"), ("bintree", "combinatorics"), ("tree", "combinatorics"),
+    ("chord", "combinatorics"), ("finseq", "combinatorics"), ("rfinseq", "combinatorics"),
+    ("afinsq", "combinatorics"), ("exchsort", "combinatorics"), ("hallmar", "combinatorics"),
+    ("ramsey", "combinatorics"), ("friends", "combinatorics"), ("mycielsk", "combinatorics"),
+    ("neckla", "combinatorics"), ("necklace", "combinatorics"), ("cgames", "combinatorics"),
+    ("combgras", "combinatorics"), ("glcolo", "combinatorics"), ("glenum", "combinatorics"),
+    ("glpacy", "combinatorics"), ("glunir", "combinatorics"), ("jgraph", "combinatorics"),
+    ("lexbfs", "combinatorics"), ("rearran", "combinatorics"), ("huffman", "algorithms"),
+    ("scpinvar", "algorithms"), ("scpisort", "algorithms"), ("scpqsort", "algorithms"),
+    # geometry
+    ("aff_", "geometry"), ("anproj", "geometry"), ("projred", "geometry"), ("afproj", "geometry"),
+    ("afvect", "geometry"), ("analmetr", "geometry"), ("analoaf", "geometry"), ("analort", "geometry"),
+    ("menelaus", "geometry"), ("geomtrap", "geometry"), ("euclidean", "geometry"), ("bkmodel", "geometry"),
+    ("gtarski", "geometry"), ("knab", "geometry"), ("collsp", "geometry"), ("conaffm", "geometry"),
+    ("conmetr", "geometry"), ("diraf", "geometry"), ("extpro", "geometry"), ("incproj", "geometry"),
+    ("incsp", "geometry"), ("midsp", "geometry"), ("ortsp", "geometry"), ("papdesaf", "geometry"),
+    ("pappus", "geometry"), ("pardepap", "geometry"), ("parsp", "geometry"), ("pascal", "geometry"),
+    ("pasch", "geometry"), ("pencil", "geometry"), ("projdes", "geometry"), ("projpl", "geometry"),
+    ("semi_af", "geometry"), ("symsp", "geometry"), ("transgeo", "geometry"), ("translac", "geometry"),
+    ("homothet", "geometry"), ("hessenbe", "geometry"), ("helly", "geometry"), ("revrot", "geometry"),
+    ("euclmetr", "geometry"), ("ftacell", "geometry"),
+    # verification / algorithms / CS
+    ("ami_", "verification"), ("amistd", "verification"), ("scm", "verification"),
+    ("circuit", "verification"), ("circcmb", "verification"), ("circcomb", "verification"),
+    ("circtrm", "verification"), ("aofa", "verification"), ("armstrng", "verification"),
+    ("aescip", "verification"), ("fscirc", "verification"), ("goboard", "verification"),
+    ("pblty", "verification"), ("sfmastr", "verification"), ("sparc", "verification"),
+    ("memstr", "verification"), ("fsm", "verification"), ("facirc", "verification"),
+    ("gates", "verification"), ("twoscomp", "verification"), ("bcsl", "verification"),
+    ("computer", "verification"), ("ec_pf", "verification"), ("ff_siec", "verification"),
+    ("filerec", "verification"), ("flang", "verification"), ("gfacirc", "verification"),
+    ("petri", "verification"), ("pnproc", "verification"), ("prgcor", "verification"),
+    ("reloc", "verification"), ("sf_mastr", "verification"), ("stacks", "verification"),
+    ("neurons", "verification"), ("gate", "verification"), ("gobrd", "verification"),
+    # floating point / intervals
+    ("flange", "floating_point"),
+]
+
+
+def _mizar_field(file_path: str) -> str:
+    name = Path(file_path).stem
+    for prefix, field in MIZAR_FIELD_RULES:
+        if name.startswith(prefix):
+            return field
+    return "other"
+
+
+# NaturalProofs: keyword rules for the ProofWiki domain (Stacks -> algebraic
+# geometry, trench -> analysis are handled separately by source filename).
+NP_FIELD_KEYWORDS = [
+    ("number_theory", ["prime", "divisor", "divisib", "greatest common", "modulo", "congruen",
+        "diophantine", "arithmetic", "integer", "fermat", "mobius", "totient", "goldbach",
+        "perfect number", "triangular number", "polygonal", "pythagorean triple", "euclid",
+        "square root of", "irrational", "fundamental theorem of arithmetic", "p-adic",
+        "continued fraction", "fibonacci", "lucas number", "binet", "nicomachus"]),
+    ("algebra", ["group", "subgroup", "ring ", "field", "polynomial", "galois", "homomorphism",
+        "isomorphism", "coset", "semigroup", "monoid", "quaternion", "normal subgroup",
+        "cyclic group", "symmetric group", "lagrange", "sylow", "schur", "zassenhaus", "cayley",
+        "jordan-holder", "abelian", "commutator", "operation", "identity", "idempotent",
+        "cancellable", "invertible", "direct product", "algebraic structure", "magma",
+        "subsemigroup", "quadratic", "kernel", "module", "submodule", "transposition"]),
+    ("linear_algebra", ["linear", "matrix", "eigenvalue", "eigenvector", "determinant",
+        "vector space", "basis", "dimension", "rank", "nullity", "inner product", "orthogonal",
+        "quadratic form", "bilinear", "adjoint", "transpose"]),
+    ("analysis", ["limit", "continu", "differenti", "derivative", "integral", "series",
+        "sequence", "convergen", "cauchy", "taylor", "fourier", "laplace", "banach",
+        "hilbert space", "norm", "metric", "bounded", "uniform", "lebesgue", "riemann",
+        "carath", "dirichlet", "basel", "exponential function", "sine", "cosine",
+        "trigonometric", "0.999", "euler's formula", "de moivre", "complex number", "analytic",
+        "harmonic", "weierstrass", "logarithm", "floor", "ceiling", "real number", "gamma"]),
+    ("topology", ["topolog", "open set", "closed set", "compact", "connected", "homeomorph",
+        "hausdorff", "homotopy", "fundamental group", "continuou", "metric space",
+        "separation axiom", "path-connected", "neighbourhood"]),
+    ("combinatorics", ["combinat", "graph", "binomial", "permutation", "partition", "ramsey",
+        "stirling", "pascal", "skolem", "counting", "tree", "matching", "latin square",
+        "block design", "derangement"]),
+    ("geometry", ["geometry", "triangle", "circle", "angle", "polygon", "pythagoras",
+        "law of cosines", "law of sines", "congruent", "similar", "area", "perimeter",
+        "euclidean", "plane", "parallel", "pappus", "desargues", "menelaus", "ceva",
+        "inscribed", "circumscribed", "polyhedron", "brahmagupta"]),
+    ("set_theory", ["set", "cardinal", "ordinal", "zorn", "axiom of choice", "well-order",
+        "transfinite", "continuum", "russell", "union is", "intersection is", "cartesian product",
+        "symmetric difference", "subset", "complement", "power set", "empty set", "relation",
+        "mapping", "injection", "surjection", "bijection", "equivalence class", "reflexiv",
+        "transitiv", "domain", "codomain", "image", "preimage", "restriction", "ordered pair",
+        "quotient", "function"]),
+    ("order_theory", ["lattice", "poset", "supremum", "infimum", "greatest", "least",
+        "upper bound", "lower bound", "max and min", "maximal", "minimal", "chain", "antichain"]),
+    ("logic", ["logic", "boolean", "tautolog", "syllogis", "propositional", "modus",
+        "de morgan", "truth table", "sequent", "implication", "deduction", "first-order",
+        "quantifier", "predicate", "natural deduction", "resolution", "inference rule",
+        "axiom schema", "generalisation", "instantiation", "disjunction", "conjunction",
+        "exclusive or", "indirect proof"]),
+    ("probability", ["probabilit", "random", "expectation", "variance", "distribution", "bayes",
+        "markov", "conditional probability", "binomial distribution", "poisson", "bernoulli",
+        "sigma-algebra"]),
+]
+
+
+def _naturalproofs_field(record: dict) -> str:
+    src = (record.get("source") or {}).get("file", "")
+    if "stacks" in src:
+        return "algebraic_geometry"
+    if "trench" in src:
+        return "analysis"
+    text = ((record.get("theorem_name") or "") + " " + (record.get("statement") or "")).lower()
+    for field, kws in NP_FIELD_KEYWORDS:
+        for kw in kws:
+            if kw in text:
+                return field
+    return "other"
+
+
 def classify_field(record: dict) -> str:
     dataset = record.get("dataset")
     prover = record.get("prover")
@@ -358,6 +616,13 @@ def classify_field(record: dict) -> str:
     if dataset == "proofnet":
         ident = record.get("id", "") or record.get("theorem_name", "")
         return _by_prefix(ident.split("|", 1)[0], PROOFNET_PREFIX)
+
+    if dataset == "mizar-mml":
+        src = record.get("source") or {}
+        return _mizar_field(src.get("file", ""))
+
+    if dataset == "naturalproofs":
+        return _naturalproofs_field(record)
 
     if prover == "metamath":
         return _classify_tokens(record.get("statement", ""), record.get("theorem_name", ""))
