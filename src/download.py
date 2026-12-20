@@ -62,11 +62,19 @@ HF_PARQUET = {
 HF_FILES = {
     "lean-workbook": {
         "repo": "InternLM/Lean-Workbook",
-        "files": ["lean_workbook.json"],
+        "files": [("lean_workbook.json", "lean_workbook.json")],
     },
     "lean-github": {
         "repo": "InternLM/Lean-GitHub",
-        "files": ["lean-github.parquet"],
+        "files": [("lean-github.parquet", "lean-github.parquet")],
+    },
+    "hol-light": {
+        "repo": "phanerozoic/HOL-Light",
+        "files": [("train.parquet", "data/train-00000-of-00001.parquet")],
+    },
+    "hol4": {
+        "repo": "phanerozoic/HOL4",
+        "files": [("train.parquet", "data/train-00000-of-00001.parquet")],
     },
 }
 
@@ -115,11 +123,11 @@ def download_one(dataset: dict, raw_root: Path) -> tuple[str, str]:
     if name in HF_FILES:
         spec = HF_FILES[name]
         revision = dataset.get("revision", "main")
-        for fname in spec["files"]:
-            target = dest / fname
+        for local, rel in spec["files"]:
+            target = dest / local
             if target.exists():
                 continue
-            url = f"https://hf-mirror.com/datasets/{spec['repo']}/resolve/{revision}/{fname}"
+            url = f"https://hf-mirror.com/datasets/{spec['repo']}/resolve/{revision}/{rel}"
             subprocess.run(["curl", "-fsSL", "-o", str(target), url], check=True)
         return "ok", f"hf files @ {revision[:7]}"
 

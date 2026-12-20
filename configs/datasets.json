@@ -291,15 +291,31 @@
     },
     {
       "name": "hol4",
-      "description": "HOL4: the HOL4 theorem prover's standard library (theorems formalized in Higher-Order Logic).",
-      "url": "https://github.com/HOL-Theorem-Prover/HOL",
+      "description": "HOL4: the HOL4 theorem prover's standard library (theorems + proofs), curated as parquet.",
+      "url": "https://huggingface.co/datasets/phanerozoic/HOL4",
+      "revision": "main",
+      "raw_path": "train.parquet",
       "provers": ["hol4"],
-      "format": "source",
-      "adapter": null,
+      "format": "parquet",
+      "adapter": "hol",
       "license": "BSD-3-Clause",
-      "size_hint": "large standard library",
-      "status": "deferred",
-      "notes": "Theorems live in Standard ML (.sml) theory files (store_thm / Theorem). Needs a HOL4/SML source adapter; deferred."
+      "size_hint": "73,143 theorems/definitions",
+      "status": "verified",
+      "notes": "parquet with statement/proof/type/symbolic_name/library/filename. Theorems (Theorem/store_thm/prove/TAC_PROOF) have proofs; definitions are statement-only."
+    },
+    {
+      "name": "hol-light",
+      "description": "HOL Light: theorems + proofs from the HOL Light standard library (core/complex), curated as parquet.",
+      "url": "https://huggingface.co/datasets/phanerozoic/HOL-Light",
+      "revision": "main",
+      "raw_path": "train.parquet",
+      "provers": ["hol-light"],
+      "format": "parquet",
+      "adapter": "hol",
+      "license": "BSD-2-Clause",
+      "size_hint": "38,435 theorems/definitions",
+      "status": "verified",
+      "notes": "parquet with statement/proof/type/symbolic_name/library/filename. Theorems (prove/prove_by_refinement) have proofs; definitions/axioms are statement-only."
     },
     {
       "name": "flyspeck",
