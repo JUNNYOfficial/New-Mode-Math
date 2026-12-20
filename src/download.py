@@ -17,6 +17,19 @@ FILE_DOWNLOADS = {
         "repo": "metamath/set.mm",
         "file": "set.mm",
     },
+    "isetmm": {
+        "repo": "metamath/set.mm",
+        "file": "iset.mm",
+    },
+}
+
+# Datasets pulled as a set of plain HTTP(S) files (e.g. Zenodo records).
+HTTP_FILES = {
+    "naturalproofs": [
+        ("naturalproofs_proofwiki.json", "https://zenodo.org/record/4902289/files/naturalproofs_proofwiki.json?download=1"),
+        ("naturalproofs_stacks.json", "https://zenodo.org/record/4902289/files/naturalproofs_stacks.json?download=1"),
+        ("naturalproofs_trench.json", "https://zenodo.org/record/4902202/files/naturalproofs_trench.json?download=1"),
+    ],
 }
 
 # Datasets we deliberately do not auto-download (with the reason).
@@ -62,6 +75,14 @@ def download_one(dataset: dict, raw_root: Path) -> tuple[str, str]:
         url = f"https://raw.githubusercontent.com/{spec['repo']}/{commit}/{spec['file']}"
         subprocess.run(["curl", "-fsSL", "-o", str(target), url], check=True)
         return "ok", f"file -> {target.name} @ {commit[:7]}"
+
+    if name in HTTP_FILES:
+        for fname, url in HTTP_FILES[name]:
+            target = dest / fname
+            if target.exists():
+                continue
+            subprocess.run(["curl", "-fsSL", "-o", str(target), url], check=True)
+        return "ok", f"{len(HTTP_FILES[name])} files"
 
     if name in HF_PARQUET:
         spec = HF_PARQUET[name]

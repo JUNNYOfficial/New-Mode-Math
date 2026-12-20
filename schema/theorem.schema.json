@@ -13,7 +13,7 @@
     },
     "prover": {
       "type": "string",
-      "enum": ["lean3", "lean4", "coq", "isabelle", "metamath", "hol-light", "hol4", "other"],
+      "enum": ["lean3", "lean4", "coq", "isabelle", "metamath", "mizar", "hol-light", "hol4", "other"],
       "description": "Formal system / interactive theorem prover."
     },
     "dataset": {

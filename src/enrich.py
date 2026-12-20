@@ -104,6 +104,54 @@ def _mathlib_field(file_path: str) -> str:
     return MATHLIB4_FIELD.get(top, top.lower())
 
 
+# mathlib (Lean 3) top-level directory under src/ -> canonical domain tag.
+MATHLIB3_FIELD = {
+    "algebra": "algebra",
+    "field_theory": "algebra",
+    "group_theory": "algebra",
+    "ring_theory": "algebra",
+    "representation_theory": "algebra",
+    "lie_theory": "algebra",
+    "linear_algebra": "linear_algebra",
+    "algebraic_geometry": "algebraic_geometry",
+    "algebraic_topology": "algebraic_topology",
+    "analysis": "analysis",
+    "measure_theory": "measure_theory",
+    "topology": "topology",
+    "category": "category_theory",
+    "category_theory": "category_theory",
+    "combinatorics": "combinatorics",
+    "geometry": "geometry",
+    "number_theory": "number_theory",
+    "logic": "logic",
+    "model_theory": "logic",
+    "computability": "logic",
+    "set_theory": "set_theory",
+    "order": "order_theory",
+    "probability": "probability",
+    "dynamics": "dynamics",
+    "control": "control_theory",
+    "information_theory": "information_theory",
+    "data": "data",
+    "deprecated": "meta",
+    "meta": "meta",
+    "tactic": "meta",
+    "testing": "meta",
+}
+
+
+def _mathlib3_field(file_path: str) -> str:
+    parts = Path(file_path).parts
+    try:
+        idx = parts.index("src")
+        top = parts[idx + 1] if len(parts) > idx + 1 else None
+    except ValueError:
+        top = None
+    if not top or top.endswith(".lean"):
+        return "other"
+    return MATHLIB3_FIELD.get(top, top.lower())
+
+
 def _mathcomp_field(file_path: str) -> str:
     parts = Path(file_path).parts
     try:
@@ -287,6 +335,10 @@ def classify_field(record: dict) -> str:
         src = record.get("source") or {}
         return _mathlib_field(src.get("file", ""))
 
+    if dataset == "mathlib":
+        src = record.get("source") or {}
+        return _mathlib3_field(src.get("file", ""))
+
     if dataset == "mathcomp":
         src = record.get("source") or {}
         return _mathcomp_field(src.get("file", ""))
@@ -334,10 +386,14 @@ def enrich_record(record: dict) -> dict:
 # Lean portion of miniF2F are Apache-2.0, set.mm is CC0, ProofNet is MIT.
 LICENSES = {
     "mathlib4": "Apache-2.0",
+    "mathlib": "Apache-2.0",
     "setmm": "CC0-1.0",
+    "isetmm": "CC0-1.0",
     "minif2f": "Apache-2.0",
     "proofnet": "MIT",
     "mathcomp": "CeCILL-B",
     "afp": "BSD-3-Clause or LGPL (per entry)",
     "pisa": "BSD-3-Clause",
+    "naturalproofs": "CC-BY-4.0",
+    "mizar": "GPL and/or CC-BY-SA (copyleft; review before use)",
 }

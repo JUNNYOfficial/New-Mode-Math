@@ -13,6 +13,8 @@
 | mathcomp | 16,054 | CeCILL-B | <https://github.com/math-comp/math-comp> | SSReflect 形式化数学库，从 `.v` 抽取 `Lemma/Theorem/Proposition/Corollary/Fact`（statement + `Proof…Qed`）。 |
 | coq-facts-props-proofs | 165,978 | 逐记录（SPDX） | <https://huggingface.co/datasets/florath/coq-facts-props-proofs-gen0-v1> | 许可审计过的 Coq 语料，读 `props-proofs.parquet`（statement+proof），每条记录 `license` 为上游仓库 SPDX id（MIT/LGPL/CECILL/BSD/Apache/MPL/GPL/UniMath 混合）。 |
 | afp | 283,056 | BSD-3-Clause 或 LGPL（逐条目） | <https://www.isa-afp.org/> | Archive of Formal Proofs，从 `.thy` 抽取 `theorem/lemma/corollary/proposition`（statement + `proof…qed`）。 |
+| isetmm | 16,595 | CC0-1.0（公有领域） | <https://github.com/metamath/set.mm> | Intuitionistic Logic Explorer（iset.mm，位于 set.mm 仓库内），直觉主义/构造性数学。压缩证明已解压为 label 序列。 |
+| mathlib | 70,448 | Apache-2.0 | <https://github.com/leanprover-community/mathlib> | Lean 3 数学库（mathlib4 的前身），从 `src/` 下 `.lean` 抽取 `theorem/lemma/example`（statement + proof）。 |
 
 > miniF2F 的完整许可证是**按 prover 拆分**的（Metamath=MIT、Lean/Isabelle=Apache-2.0、HOL Light=BSD-2-Clause）；本仓库只包含其 Lean 部分，故标注为 Apache-2.0。
 >
@@ -42,17 +44,19 @@
 > 或直接运行 `python3 -m src reproduce` 一键完成「下载 → 清洗 → 压缩 → stats → export-hf → split」全部步骤（`raw_path` 已记录在 registry 中）。
 
 ```bash
-# 下载原始数据（全部 7 个数据集，含 afp tarball 与 coq-facts parquet）
-python3 -m src download --dataset mathlib4 --dataset setmm --dataset minif2f --dataset proofnet --dataset mathcomp --dataset afp --dataset coq-facts-props-proofs
+# 下载原始数据（全部 9 个数据集，含 afp tarball 与 coq-facts parquet）
+python3 -m src download --dataset mathlib4 --dataset setmm --dataset isetmm --dataset minif2f --dataset proofnet --dataset mathcomp --dataset afp --dataset coq-facts-props-proofs --dataset mathlib
 
 # 清洗（默认阶段：normalize -> enrich -> dedup -> filter -> validate）
 python3 -m src clean --dataset mathlib4 --raw data/raw/mathlib4/Mathlib --out data/processed/mathlib4.jsonl
 python3 -m src clean --dataset setmm    --raw data/raw/setmm/set.mm       --out data/processed/setmm.jsonl
+python3 -m src clean --dataset isetmm   --raw data/raw/isetmm/iset.mm     --out data/processed/isetmm.jsonl
 python3 -m src clean --dataset minif2f  --raw data/raw/minif2f/lean/src   --out data/processed/minif2f.jsonl --no-require-proof
 python3 -m src clean --dataset proofnet --raw data/raw/proofnet/benchmark --out data/processed/proofnet.jsonl
 python3 -m src clean --dataset mathcomp --raw data/raw/mathcomp           --out data/processed/mathcomp.jsonl
 python3 -m src clean --dataset afp      --raw data/raw/afp                --out data/processed/afp.jsonl
 python3 -m src clean --dataset coq-facts-props-proofs --raw data/raw/coq-facts-props-proofs/data --out data/processed/coq-facts-props-proofs.jsonl
+python3 -m src clean --dataset mathlib  --raw data/raw/mathlib/src        --out data/processed/mathlib.jsonl
 
 # 压缩以纳入版本库
 gzip -9 -kf data/processed/*.jsonl
@@ -61,7 +65,7 @@ gzip -9 -kf data/processed/*.jsonl
 python3 -m src stats && python3 -m src export-hf && python3 -m src split
 ```
 
-> 版本固定：`mathlib4/mathcomp/minif2f/proofnet/setmm` 用 `commit`（git SHA）；`afp` 用 `release`（`afp-2026-12-12.tar.gz`）；`coq-facts-props-proofs` 用 `revision`（HuggingFace SHA）。
+> 版本固定：`mathlib4/mathcomp/minif2f/proofnet/setmm/isetmm/mathlib` 用 `commit`（git SHA）；`afp` 用 `release`（`afp-2026-12-12.tar.gz`）；`coq-facts-props-proofs` 用 `revision`（HuggingFace SHA）。
 
 ## 许可与合规说明
 
