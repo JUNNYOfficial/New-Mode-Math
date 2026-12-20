@@ -395,5 +395,5 @@ LICENSES = {
     "afp": "BSD-3-Clause or LGPL (per entry)",
     "pisa": "BSD-3-Clause",
     "naturalproofs": "CC-BY-4.0",
-    "mizar": "GPL and/or CC-BY-SA (copyleft; review before use)",
+    "mizar-mml": "GPL and/or CC-BY-SA (copyleft; review before use)",
 }

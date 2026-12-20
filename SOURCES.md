@@ -15,6 +15,8 @@
 | afp | 283,056 | BSD-3-Clause 或 LGPL（逐条目） | <https://www.isa-afp.org/> | Archive of Formal Proofs，从 `.thy` 抽取 `theorem/lemma/corollary/proposition`（statement + `proof…qed`）。 |
 | isetmm | 16,595 | CC0-1.0（公有领域） | <https://github.com/metamath/set.mm> | Intuitionistic Logic Explorer（iset.mm，位于 set.mm 仓库内），直觉主义/构造性数学。压缩证明已解压为 label 序列。 |
 | mathlib | 70,448 | Apache-2.0 | <https://github.com/leanprover-community/mathlib> | Lean 3 数学库（mathlib4 的前身），从 `src/` 下 `.lean` 抽取 `theorem/lemma/example`（statement + proof）。 |
+| naturalproofs | 27,588 | CC-BY-4.0 | <https://doi.org/10.5281/zenodo.4632538> | 自然语言定理语料（ProofWiki + Stacks + 教科书），无形式化系统（prover=other），statement/proof 均为自然语言。 |
+| mizar-mml | 76,840 | GPL 和/或 CC-BY-SA（copyleft） | <https://mizar.uwb.edu.pl/system/> | Mizar 数学库（MML），从 `.miz` 抽取 `theorem`（statement + `proof…end`）。**copyleft 许可，使用前需复核**。 |
 
 > miniF2F 的完整许可证是**按 prover 拆分**的（Metamath=MIT、Lean/Isabelle=Apache-2.0、HOL Light=BSD-2-Clause）；本仓库只包含其 Lean 部分，故标注为 Apache-2.0。
 >

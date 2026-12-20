@@ -1,5 +1,5 @@
 {
-  "total_records": 785307,
+  "total_records": 889735,
   "datasets": {
     "afp": {
       "prover": "isabelle",
@@ -236,6 +236,50 @@
         "min": 0,
         "median": 0,
         "max": 88
+      }
+    },
+    "mizar-mml": {
+      "prover": "mizar",
+      "dataset": "mizar-mml",
+      "records": 76840,
+      "with_proof": 76840,
+      "field": {
+        "other": 76840
+      },
+      "license": {
+        "GPL and/or CC-BY-SA (copyleft; review before use)": 76840
+      },
+      "proof_len": {
+        "min": 6,
+        "median": 395.0,
+        "max": 232844
+      },
+      "num_steps": {
+        "min": 1,
+        "median": 12.0,
+        "max": 6861
+      }
+    },
+    "naturalproofs": {
+      "prover": "other",
+      "dataset": "naturalproofs",
+      "records": 27588,
+      "with_proof": 27588,
+      "field": {
+        "other": 27588
+      },
+      "license": {
+        "CC-BY-4.0": 27588
+      },
+      "proof_len": {
+        "min": 6,
+        "median": 794.0,
+        "max": 51323
+      },
+      "num_steps": {
+        "min": 1,
+        "median": 1.0,
+        "max": 32
       }
     },
     "proofnet": {
