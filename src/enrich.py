@@ -585,11 +585,46 @@ def _naturalproofs_field(record: dict) -> str:
     return "other"
 
 
+# Lean Workbook: tag -> domain (first matching tag wins).
+LEANWB_TAG_FIELD = {
+    "number_theory": "number_theory",
+    "modular_arithmetic": "number_theory",
+    "algebra": "algebra",
+    "inequality": "algebra",
+    "equation": "algebra",
+    "function": "algebra",
+    "trigonometry": "analysis",
+    "calculus": "analysis",
+    "sequence": "analysis",
+    "series": "analysis",
+    "complex_numbers": "analysis",
+    "combinatorics": "combinatorics",
+    "combination": "combinatorics",
+    "probability": "probability",
+    "geometry": "geometry",
+}
+
+
+def _leanwb_field(record) -> str:
+    src = record.get("source") or {}
+    for tag in src.get("tags") or []:
+        field = LEANWB_TAG_FIELD.get(tag)
+        if field:
+            return field
+    # fall back to keyword matching on the NL statement (lean_workbook_plus has no tags)
+    text = (record.get("statement_nl") or "").lower()
+    for field, kws in NP_FIELD_KEYWORDS:
+        for kw in kws:
+            if kw in text:
+                return field
+    return "other"
+
+
 def classify_field(record: dict) -> str:
     dataset = record.get("dataset")
     prover = record.get("prover")
 
-    if dataset == "mathlib4" or prover == "lean4":
+    if dataset == "mathlib4":
         src = record.get("source") or {}
         return _mathlib_field(src.get("file", ""))
 
@@ -623,6 +658,9 @@ def classify_field(record: dict) -> str:
 
     if dataset == "naturalproofs":
         return _naturalproofs_field(record)
+
+    if dataset == "lean-workbook":
+        return _leanwb_field(record)
 
     if prover == "metamath":
         return _classify_tokens(record.get("statement", ""), record.get("theorem_name", ""))

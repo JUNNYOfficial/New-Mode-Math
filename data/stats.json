@@ -1,5 +1,5 @@
 {
-  "total_records": 889735,
+  "total_records": 1050958,
   "datasets": {
     "afp": {
       "prover": "isabelle",
@@ -102,6 +102,61 @@
         "min": 1,
         "median": 92,
         "max": 73448
+      }
+    },
+    "lean-github": {
+      "prover": "lean4",
+      "dataset": "lean-github",
+      "records": 21009,
+      "with_proof": 21009,
+      "field": {
+        "other": 21009
+      },
+      "license": {
+        "unknown": 21009
+      },
+      "proof_len": {
+        "min": 1,
+        "median": 137,
+        "max": 88571
+      },
+      "num_steps": {
+        "min": 1,
+        "median": 5,
+        "max": 2136
+      }
+    },
+    "lean-workbook": {
+      "prover": "lean4",
+      "dataset": "lean-workbook",
+      "records": 140214,
+      "with_proof": 12823,
+      "field": {
+        "other": 54566,
+        "algebra": 51929,
+        "analysis": 17637,
+        "number_theory": 9689,
+        "set_theory": 3045,
+        "geometry": 2002,
+        "combinatorics": 703,
+        "linear_algebra": 279,
+        "probability": 168,
+        "order_theory": 150,
+        "logic": 34,
+        "topology": 12
+      },
+      "license": {
+        "unknown": 140214
+      },
+      "proof_len": {
+        "min": 0,
+        "median": 0.0,
+        "max": 7654
+      },
+      "num_steps": {
+        "min": 0,
+        "median": 0.0,
+        "max": 303
       }
     },
     "mathcomp": {

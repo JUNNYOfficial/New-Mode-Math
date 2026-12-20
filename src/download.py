@@ -57,6 +57,19 @@ HF_PARQUET = {
     },
 }
 
+# HuggingFace datasets downloaded as arbitrary files (parquet/json) at the repo
+# root (via hf-mirror). The revision is read from the registry.
+HF_FILES = {
+    "lean-workbook": {
+        "repo": "InternLM/Lean-Workbook",
+        "files": ["lean_workbook.json"],
+    },
+    "lean-github": {
+        "repo": "InternLM/Lean-GitHub",
+        "files": ["lean-github.parquet"],
+    },
+}
+
 
 def download_one(dataset: dict, raw_root: Path) -> tuple[str, str]:
     name = dataset["name"]
@@ -98,6 +111,17 @@ def download_one(dataset: dict, raw_root: Path) -> tuple[str, str]:
                 ["curl", "-fsSL", "-o", str(target), f"{base}/{fname}.parquet"], check=True
             )
         return "ok", f"hf parquet @ {revision[:7]}"
+
+    if name in HF_FILES:
+        spec = HF_FILES[name]
+        revision = dataset.get("revision", "main")
+        for fname in spec["files"]:
+            target = dest / fname
+            if target.exists():
+                continue
+            url = f"https://hf-mirror.com/datasets/{spec['repo']}/resolve/{revision}/{fname}"
+            subprocess.run(["curl", "-fsSL", "-o", str(target), url], check=True)
+        return "ok", f"hf files @ {revision[:7]}"
 
     if name in TARBALL_DOWNLOADS:
         spec = TARBALL_DOWNLOADS[name]

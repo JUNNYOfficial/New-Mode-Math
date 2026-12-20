@@ -256,6 +256,35 @@
       "size_hint": "~60k theorems",
       "status": "flagged",
       "notes": "Mizar language (.miz/.abs). Source is the Mizar system distribution (mizar.uwb.edu.pl), not github.com/mizar/mizar (404). License is GPL and/or CC-BY-SA (copyleft) - flag for review before training use. adapter=mizar implemented (lightweight theorem extractor)."
+    },
+    {
+      "name": "lean-workbook",
+      "description": "Lean Workbook: 140k Lean 4 problems (natural-language statement + formal statement + optional tactic proof) covering inequalities/number theory/algebra/trigonometry.",
+      "url": "https://huggingface.co/datasets/InternLM/Lean-Workbook",
+      "revision": "main",
+      "raw_path": "lean_workbook.json",
+      "no_require_proof": true,
+      "provers": ["lean4"],
+      "format": "json",
+      "adapter": "leanworkbook",
+      "license": "Apache-2.0",
+      "size_hint": "140,214 problems (57k + 83k plus)",
+      "status": "verified",
+      "notes": "arxiv 2406.03847. NL statement + formal_statement (theorem ... := by sorry) + optional tactic list. Most are statement-only; ~12.8k have proofs. Field from tags."
+    },
+    {
+      "name": "lean-github",
+      "description": "Lean-GitHub: 28.6k theorems + 218k tactic steps extracted from 147 open Lean 4 GitHub repos.",
+      "url": "https://huggingface.co/datasets/InternLM/Lean-GitHub",
+      "revision": "main",
+      "raw_path": "lean-github.parquet",
+      "provers": ["lean4"],
+      "format": "parquet",
+      "adapter": "leangithub",
+      "license": "Apache-2.0",
+      "size_hint": "28.6k theorems / 218k tactics",
+      "status": "verified",
+      "notes": "arxiv 2407.17227. Tactic-level (state_before/tactic/state_after) grouped by (repo,file,full_name) into theorem-level records (statement=initial goal, proof=ordered tactics)."
     }
   ]
 }
