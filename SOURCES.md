@@ -20,6 +20,8 @@
 | lean-workbook | 140,214 | Apache-2.0 | <https://huggingface.co/datasets/InternLM/Lean-Workbook> | Lean 4 问题集：自然语言表述 + `formal_statement` + 可选 tactic 证明（多数为 statement-only，`:= by sorry`）。字段来自 tags/NL 关键词。 |
 | lean-github | 21,009 | Apache-2.0 | <https://huggingface.co/datasets/InternLM/Lean-GitHub> | 147 个开源 Lean 4 仓库的定理+证明，按 (repo,file,theorem) 把 tactic 步骤聚合为 theorem 级（statement=初始 goal，proof=有序 tactics）。 |
 | leandojo | 97,729 | MIT(code)/Apache-2.0(data) | <https://zenodo.org/records/10114157> | LeanDojo benchmark（Lean3 mathlib）的 `corpus.jsonl`：98.7k 定理签名（statement-only，无 tactic trace），含标准 random/novel_premises 划分。 |
+| hol-light | 35,647 | BSD-2-Clause | <https://huggingface.co/datasets/phanerozoic/HOL-Light> | HOL Light 标准库定理+证明（core/complex/multivariate 等），parquet 抽取。 |
+| hol4 | 59,568 | BSD-3-Clause | <https://huggingface.co/datasets/phanerozoic/HOL4> | HOL4 标准库定理+证明（`src.*` 理论 + examples），parquet 抽取。 |
 
 > miniF2F 的完整许可证是**按 prover 拆分**的（Metamath=MIT、Lean/Isabelle=Apache-2.0、HOL Light=BSD-2-Clause）；本仓库只包含其 Lean 部分，故标注为 Apache-2.0。
 >

@@ -605,6 +605,48 @@ LEANWB_TAG_FIELD = {
 }
 
 
+def _hol_field(record) -> str:
+    """Classify HOL Light / HOL4 by the theory `library` path."""
+    lib = ((record.get("source") or {}).get("library") or "").lower()
+    rules = [
+        ("probability", "probability"),
+        ("lebesgue", "measure_theory"),
+        ("measure", "measure_theory"),
+        ("metric", "topology"),
+        ("topology", "topology"),
+        ("jordan", "topology"),
+        ("multivariate", "analysis"),
+        ("analysis", "analysis"),
+        ("complex", "analysis"),
+        ("real", "analysis"),
+        ("algebra", "algebra"),
+        ("group", "algebra"),
+        ("ring", "algebra"),
+        ("field", "algebra"),
+        ("polynomial", "algebra"),
+        ("linear", "linear_algebra"),
+        ("vector", "linear_algebra"),
+        ("combin", "combinatorics"),
+        ("graph", "combinatorics"),
+        ("cardinal", "set_theory"),
+        ("pred_set", "set_theory"),
+        ("relation", "set_theory"),
+        ("quotient", "set_theory"),
+        ("num", "number_theory"),
+        ("arithmetic", "number_theory"),
+        ("divis", "number_theory"),
+        ("gcd", "number_theory"),
+        ("bool", "logic"),
+        ("logic", "logic"),
+        ("library", "logic"),
+        ("root", "logic"),
+    ]
+    for prefix, field in rules:
+        if prefix in lib:
+            return field
+    return "other"
+
+
 def _leanwb_field(record) -> str:
     src = record.get("source") or {}
     for tag in src.get("tags") or []:
@@ -635,6 +677,9 @@ def classify_field(record: dict) -> str:
     if dataset == "leandojo":
         src = record.get("source") or {}
         return _mathlib3_field(src.get("file", ""))
+
+    if dataset in ("hol-light", "hol4"):
+        return _hol_field(record)
 
     if dataset == "mathcomp":
         src = record.get("source") or {}

@@ -1,5 +1,5 @@
 {
-  "total_records": 1148687,
+  "total_records": 1243902,
   "datasets": {
     "afp": {
       "prover": "isabelle",
@@ -75,6 +75,63 @@
         "min": 1,
         "median": 1.0,
         "max": 1
+      }
+    },
+    "hol-light": {
+      "prover": "hol-light",
+      "dataset": "hol-light",
+      "records": 35647,
+      "with_proof": 35647,
+      "field": {
+        "analysis": 15762,
+        "logic": 9355,
+        "other": 6245,
+        "topology": 2020,
+        "probability": 1934,
+        "number_theory": 331
+      },
+      "license": {
+        "unknown": 35647
+      },
+      "proof_len": {
+        "min": 5,
+        "median": 194,
+        "max": 87549
+      },
+      "num_steps": {
+        "min": 1,
+        "median": 4,
+        "max": 1793
+      }
+    },
+    "hol4": {
+      "prover": "hol4",
+      "dataset": "hol4",
+      "records": 59568,
+      "with_proof": 59568,
+      "field": {
+        "other": 30303,
+        "algebra": 8286,
+        "analysis": 6274,
+        "logic": 4900,
+        "set_theory": 4017,
+        "probability": 3123,
+        "number_theory": 1581,
+        "combinatorics": 718,
+        "linear_algebra": 366
+      },
+      "license": {
+        "unknown": 59568
+      },
+      "proof_len": {
+        "min": 1,
+        "median": 135.0,
+        "max": 197850
+      },
+      "num_steps": {
+        "min": 1,
+        "median": 4.0,
+        "max": 4078
       }
     },
     "isetmm": {
