@@ -35,6 +35,12 @@ def _as_list(value) -> list:
         return []
     if isinstance(value, (list, tuple)):
         return [str(v) for v in value]
+    # numpy arrays (object dtype) and other array-likes
+    if hasattr(value, "tolist"):
+        inner = value.tolist()
+        if isinstance(inner, list):
+            return [str(v) for v in inner]
+        return [str(inner)]
     return [str(value)]
 
 

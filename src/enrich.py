@@ -748,4 +748,6 @@ LICENSES = {
     "pisa": "BSD-3-Clause",
     "naturalproofs": "CC-BY-4.0",
     "mizar-mml": "GPL and/or CC-BY-SA (copyleft; review before use)",
+    "hol-light": "BSD-2-Clause",
+    "hol4": "BSD-3-Clause",
 }
