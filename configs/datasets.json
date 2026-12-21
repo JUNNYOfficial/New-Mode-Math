@@ -100,14 +100,14 @@
     {
       "name": "holist",
       "description": "HOList (DeepMath): HOL Light theorem corpus (core/complex/flyspeck) + tactics for learning-to-prove.",
-      "url": "https://github.com/tensorflow/deepmath",
+      "url": "https://sites.google.com/view/holist/home",
       "provers": ["hol-light"],
       "format": "tfrecord",
-      "adapter": "hol-light",
+      "adapter": null,
       "license": "Apache-2.0 (code); data derived from HOL Light (BSD-2-Clause)",
-      "size_hint": "~29k theorems",
-      "status": "verified",
-      "notes": "Original google-research/deepmath removed (404); surviving mirror tensorflow/deepmath is archived + Apache-2.0. Data (core/complex/flyspeck) derived from HOL Light (BSD-2-Clause). TFRecord format; adapter=hol-light is a placeholder."
+      "size_hint": "~29k theorems (statement-only)",
+      "status": "deferred",
+      "notes": "Original TFRecord data on Google Sites/Drive (inaccessible here); Theorem proto is statement-only (conclusion+hypotheses, no proof tactics; proofs are in separate proof logs). Prefer the phanerozoic/HOL-Light parquet (see hol-light dataset) which has statement+proof."
     },
     {
       "name": "holstep",

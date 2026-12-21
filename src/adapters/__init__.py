@@ -3,6 +3,7 @@
 from .base import Adapter
 from .coq import CoqAdapter
 from .coqfacts import CoqFactsPropsProofsAdapter
+from .hol import HolAdapter
 from .isabelle import IsabelleAdapter
 from .jsonl import JsonlAdapter
 from .lean import LeanAdapter
@@ -14,7 +15,7 @@ from .mizar import MizarAdapter
 from .naturalproofs import NaturalProofsAdapter
 from .pisa import PisaAdapter
 
-__all__ = ["Adapter", "CoqAdapter", "CoqFactsPropsProofsAdapter", "IsabelleAdapter", "JsonlAdapter", "LeanAdapter", "LeanDojoAdapter", "LeanGithubAdapter", "LeanWorkbookAdapter", "MetamathAdapter", "MizarAdapter", "NaturalProofsAdapter", "PisaAdapter", "get_adapter"]
+__all__ = ["Adapter", "CoqAdapter", "CoqFactsPropsProofsAdapter", "HolAdapter", "IsabelleAdapter", "JsonlAdapter", "LeanAdapter", "LeanDojoAdapter", "LeanGithubAdapter", "LeanWorkbookAdapter", "MetamathAdapter", "MizarAdapter", "NaturalProofsAdapter", "PisaAdapter", "get_adapter"]
 
 
 def get_adapter(dataset_entry: dict, name: str | None = None) -> Adapter:
@@ -43,6 +44,8 @@ def get_adapter(dataset_entry: dict, name: str | None = None) -> Adapter:
         return LeanWorkbookAdapter(dataset_entry)
     if name == "leangithub":
         return LeanGithubAdapter(dataset_entry)
+    if name == "hol":
+        return HolAdapter(dataset_entry)
     raise ValueError(
         f"unknown adapter {name!r} for dataset {dataset_entry['name']!r} "
         "(implement a new adapter under src/adapters/)"
