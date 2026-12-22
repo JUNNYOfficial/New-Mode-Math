@@ -14,11 +14,15 @@ Lean / Coq / Isabelle / Metamath / HOL 的、可复现的**清洗后训练语料
 
 清洗后的数据以 gzip 压缩的 JSONL 形式放在 `data/processed/*.jsonl.gz`（原始 `.jsonl` 未纳入版本库，可用管线一键复现）。**每条记录都带 `license` 字段**标明其来源许可证；各数据集的具体来源、许可证与清洗方式详见 [SOURCES.md](SOURCES.md)。
 
-HuggingFace `datasets` 兼容的 parquet 导出：运行 `python3 -m src.export_hf` 生成 `data/hf/*.parquet`（含合并的 `all.parquet` 与 `dataset_info.json`），随后可 `load_dataset("parquet", data_files="data/hf/*.parquet")` 加载。
+HuggingFace `datasets` 兼容的 parquet 导出：运行 `python3 -m src.export_hf` 生成 `data/hf/*.parquet`（含合并的 `all.parquet` 与 `dataset_info.json`），随后可 `load_dataset("parquet", data_files="data/hf/all.parquet")` 加载。合并文件已包含所有分集，同时加载分集会重复计数。
 
 各数据集的记录数、领域分布、许可证分布、证明长度统计见 `data/stats.json`（运行 `python3 -m src.stats` 重新生成）。
 
 训练/验证/测试切分：`python3 -m src split` 按 id 哈希做 90/5/5 切分，生成 `data/splits/{train,valid,test}.jsonl.gz`（确定性，可复现）。清洗时可用 `--drop-trivial` 剔除 `by simp`/`reflexivity`/`blast` 等单一步骤的平凡证明。
+
+仓库内的切分快照只含 698,264 条记录。使用当前全部语料训练前，请重新运行 `python3 -m src split`，再核对 `data/splits/meta.json` 的 `total` 与 `data/stats.json` 的 `total_records`。
+
+切分时会先写临时文件，请预留一份完整切分所需的磁盘空间。没有输入、全部为空、JSON 格式错误或 id 不是非空字符串时，命令会报错并保留原切分。相同输入在相同 Python 和 zlib 环境下重复运行可得到字节一致的 gzip 文件。
 
 > 注意：本仓库**代码**遵循仓库根目录 `LICENSE`（GPL-2.0）；`data/processed/` 下的**数据**分别遵循其上游许可证（Apache-2.0 / MIT / CC0-1.0），二者相互独立。
 
