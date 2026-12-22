@@ -176,7 +176,7 @@ class TestNearDedup(unittest.TestCase):
             out = Path(d) / "out.jsonl"
             result = dedup_near([p], out, 0.5)
             self.assertEqual(result["dropped"], 1)
-            kept = [json.loads(line)["id"] for line in open(out)]
+            kept = [json.loads(line)["id"] for line in out.read_text().splitlines()]
             self.assertEqual(kept, ["a", "c"])
 
 
