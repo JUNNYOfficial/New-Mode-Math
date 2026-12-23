@@ -1,0 +1,60 @@
+name: Publish v0.1.0 and clean merged agent branches
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/publish-v0.1.0.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: read
+concurrency:
+  group: publish-v0-1-0
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_COMMIT: 3f248dcca1e3f384fc322862205fa70aa1498f92
+    steps:
+      - name: Publish fixed source snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view v0.1.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; verifying its tag."
+          else
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/CHANGELOG.md?ref=$RELEASE_COMMIT" > "$RUNNER_TEMP/release-notes.md"
+            gh release create v0.1.0 --repo "$GITHUB_REPOSITORY" --target "$RELEASE_COMMIT" --title "v0.1.0 — First documented reproducibility release" --notes-file "$RUNNER_TEMP/release-notes.md"
+          fi
+          actual=$(gh api "repos/$GITHUB_REPOSITORY/commits/v0.1.0" --jq '.sha')
+          test "$actual" = "$RELEASE_COMMIT"
+          gh release view v0.1.0 --repo "$GITHUB_REPOSITORY" --json url,tagName,isDraft,isPrerelease
+      - name: Delete only audited merged branches, with exact-head leases
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          git init -q "$RUNNER_TEMP/branch-cleanup"
+          cd "$RUNNER_TEMP/branch-cleanup"
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          while read -r branch expected; do
+            current=$(git ls-remote --heads origin "refs/heads/$branch" | cut -f1)
+            if [[ -z "$current" ]]; then echo "Already absent: $branch"; continue; fi
+            if [[ "$current" != "$expected" ]]; then echo "Preserved changed branch: $branch"; continue; fi
+            ahead=$(gh api "repos/$GITHUB_REPOSITORY/compare/main...$current" --jq '.ahead_by')
+            if [[ "$ahead" != 0 ]]; then echo "Preserved unmerged branch: $branch"; continue; fi
+            prs=$(gh api -X GET "repos/$GITHUB_REPOSITORY/pulls" -f state=open -f head="${GITHUB_REPOSITORY_OWNER}:$branch" --jq 'length')
+            if [[ "$prs" != 0 ]]; then echo "Preserved open-PR branch: $branch"; continue; fi
+            git push --force-with-lease="refs/heads/$branch:$expected" origin ":refs/heads/$branch"
+            echo "Deleted: $branch"
+          done <<'BRANCHES'
+          trae/agent-7EkQLe 5212ec1ed2f0674d8fc3ae1f96e28775660ecaf2
+          trae/agent-9ZAGPM a3e8a6278d01b66b9080425f331d12550c80ff05
+          trae/agent-24hsze 99972d9cbe5c4597464049575a021bef34108a77
+          trae/agent-146PYb 271988daf311922b979e2f69747fa7d09ef5ca00
+          trae/agent-Ambwcf 75fcef9edb6b7c7dd5a647ee2c8663d450457a03
+          trae/agent-IlGK8l ee97d4f54fd832c04a1465cdb653a6aee96e0d2a
+          trae/agent-Vcv8NC ee97d4f54fd832c04a1465cdb653a6aee96e0d2a
+          BRANCHES
