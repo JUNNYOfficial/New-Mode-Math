@@ -66,6 +66,16 @@ class BatchTests(unittest.TestCase):
         with redirect_stdout(io.StringIO()):
             return batch.merge(self.manifest,[self.root/"shard0",self.root/"shard1"],self.root/"merged")
 
+    def test_plan_from_pinned_git_tree(self):
+        blob=self.entries[0]["git_blob_sha"]
+        raw=b"".join(f"100644 blob {blob}\t{e['file']}\0".encode()
+                     for e in reversed(self.entries))
+        with patch.object(batch,"git",side_effect=[batch.PIN.encode()+b"\n",raw]):
+            planned=batch.plan(self.project,"Mathlib",2)
+        self.assertEqual(planned,self.m)
+        self.assertEqual(batch.planned_shards(planned),2)
+        self.assertEqual(batch.shard(planned,1),self.entries[2:])
+
     def test_resume_and_merge_with_empty_module(self):
         self.empty.add(self.entries[2]["module"])
         first=self.run_(0);self.assertEqual(first["executed"],2)

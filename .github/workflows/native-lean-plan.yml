@@ -1,0 +1,53 @@
+name: Native Mathlib4 full module inventory
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/native-lean-plan.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            schema
+            scripts/lean_native
+      - uses: actions/checkout@v4
+        with:
+          repository: leanprover-community/mathlib4
+          ref: e6a7f414813163f9588500eb7eb4fa0bce139429
+          path: _mathlib
+          persist-credentials: false
+      - name: Plan all tracked Mathlib modules without compiling
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/native-full-plan"
+          plan="$RUNNER_TEMP/native-full-plan/full-module-plan.json"
+          python3 -m src.native_lean_batch plan --project _mathlib --prefix Mathlib --shard-size 8 --out "$plan"
+          python3 - "$plan" <<'PY'
+          import json, sys
+          from pathlib import Path
+          from src.native_lean_batch import load, planned_shards
+          from src.native_lean_trace import sha
+          p=Path(sys.argv[1]);m=load(p)
+          r={"policy":"mathlib4_native_full_inventory_v1","commit":m["commit"],
+             "module_count":len(m["modules"]),"shard_size":m["shard_size"],
+             "shard_count":planned_shards(m),"plan_sha256":sha(p.read_bytes()),
+             "scope":"inventory only; no full-library elaboration"}
+          (p.parent/"receipt.json").write_text(json.dumps(r,indent=2,sort_keys=True)+"\n")
+          print(json.dumps(r,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mathlib4-full-module-plan
+          path: ${{ runner.temp }}/native-full-plan
+          if-no-files-found: error
+          retention-days: 30
