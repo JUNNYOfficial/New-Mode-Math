@@ -346,6 +346,35 @@ python -m src.native_lean_trace --project /path/to/mathlib4 \
   --commit e6a7f414813163f9588500eb7eb4fa0bce139429 --out /tmp/mathlib-native-pilot
 ```
 
+### Mathlib4 分模块批处理（P2）
+
+[固定批次计划](configs/mathlib4-native-batch.json) 先将 6 个实际源文件分为 2 个连续分片，
+每个模块绑定原始 Git blob SHA；计划与提取器、Python 投影、schema、身份策略、Lean 版本和 Lake manifest 一同绑定到 checkpoint。
+[批处理工作流](.github/workflows/native-lean-batch.yml) 实际运行两个分片，每个成功模块原子写出
+events / records / receipt。失败或超时不影响其他模块；成功无投影 tactic 的文件明确记录
+`no_projected_tactics`，不同于失败。恢复时重新校验源 SHA、回执、数据哈希、结构和原生事件，
+不重复运行已验证模块；损坏的结果拒绝覆盖，需由人工保全证据后另建 checkpoint。
+分片不完整、模块缺失或 ID 冲突时拒绝合并；合并产物仍只供审计，保留上游许可通知。
+
+```bash
+# 在固定 Mathlib4 checkout 生成全库模块目录（只规划，不执行）。
+python -m src.native_lean_batch plan --project /path/to/mathlib4 \
+  --prefix Mathlib --shard-size 8 --out /tmp/mathlib4-module-plan.json
+
+# 从小规模固定计划单独提取分片；先按 files 列出的模块恢复 Lake cache。
+python -m src.native_lean_batch files --manifest configs/mathlib4-native-batch.json --shard 0
+python -m src.native_lean_batch run --project /path/to/mathlib4 \
+  --manifest configs/mathlib4-native-batch.json --shard 0 --out /tmp/trace-shard-0 --timeout 240
+# 同命令可恢复；只有显式 --retry-failed 才重试失败且没有原子产物的模块。
+# 完成 shard 1 后合并（目录必须是新目录）。
+python -m src.native_lean_batch merge --manifest configs/mathlib4-native-batch.json \
+  --checkpoint /tmp/trace-shard-0 --checkpoint /tmp/trace-shard-1 --out /tmp/mathlib-batch
+```
+
+GitHub Actions 手动运行可指定先前 run ID 和 attempt，从同一仓库的 checkpoint 附件续跑；
+只有完全相同的计划和提取环境才允许恢复。默认附件保留 30 天。
+全库分片提取、完整依赖图和重新发布 Parquet 尚未完成。
+
 ## 用法
 
 核心 JSONL 清洗与部分审计只用 Python 标准库；Parquet 导入/导出需要 PyArrow（或 Node 导出工具），P1 相似度扫描需要 C++17，原生证明验证需要相应证明器及工程上下文。
@@ -432,3 +461,4 @@ python -m unittest discover -s tests -t .
 新版词法提取器（`src/adapters/lean.py`）保留嵌套注释和字符串的边界、区分顶层命令与缩进内证明、处理 Lean 3 的 begin/end 块，并记录 imports 及来源行号。该提取器仍需要原项目中的 elaboration 校验。历史语料没有重新下载原始 Lean 仓库，本次仅对旧记录的疑似边界问题进行隔离，保留原始证明供后续核对，不将其标为已证明无效。
 
 ProofNet 的旧记录缺少来源文件，使用固定上游版本的 [官方 ID 分区清单](configs/proofnet_splits.json) 还原；新 JSONL 提取保留来源文件。当前归档包含 ProofNet 官方 371 题中的 369 题；另外两道无自然语言证明的题目随分区清单的 `missing_from_cleaned_corpus` 提供，仅作为评测补充，不计入全量归档或训练集。污染检查也包括这两题。
+

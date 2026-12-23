@@ -88,7 +88,8 @@ def project_events(events, source, provenance):
         yield row
 
 
-def run(project: Path, file: str, module: str, commit: str, out: Path):
+def run(project: Path, file: str, module: str, commit: str, out: Path, *,
+        allow_empty: bool = False, timeout: int | None = None):
     project = project.resolve()
     out = out.resolve()
     if out.exists():
@@ -120,13 +121,13 @@ def run(project: Path, file: str, module: str, commit: str, out: Path):
     if toolchain.decode().strip() != "leanprover/lean4:v4.37.0" or "version 4.37.0" not in version:
         raise ValueError("pilot requires the archive's exact Lean 4.37.0 toolchain")
     out.parent.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(dir=out.parent) as tmp:
+    with TemporaryDirectory(dir=out.parent,prefix=".native-stage-") as tmp:
         root = Path(tmp)
         raw = root/"events.jsonl"
         subprocess.run(["lake", "env", "lean", "--run", str(EXTRACTOR), file,
-                        module, str(raw)], cwd=project, check=True)
+                        module, str(raw)], cwd=project, check=True, timeout=timeout)
         events = [json.loads(line) for line in raw.read_text().splitlines() if line.strip()]
-        if not events:
+        if not events and not allow_empty:
             raise ValueError("native elaboration yielded no theorem tactic events")
         provenance = {
             "repo": "https://github.com/leanprover-community/mathlib4", "commit": commit,
@@ -135,7 +136,7 @@ def run(project: Path, file: str, module: str, commit: str, out: Path):
             "lake_manifest_sha256": sha(manifest), "extractor_sha256": sha(EXTRACTOR.read_bytes()),
         }
         rows = list(project_events(events, source, provenance))
-        if not any(r["tactics"] for r in rows):
+        if not allow_empty and not any(r["tactics"] for r in rows):
             raise ValueError("no projected tactic-bearing theorem")
         jsonl(root/"records.jsonl", rows)
         # Include the source and project notices for audit; this is not
@@ -169,8 +170,10 @@ def main():
     p.add_argument("--module", required=True)
     p.add_argument("--commit", required=True)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--allow-empty", action="store_true", help="record successful elaboration even with no projected tactics")
+    p.add_argument("--timeout", type=int, help="per-file elaboration timeout in seconds")
     a = p.parse_args()
-    run(a.project,a.file,a.module,a.commit,a.out)
+    run(a.project,a.file,a.module,a.commit,a.out,allow_empty=a.allow_empty,timeout=a.timeout)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,135 @@
+name: Native Mathlib4 batch audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/native-lean-batch.yml'
+      - 'src/native_lean_batch.py'
+      - 'configs/mathlib4-native-batch.json'
+  workflow_dispatch:
+    inputs:
+      resume_run_id:
+        description: 'Optional prior run ID with matching checkpoint artifacts'
+        required: false
+        type: string
+      resume_attempt:
+        description: 'Attempt number of prior run (normally 1)'
+        required: false
+        default: '1'
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: native-lean-batch-audit
+  cancel-in-progress: false
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1]
+    timeout-minutes: 40
+    env:
+      MATHLIB_COMMIT: e6a7f414813163f9588500eb7eb4fa0bce139429
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            configs
+            src
+            schema
+            scripts/lean_native
+      - uses: actions/checkout@v4
+        with:
+          repository: leanprover-community/mathlib4
+          ref: e6a7f414813163f9588500eb7eb4fa0bce139429
+          path: _mathlib
+          persist-credentials: false
+      - name: Install fixed Lean toolchain
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: _mathlib
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - name: Restore checkpoint only from an explicit earlier run
+        if: github.event_name == 'workflow_dispatch' && inputs.resume_run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: mathlib-native-shard-${{ matrix.shard }}-attempt-${{ inputs.resume_attempt }}
+          run-id: ${{ inputs.resume_run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/native-batch
+      - name: Fetch only this shard's module cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m src.native_lean_batch files --manifest configs/mathlib4-native-batch.json --shard "$SHARD" > "$RUNNER_TEMP/module-plan.txt"
+          mapfile -t modules < "$RUNNER_TEMP/module-plan.txt"
+          test "${#modules[@]}" -gt 0
+          cd _mathlib
+          lake exe cache get "${modules[@]}"
+      - name: Trace planned modules and isolate failures
+        shell: bash
+        run: |
+          python3 -m src.native_lean_batch run --project _mathlib \
+            --manifest configs/mathlib4-native-batch.json --shard "$SHARD" \
+            --out "$RUNNER_TEMP/native-batch" --timeout 240 --retry-failed
+      - name: Prove resume reuses validated module receipts
+        shell: bash
+        run: |
+          set -euo pipefail
+          before=$(sha256sum "$RUNNER_TEMP/native-batch/summary.json" | cut -d' ' -f1)
+          python3 -m src.native_lean_batch run --project _mathlib \
+            --manifest configs/mathlib4-native-batch.json --shard "$SHARD" \
+            --out "$RUNNER_TEMP/native-batch" --timeout 240 > "$RUNNER_TEMP/resume.log"
+          cat "$RUNNER_TEMP/resume.log"
+          test "$before" = "$(sha256sum "$RUNNER_TEMP/native-batch/summary.json" | cut -d' ' -f1)"
+          python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["executed"]==0 and r["resumed"]>0 and r["complete"]' "$RUNNER_TEMP/resume.log"
+      - name: Retain checkpoint even after partial failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mathlib-native-shard-${{ matrix.shard }}-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/native-batch/
+          if-no-files-found: warn
+          retention-days: 30
+  merge:
+    needs: shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ATTEMPT: ${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            configs
+            src
+            schema
+            scripts/lean_native
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: mathlib-native-shard-*-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/checkpoints
+      - name: Verify every module, shard and record ID and merge audit view
+        shell: bash
+        run: |
+          python3 -m src.native_lean_batch merge --manifest configs/mathlib4-native-batch.json \
+            --checkpoint "$RUNNER_TEMP/checkpoints/mathlib-native-shard-0-attempt-$ATTEMPT" \
+            --checkpoint "$RUNNER_TEMP/checkpoints/mathlib-native-shard-1-attempt-$ATTEMPT" \
+            --out "$RUNNER_TEMP/mathlib-native-batch"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mathlib-native-batch-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mathlib-native-batch/
+          if-no-files-found: error
+          retention-days: 30

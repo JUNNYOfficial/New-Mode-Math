@@ -1,0 +1,39 @@
+{
+  "policy": "mathlib4_native_batch_v1",
+  "repo": "https://github.com/leanprover-community/mathlib4",
+  "commit": "e6a7f414813163f9588500eb7eb4fa0bce139429",
+  "toolchain": "leanprover/lean4:v4.37.0",
+  "shard_size": 3,
+  "modules": [
+    {
+      "file": "Mathlib/Data/Bool/Basic.lean",
+      "module": "Mathlib.Data.Bool.Basic",
+      "git_blob_sha": "d33983ee11797bc40b37cd83e208b1c459c4fa73"
+    },
+    {
+      "file": "Mathlib/Data/Int/Init.lean",
+      "module": "Mathlib.Data.Int.Init",
+      "git_blob_sha": "2705b940d87623adbd46a42f3aa466963788a9f8"
+    },
+    {
+      "file": "Mathlib/Data/List/Basic.lean",
+      "module": "Mathlib.Data.List.Basic",
+      "git_blob_sha": "2a9d75f42d63fc72243de5100b130788b9f4d49c"
+    },
+    {
+      "file": "Mathlib/Data/Nat/Basic.lean",
+      "module": "Mathlib.Data.Nat.Basic",
+      "git_blob_sha": "10b78160a946de1fa8d03c00f068a3a91119966f"
+    },
+    {
+      "file": "Mathlib/Data/Nat/Init.lean",
+      "module": "Mathlib.Data.Nat.Init",
+      "git_blob_sha": "a85fb7e3d279bc9455d3093f81253a3a9b6b0057"
+    },
+    {
+      "file": "Mathlib/Data/Option/Basic.lean",
+      "module": "Mathlib.Data.Option.Basic",
+      "git_blob_sha": "7ad869f0b52283959948e4df3e5d0bd3533a9ffb"
+    }
+  ]
+}
