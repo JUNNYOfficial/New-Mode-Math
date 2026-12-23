@@ -51,12 +51,14 @@ def build_parser() -> argparse.ArgumentParser:
     clean.add_argument("--max-steps", type=int, default=None, help="drop records with more proof steps")
     clean.add_argument("--drop-trivial", action="store_true", help="drop single-tactic trivial proofs (by simp/by refl/auto...)")
     clean.add_argument("--ascii-only", action="store_true", help="drop non-ASCII statements")
+    clean.add_argument("--identity-policy", choices=["verbatim_v2", "legacy_v1"], default="verbatim_v2",
+                       help="verbatim_v2 preserves formal/NL variants; legacy_v1 reproduces historical releases")
     clean.add_argument("--dedup-key", help="comma-separated fields used for exact dedup")
     clean.add_argument(
         "--dedup-mode",
         choices=["exact", "statement"],
         default="exact",
-        help="exact (default) dedups on prover+statement+proof; statement dedups on prover+statement",
+        help="exact preserves formal/NL variants; statement-only requires explicit legacy_v1 (lossy)",
     )
     clean.add_argument("--shard-lines", type=int, default=None, help="split output into shards of N records")
     clean.add_argument(
@@ -78,11 +80,11 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("split", help="split cleaned data into train/valid/test")
     sub.add_parser("reproduce", help="one-command full reproduction (download->clean->export)")
 
-    nd = sub.add_parser("near-dedup", help="MinHash+LSH semantic near-duplicate dedup")
+    nd = sub.add_parser("near-dedup", help="Non-destructive textual near-duplicate review")
     nd.add_argument("--input", action="append", dest="inputs", required=True,
                     help="input .jsonl/.jsonl.gz (repeatable)")
     nd.add_argument("--out", required=True, help="output path (.jsonl.gz)")
-    nd.add_argument("--threshold", type=float, default=0.8, help="Jaccard similarity threshold")
+    nd.add_argument("--threshold", type=float, default=0.95, help="Exact shingle Jaccard candidate threshold")
 
     return parser
 
@@ -116,6 +118,7 @@ def main(argv: list[str] | None = None) -> None:
             "ascii_only": args.ascii_only,
             "dedup_key": _split(args.dedup_key),
             "dedup_mode": args.dedup_mode,
+            "identity_policy": args.identity_policy,
             "on_error": args.on_error,
         }
         stage_names = [s for s in args.stages.split(",") if s.strip()]

@@ -8,6 +8,7 @@ a function and adding its name to the dispatch table.
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 from typing import Callable, Iterator
 
@@ -32,8 +33,23 @@ def _hash(record: dict, fields: list[str]) -> str:
     return hashlib.sha256(_canonical(record, fields).encode("utf-8")).hexdigest()
 
 
-def _make_id(record: dict) -> str:
-    digest = _hash(record, ("prover", "statement", "proof"))[:12]
+IDENTITY_FIELDS = ("prover", "statement", "proof", "statement_nl")
+
+
+def _verbatim_hash(record, fields):
+    # JSON array framing avoids field-separator collisions; no whitespace folding.
+    return hashlib.sha256(json.dumps([record.get(f) for f in fields],
+                                      ensure_ascii=False, separators=(",", ":"),
+                                      sort_keys=True).encode()).hexdigest()
+
+
+def _make_id(record: dict, policy="verbatim_v2") -> str:
+    if policy == "legacy_v1":
+        digest = _hash(record, ("prover", "statement", "proof"))[:12]
+    elif policy == "verbatim_v2":
+        digest = "v2-" + _verbatim_hash(record, IDENTITY_FIELDS)[:24]
+    else:
+        raise ValueError("unknown identity policy")
     return f"{record.get('dataset', 'unknown')}-{record.get('prover', 'unknown')}-{digest}"
 
 
@@ -56,17 +72,20 @@ def _is_trivial(proof: str | None) -> bool:
 
 
 def normalize(records: Iterator[dict], stats: dict, options: dict | None = None) -> Iterator[dict]:
+    policy = (options or {}).get("identity_policy", "verbatim_v2")
+    if policy not in ("legacy_v1", "verbatim_v2"):
+        raise ValueError("unknown identity policy")
     for record in records:
         out = dict(record)
         # Formal statements can contain layout-sensitive syntax and literals.
-        if isinstance(out.get("statement_nl"), str):
+        if policy == "legacy_v1" and isinstance(out.get("statement_nl"), str):
             out["statement_nl"] = _norm(out["statement_nl"])
-        for key in ("proof", "theorem_name"):
+        for key in (("proof", "theorem_name") if policy == "legacy_v1" else ("theorem_name",)):
             if isinstance(out.get(key), str):
                 out[key] = out[key].strip()
         out.setdefault("imports", [])
         if not out.get("id"):
-            out["id"] = _make_id(out)
+            out["id"] = _make_id(out, policy)
         yield out
 
 
@@ -79,12 +98,19 @@ def dedup(records: Iterator[dict], stats: dict, options: dict | None = None) -> 
     options = options or {}
     mode = options.get("dedup_mode", "exact")
     keys = options.get("dedup_key")
+    policy = options.get("identity_policy", "verbatim_v2")
+    if policy not in ("legacy_v1", "verbatim_v2"):
+        raise ValueError("unknown identity policy")
     if keys is None:
-        keys = ["prover", "statement"] if mode == "statement" else ["prover", "statement", "proof"]
+        keys = (["prover", "statement"] if mode == "statement" else
+                (list(IDENTITY_FIELDS) if policy == "verbatim_v2" else ["prover", "statement", "proof"]))
+    if policy == "verbatim_v2" and (mode != "exact" or not set(IDENTITY_FIELDS) <= set(keys)):
+        raise ValueError("lossy dedup requires explicit legacy_v1; preserve statement, proof and statement_nl")
+
     seen: set[str] = set()
     dropped = 0
     for record in records:
-        digest = _hash(record, list(keys))
+        digest = (_hash if policy == "legacy_v1" else _verbatim_hash)(record, list(keys))
         if digest in seen:
             dropped += 1
             continue
@@ -111,7 +137,7 @@ def filter_records(records: Iterator[dict], stats: dict, options: dict | None = 
         if not statement or len(statement) < min_statement_len:
             dropped += 1
             continue
-        if require_proof and not record.get("proof"):
+        if require_proof and not (record.get("proof") or "").strip():
             dropped += 1
             continue
         if drop_trivial and _is_trivial(record.get("proof")):

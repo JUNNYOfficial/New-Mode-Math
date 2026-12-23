@@ -241,13 +241,28 @@ P5 自动审计纳入 CI，变更输入时要求重建，不覆盖 P0/P4 或 Hug
 └── tests/                     # 样例数据 + 单元测试
 ```
 
+## 溯源与保留不同表述
+
+* [统计清单](data/stats.json) 和 [Parquet 文件清单](data/hf/dataset_info.json) 均已纳入 Git 版本控制。
+  [归档元数据回执](data/provenance/archive-metadata.json) 对全部 1,243,902 条正式分区记录重新核对来源、证明是否为空及许可证标签计数，并绑定源分片与两份清单的 SHA-256。
+  `data/raw/` 和未压缩 `data/processed/*.jsonl` 被忽略，不代表压缩归档或统计被忽略。
+  GitHub 归档总量与 Hugging Face `main` 数据不能自动视为一致；[P4 回执](data/p4/hf-release.json) 仅对应独立 P4 分支。
+* [真实 HOL4 完整样例](data/provenance/hol4-example.json) 保留原有全部字段；`raw` 与 `statement_nl` 是可选字段，不能凭空补值。
+  [来源及版本说明](SOURCES.md) 区分上游源代码 commit 与 HF 镜像 revision。
+* 新清洗默认 `verbatim_v2`，对适配器输出的 prover、statement、proof、statement_nl 原值做 JSON 编码哈希，不合并内部空白、不同证明或自然语言表述。
+  已有 ID 和 P0–P5 版本不重写；`legacy_v1` 用于复现历史数据（历史策略有空白折叠风险）。
+  适配器本身可能仍会规范化文本，不能称为原始文件字节级保留。
+* `python -m src near-dedup --input INPUT --out OUTPUT` 现在默认 Jaccard ≥ 0.95，仅输出审查候选 sidecar 并保留全部输入记录。
+  相似性不是语义等价。历史 P1 的 clean / near_dedup / verified 是可选质量视图，不应作为 autoformalization 唯一语料；优先使用保留训练内不同表述的 all_formal 或 P0 归档中的训练分区（仍须核查许可、证明和评测污染）。
+  历史 P1/P4 匹配阈值与数据不重写。
+
 ## 统一 schema
 
 每条记录的核心字段（完整定义见 `schema/theorem.schema.json`）：
 
 | 字段 | 说明 |
 | --- | --- |
-| `id` | 稳定唯一 id（`<dataset>-<prover>-<hash>`） |
+| `id` | 稳定唯一 id（历史 `<dataset>-<prover>-<hash>`；新生成 `<dataset>-<prover>-v2-<hash>`） |
 | `prover` | `lean3 / lean4 / coq / isabelle / metamath / hol-light / hol4 / other` |
 | `dataset` | 来源数据集名（对应注册表） |
 | `statement` | 形式化命题（目标/类型） |
@@ -283,7 +298,7 @@ python -m src validate-file --file data/processed/minif2f.jsonl
 - `--stages`：阶段顺序，默认 `normalize,enrich,dedup,filter,validate`
 - `--require-proof / --no-require-proof`：是否丢弃无证明记录（默认要求有证明）
 - `--min-statement-len N`、`--allowed-provers lean4,coq`、`--ascii-only`
-- `--dedup-key prover,statement,proof`：精确去重键（默认 `prover,statement,proof`）
+- `--dedup-key prover,statement,proof`：精确去重键（默认 `prover,statement,proof,statement_nl`；旧版复现用 `--identity-policy legacy_v1`）
 - `--on-error warn|drop|raise`：校验失败的处理方式
 
 使用 `--shard-lines` 时请将输出路径设为 `名称.jsonl`，在空目录中生成从 `.part0000` 开始的连续分片。统计、切分与导出会按来源合并读取，也支持逐片 gzip 压缩（如 AFP）。请勿混放同名整文件与分片，重新生成时请使用新目录以免残留旧分片。
@@ -304,12 +319,12 @@ python -m unittest discover -s tests -t .
 
 - 完成「检索」阶段：核对注册表各条目的 URL、许可证、规模与字段，补充遗漏数据集。
 - 补充适配器：LeanDojo / CoqGym / PISA / HOL Light（TFRecord）等。
-- Metamath 压缩证明（RPN）解压、近似去重（归一化后 hash / 嵌入聚类）、基于真实编译器（`lean` / `coqc` 等）的语法编译校验。
+- Metamath 压缩证明（RPN）解压、近似候选审计（非破坏性文本相似、需语义核验）、基于真实编译器（`lean` / `coqc` 等）的语法编译校验。
 - 输出 HuggingFace `datasets` 兼容格式与分片。
 
 ## 格式、分类与编译检查
 
-清洗阶段保留适配器输出的 `statement` 原文。去重、ID 和切分仍会折叠空白，字符串内部空白有意义时可能误合并。AFP 按条目目录和理论文件名中的关键词推断领域，未匹配时保留 `other`。需要重新清洗并运行 `python3 -m src.stats` 才能更新历史统计。Parquet 导出按批同时写入单来源和合并文件，默认每批最多 4096 条，累计达到 800 万字符也会触发写入。
+清洗阶段保留适配器输出的 `statement` 原文。去重、历史 v1 ID 和切分规则曾折叠空白，字符串内部空白有意义时可能误合并；新版清洗的 verbatim_v2 不折叠证明或自然语言，历史分区不重写。AFP 按条目目录和理论文件名中的关键词推断领域，未匹配时保留 `other`。需要重新清洗并运行 `python3 -m src.stats` 才能更新历史统计。Parquet 导出按批同时写入单来源和合并文件，默认每批最多 4096 条，累计达到 800 万字符也会触发写入。
 
 在已配置依赖和 Lean 版本的项目目录运行 `python3 -m src.verify Example.lean --timeout 30`。仅对可信完整文件运行，外部语料请在隔离环境中执行。每个文件输出一行 JSON，任一文件未通过则退出码为 1。警告视为错误。占位符、axiom 和声明检测采用文本匹配，注释也可能触发。compiled 仅表示文件编译成功，未检查所有依赖公理，也不表示已逐条验证 JSONL 证明。
 

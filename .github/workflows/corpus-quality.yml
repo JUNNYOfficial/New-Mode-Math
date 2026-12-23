@@ -8,6 +8,8 @@ on:
       - 'configs/**'
       - 'data/quality/**'
       - 'data/provenance/**'
+      - 'data/stats.json'
+      - 'data/hf/dataset_info.json'
       - 'data/verification/**'
       - 'data/hf-quality/**'
       - 'data/p5/**'
@@ -26,6 +28,8 @@ on:
       - 'configs/**'
       - 'data/quality/**'
       - 'data/provenance/**'
+      - 'data/stats.json'
+      - 'data/hf/dataset_info.json'
       - 'data/verification/**'
       - 'data/hf-quality/**'
       - 'data/p5/**'
@@ -74,3 +78,5 @@ jobs:
           python -m src.p5 audit --splits data/splits --verification data/verification \
             --extra data/verification/p2 --registry configs/datasets.json \
             --p4 data/p4 --graph data/graph --out data/p5
+      - name: Check archive stats and Parquet inventory binding
+        run: python -m src.audit_release_metadata

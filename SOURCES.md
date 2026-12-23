@@ -74,7 +74,7 @@ gzip -9 -kf data/processed/*.jsonl
 python3 -m src stats && python3 -m src export-hf && python3 -m src split
 ```
 
-> 版本固定：`mathlib4/mathcomp/minif2f/proofnet/setmm/isetmm/mathlib` 用 `commit`（git SHA）；`afp` 用 `release`（`afp-2026-12-12.tar.gz`）；`coq-facts-props-proofs`、`hol-light`、`hol4` 用 `revision`（HuggingFace SHA）。
+> 版本固定：`mathlib4/mathcomp/minif2f/proofnet/setmm/isetmm/mathlib` 用 `commit`（git SHA）；`afp` 用 `release`（`afp-2026-12-12.tar.gz`）；`coq-facts-props-proofs` 用固定 HF SHA；历史 HOL 镜像登记为 `main`，不是固定 SHA，必须另行通过镜像重放证据核对。
 
 ## 许可与合规说明
 
@@ -109,3 +109,19 @@ DynamicDatabase().trace_repository(
 ## P2 许可证证据审计
 
 见 [来源分组汇总](data/provenance/summary.json) 与 [固定版本证据清单](configs/provenance_evidence.json)。未取得原始文件和归档哈希的来源仍标为待核查，不自动授予许可；根目录许可证并非逐文件授权证明。
+
+## HOL 来源链：区分源代码与镜像 revision
+
+[归档元数据审计](data/provenance/archive-metadata.json) 已从全部 P0 分区重建并核对：
+
+| 来源 | 原始代码仓库固定 commit（每条记录 source.commit） | 归档条数 |
+|---|---|---:|
+| HOL4 | [ab6450c497d986a09043c9e930c36841ba93fbdb](https://github.com/HOL-Theorem-Prover/HOL/tree/ab6450c497d986a09043c9e930c36841ba93fbdb) | 59,568 |
+| HOL Light | [87433ef35d8404ef3e336b8bdef8eddd09c768ff](https://github.com/jrh13/hol-light/tree/87433ef35d8404ef3e336b8bdef8eddd09c768ff) | 35,647 |
+
+镜像分别为 [phanerozoic/HOL4](https://huggingface.co/datasets/phanerozoic/HOL4) 和
+[phanerozoic/HOL-Light](https://huggingface.co/datasets/phanerozoic/HOL-Light)。源代码 commit 不等于 HF 镜像 commit。
+早期下载未记录镜像 SHA，无法单凭 59,662 与 59,568 的差额推断 94 条的真实原因。
+`python -m scripts.audit_hol_source` 从 HF 固定候选镜像快照重新执行历史 legacy_v1 规则，
+记录文件 SHA、原始证明非空数、精确重复（分有无证明）、空语句和无证明数量，并按完整记录哈希多重集合比对 P0。
+只有完整匹配才可认定该镜像版本能够复现归档；并不等同于证明它就是早期下载时的镜像版本。

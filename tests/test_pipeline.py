@@ -163,7 +163,7 @@ class TestPisaAdapter(unittest.TestCase):
 
 
 class TestNearDedup(unittest.TestCase):
-    def test_drops_near_duplicate_statement(self):
+    def test_near_review_never_drops_statement(self):
         from src.near_dedup import dedup_near
         records = [
             {"id": "a", "prover": "coq", "dataset": "d", "statement": "theorem t : forall x, x = x", "proof": "p"},
@@ -175,9 +175,10 @@ class TestNearDedup(unittest.TestCase):
             p.write_text("\n".join(json.dumps(r) for r in records))
             out = Path(d) / "out.jsonl"
             result = dedup_near([p], out, 0.5)
-            self.assertEqual(result["dropped"], 1)
+            self.assertEqual(result["dropped"], 0)
             kept = [json.loads(line)["id"] for line in open(out)]
-            self.assertEqual(kept, ["a", "c"])
+            self.assertEqual(kept, ["a", "b", "c"])
+            self.assertTrue(Path(result["matches"]).exists())
 
 
 if __name__ == "__main__":

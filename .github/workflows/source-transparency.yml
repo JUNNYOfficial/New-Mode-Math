@@ -1,0 +1,42 @@
+name: Source transparency and Hub card
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/audit_hol_source.py'
+      - 'scripts/update_hf_card.py'
+      - '.github/workflows/source-transparency.yml'
+permissions:
+  contents: read
+concurrency:
+  group: source-transparency
+  cancel-in-progress: false
+jobs:
+  hol-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install huggingface_hub==0.34.4 pyarrow==20.0.0
+      - run: python -m scripts.audit_hol_source
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hol-source-replay
+          path: /tmp/hol-source-replay.json
+  card:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install huggingface_hub==0.34.4
+      - run: python -m scripts.update_hf_card
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}

@@ -1,0 +1,20 @@
+{
+  "prover": "hol4",
+  "dataset": "hol4",
+  "theorem_name": "NEG_EQ_F",
+  "statement": "(~p = F) = p",
+  "proof": "REWRITE_TAC []",
+  "imports": [],
+  "assertion_type": "theorem",
+  "source": {
+    "file": "examples/dpll.sml",
+    "library": "examples",
+    "source_url": "https://github.com/HOL-Theorem-Prover/HOL",
+    "commit": "ab6450c497d986a09043c9e930c36841ba93fbdb"
+  },
+  "id": "hol4-hol4-84d826d8c898",
+  "proof_len": 14,
+  "num_steps": 1,
+  "field": "other",
+  "license": "BSD-3-Clause"
+}
