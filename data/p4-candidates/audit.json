@@ -1,0 +1,7 @@
+{
+  "all_artifacts_validated": true,
+  "candidate_edges": 443388,
+  "candidate_records": 260476,
+  "native_pairs": 12342,
+  "note": "Lexical checks do not prove dependency or mathematical equivalence."
+}

@@ -1,0 +1,28 @@
+{
+  "ambiguous_names": 5687,
+  "candidate_edges": {
+    "coq": 151690,
+    "isabelle": 194696,
+    "lean3": 26133,
+    "lean4": 70869
+  },
+  "candidate_records": {
+    "coq": 78077,
+    "isabelle": 106836,
+    "lean3": 20507,
+    "lean4": 55056
+  },
+  "files": {
+    "native-metamath-pairs.jsonl.gz": "b25302a37424373ada25b727311fb23b2c30c853d36b7013c9f2967785fb06bb",
+    "same-file-candidates.jsonl.gz": "a9ed870083e789d8b0c373acd3f9a1d3a5cdfd37d15e7f5f5d36be5e4bd52724"
+  },
+  "native_metamath_pair_counts": {
+    "test": 158,
+    "train": 11864,
+    "validation": 320
+  },
+  "note": "Same-file mentions are neither parsed references nor verified dependencies; shadowing, nested comments and tactics can yield errors; scope is incomplete. Native Metamath pairs have equal label and statement independently verified in different foundations; this does not establish cross-prover equivalence. Audit files, not training pairs.",
+  "p4_summary_sha256": "1cfc10046762a5d95e31dd08047d00d178802ae0c18801fd4bcc1e39bebb4b51",
+  "policy": "lexical_same_file_review_v1",
+  "quality_sha256": "5043f914c31d85e699d0c8abc612c37676ce363e5c8f985bc92fd4f8e4f31f9d"
+}

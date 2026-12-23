@@ -65,3 +65,5 @@ jobs:
             --hf data/hf-p3 --extra data/verification/p2
       - name: Check P4 dependency-aware split
         run: python -m src.audit_p4 --splits data/splits --graph data/graph --p4 data/p4
+      - name: Validate P4 lexical review artifacts
+        run: python -m src.audit_p4_candidates --splits data/splits --quality data/quality --p4 data/p4 --graph data/graph --candidates data/p4-candidates

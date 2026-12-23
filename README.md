@@ -198,6 +198,14 @@ python3 -m src.dependency_split --splits data/splits --graph data/graph --setmm 
 python3 -m src.audit_p4 --splits data/splits --graph data/graph --p4 data/p4
 ```
 
+#### P4 其他证明器候选及独立验证配对
+
+[data/p4-candidates](data/p4-candidates/summary.json) 新增 Lean 3/4、Coq、Isabelle 非隔离源文件内唯一标识符引用审计：260,476 条记录、443,388 条待审引用边。仅根据证明文本显式提及同文件、唯一声明名建立；未检查语言完整语义、遮蔽、嵌套注释或证明上下文，因此不是已认证依赖图，不参与 P4 分区或外部训练发布。另有 12,342 对 set.mm/iset.mm 同标签同语句在不同基础逻辑中各自通过原生验证；分区同组（train 11,864，validation 320，test 158），不是跨证明器语义等价证明。只有 Metamath 拥有已验证依赖边；其他证明器原生图和真正跨系统语义对齐仍待完整环境。
+
+```bash
+python3 -m src.audit_p4_candidates --splits data/splits --quality data/quality --p4 data/p4 --graph data/graph --candidates data/p4-candidates
+```
+
 ## 目录结构
 
 ```
