@@ -1,0 +1,249 @@
+{
+  "complete": true,
+  "environment": {
+    "extractor_sha256": "c1d244a591d820a4e2605f0a9e4efe60db6ed07fd021848b3c0d04c8d516294b",
+    "identity_code_sha256": "344157ae34e5b1865c68e912c81e120418855285d3c7407912d77881f08630e6",
+    "lake_manifest_sha256": "9b9a15f25da3271e750132480ff2d3e7edcee3570b13cb7ef60e907bb5e55527",
+    "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+    "projection_sha256": "5a27da6ebf3fe17bcdf49fbcc8c1631cf8ad05e92fa6cb251d01912dfd7f7e0b",
+    "runner_sha256": "e96062eb5be9e0f922ab17e372d9fa4963701f079dbf461c763b528f0257a970",
+    "schema_sha256": "75d02bb8f546281d734a0456fc062819f55fa1a6d31ae1a836d70377bdee5f2b",
+    "schema_validator_sha256": "d477003f74ed7f0e9820b13054d6e64817f58f813c757b6f5464815f1ee207f3"
+  },
+  "license_notice_sha256": {
+    "LICENSE": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+  },
+  "manifest_sha256": "101dcf638dd076fb8d92c6b7e92660c5c745c415439e9b6623ed94f954a6cc92",
+  "module_count": 6,
+  "native_events": 2510,
+  "observed_constant_occurrences": 578,
+  "policy": "mathlib4_native_batch_v1",
+  "projected_tactics": 612,
+  "records_sha256": "6f9e388aadc057c66854dcd03cea4a1a2e86d4abc69d5c796ae9105c84f2a8c5",
+  "scope": "audit-only planned modules, not full library or original proof replay",
+  "shard_count": 2,
+  "theorems": 272,
+  "commit": "e6a7f414813163f9588500eb7eb4fa0bce139429",
+  "repository_commit": "0a0457d749d004ea60590b67226b5832699e25cf",
+  "workflow_run": "https://github.com/JUNNYOfficial/New-Mode-Math/actions/runs/51462692377",
+  "modules": [
+    {
+      "repo": "https://github.com/leanprover-community/mathlib4",
+      "commit": "e6a7f414813163f9588500eb7eb4fa0bce139429",
+      "file": "Mathlib/Data/Bool/Basic.lean",
+      "module": "Mathlib.Data.Bool.Basic",
+      "file_sha256": "0dc8182b2230201cf42dea4f12ded845b1b46f072e6c40dd43ec5ac8bfd88903",
+      "lean_toolchain": "leanprover/lean4:v4.37.0",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "lake_manifest_sha256": "9b9a15f25da3271e750132480ff2d3e7edcee3570b13cb7ef60e907bb5e55527",
+      "extractor_sha256": "c1d244a591d820a4e2605f0a9e4efe60db6ed07fd021848b3c0d04c8d516294b",
+      "status": "native_file_elaboration_succeeded",
+      "scope": "one file; not full Mathlib4 or historical proof replay",
+      "theorems": 50,
+      "native_events": 287,
+      "projected_tactics": 74,
+      "observed_constant_occurrences": 37,
+      "events_sha256": "e12e2f1a3762f5ffdcfa4fd5512d44bbf14b3eda21fafa616a21ab4eb56d3f28",
+      "records_sha256": "849d4c1029a2929a0d8e53ab04a3278ff8904ead6851d6c22d137e2c68808df5",
+      "license_notices": [
+        "LICENSE"
+      ],
+      "distribution": "audit only; source-level license review pending",
+      "git_blob_sha": "d33983ee11797bc40b37cd83e208b1c459c4fa73"
+    },
+    {
+      "repo": "https://github.com/leanprover-community/mathlib4",
+      "commit": "e6a7f414813163f9588500eb7eb4fa0bce139429",
+      "file": "Mathlib/Data/Int/Init.lean",
+      "module": "Mathlib.Data.Int.Init",
+      "file_sha256": "9d364eb9f7a0df13eebe3dbfcfa900c16a47b3fea0fc5eb930769364dc981d73",
+      "lean_toolchain": "leanprover/lean4:v4.37.0",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "lake_manifest_sha256": "9b9a15f25da3271e750132480ff2d3e7edcee3570b13cb7ef60e907bb5e55527",
+      "extractor_sha256": "c1d244a591d820a4e2605f0a9e4efe60db6ed07fd021848b3c0d04c8d516294b",
+      "status": "native_file_elaboration_succeeded",
+      "scope": "one file; not full Mathlib4 or historical proof replay",
+      "theorems": 27,
+      "native_events": 309,
+      "projected_tactics": 64,
+      "observed_constant_occurrences": 77,
+      "events_sha256": "f416e924e51813354ca6541cdcf6a6eea92a5aa8ca8dc7b8d7de689eaff05db8",
+      "records_sha256": "eb0aab840c6e07e6bba63446b593536d70180cb72ffb62210ebbba0f811f0434",
+      "license_notices": [
+        "LICENSE"
+      ],
+      "distribution": "audit only; source-level license review pending",
+      "git_blob_sha": "2705b940d87623adbd46a42f3aa466963788a9f8"
+    },
+    {
+      "repo": "https://github.com/leanprover-community/mathlib4",
+      "commit": "e6a7f414813163f9588500eb7eb4fa0bce139429",
+      "file": "Mathlib/Data/List/Basic.lean",
+      "module": "Mathlib.Data.List.Basic",
+      "file_sha256": "31b9ac4defc2e476451de1b7b0850a4d50627b89f5912b983298047932441c20",
+      "lean_toolchain": "leanprover/lean4:v4.37.0",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "lake_manifest_sha256": "9b9a15f25da3271e750132480ff2d3e7edcee3570b13cb7ef60e907bb5e55527",
+      "extractor_sha256": "c1d244a591d820a4e2605f0a9e4efe60db6ed07fd021848b3c0d04c8d516294b",
+      "status": "native_file_elaboration_succeeded",
+      "scope": "one file; not full Mathlib4 or historical proof replay",
+      "theorems": 140,
+      "native_events": 1352,
+      "projected_tactics": 342,
+      "observed_constant_occurrences": 293,
+      "events_sha256": "231ebed09183524c01fa39d173308bcaae815c4af77be82eb1b2a61a942b1cf7",
+      "records_sha256": "bab0fea46e79c9c3f22049bdfd82c026244e4232cd3a3726f554d3011be74547",
+      "license_notices": [
+        "LICENSE"
+      ],
+      "distribution": "audit only; source-level license review pending",
+      "git_blob_sha": "2a9d75f42d63fc72243de5100b130788b9f4d49c"
+    },
+    {
+      "repo": "https://github.com/leanprover-community/mathlib4",
+      "commit": "e6a7f414813163f9588500eb7eb4fa0bce139429",
+      "file": "Mathlib/Data/Nat/Basic.lean",
+      "module": "Mathlib.Data.Nat.Basic",
+      "file_sha256": "81338d6c9bebfcab63b60a51edebf7d764d3359df164fbe1afa1bdfee387de01",
+      "lean_toolchain": "leanprover/lean4:v4.37.0",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "lake_manifest_sha256": "9b9a15f25da3271e750132480ff2d3e7edcee3570b13cb7ef60e907bb5e55527",
+      "extractor_sha256": "c1d244a591d820a4e2605f0a9e4efe60db6ed07fd021848b3c0d04c8d516294b",
+      "status": "native_file_elaboration_succeeded",
+      "scope": "one file; not full Mathlib4 or historical proof replay",
+      "theorems": 11,
+      "native_events": 195,
+      "projected_tactics": 45,
+      "observed_constant_occurrences": 74,
+      "events_sha256": "1b6b36db782d1e928e80347d8671d5564babc28bb1d04e88020d7ce3fb36be54",
+      "records_sha256": "c095f63b1c9969223a3b53528faf64a2dbdc8bd4994dd077e126890784f361f1",
+      "license_notices": [
+        "LICENSE"
+      ],
+      "distribution": "audit only; source-level license review pending",
+      "git_blob_sha": "10b78160a946de1fa8d03c00f068a3a91119966f"
+    },
+    {
+      "repo": "https://github.com/leanprover-community/mathlib4",
+      "commit": "e6a7f414813163f9588500eb7eb4fa0bce139429",
+      "file": "Mathlib/Data/Nat/Init.lean",
+      "module": "Mathlib.Data.Nat.Init",
+      "file_sha256": "14da8d62e469d9b93f03900d7fa7b62632c48e38038b131a3ffd0f09cabfce28",
+      "lean_toolchain": "leanprover/lean4:v4.37.0",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "lake_manifest_sha256": "9b9a15f25da3271e750132480ff2d3e7edcee3570b13cb7ef60e907bb5e55527",
+      "extractor_sha256": "c1d244a591d820a4e2605f0a9e4efe60db6ed07fd021848b3c0d04c8d516294b",
+      "status": "native_file_elaboration_succeeded",
+      "scope": "one file; not full Mathlib4 or historical proof replay",
+      "theorems": 20,
+      "native_events": 210,
+      "projected_tactics": 47,
+      "observed_constant_occurrences": 77,
+      "events_sha256": "09e5bbde5915a961fc697052134bd8d822c70162f96abf913423a344866c0018",
+      "records_sha256": "12f273adb8c8ffb342d9c9b139b2998997f08ea019ad882006faaf8ec64348ad",
+      "license_notices": [
+        "LICENSE"
+      ],
+      "distribution": "audit only; source-level license review pending",
+      "git_blob_sha": "a85fb7e3d279bc9455d3093f81253a3a9b6b0057"
+    },
+    {
+      "repo": "https://github.com/leanprover-community/mathlib4",
+      "commit": "e6a7f414813163f9588500eb7eb4fa0bce139429",
+      "file": "Mathlib/Data/Option/Basic.lean",
+      "module": "Mathlib.Data.Option.Basic",
+      "file_sha256": "29f399c3c42c570eb37a99fe7c41431706817de1d9c741ac5050cc38aaf23f59",
+      "lean_toolchain": "leanprover/lean4:v4.37.0",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "lake_manifest_sha256": "9b9a15f25da3271e750132480ff2d3e7edcee3570b13cb7ef60e907bb5e55527",
+      "extractor_sha256": "c1d244a591d820a4e2605f0a9e4efe60db6ed07fd021848b3c0d04c8d516294b",
+      "status": "native_file_elaboration_succeeded",
+      "scope": "one file; not full Mathlib4 or historical proof replay",
+      "theorems": 24,
+      "native_events": 157,
+      "projected_tactics": 40,
+      "observed_constant_occurrences": 20,
+      "events_sha256": "00f2a324efc75170887045fa89b948ea7ff5e4e40ccb794d1e0fd2332a86ab42",
+      "records_sha256": "54a7cde5d736530188a41c71a4680a921600ac64323a8cf421f31646ef14e91e",
+      "license_notices": [
+        "LICENSE"
+      ],
+      "distribution": "audit only; source-level license review pending",
+      "git_blob_sha": "7ad869f0b52283959948e4df3e5d0bd3533a9ffb"
+    }
+  ],
+  "shards": [
+    {
+      "shard": 0,
+      "first": {
+        "complete": true,
+        "executed": 3,
+        "native_events": 1948,
+        "observed_constant_occurrences": 407,
+        "projected_tactics": 480,
+        "resumed": 0,
+        "skipped_failed": 0,
+        "theorems": 217
+      },
+      "resumed": {
+        "complete": true,
+        "executed": 0,
+        "native_events": 1948,
+        "observed_constant_occurrences": 407,
+        "projected_tactics": 480,
+        "resumed": 3,
+        "skipped_failed": 0,
+        "theorems": 217
+      }
+    },
+    {
+      "shard": 1,
+      "first": {
+        "complete": true,
+        "executed": 3,
+        "native_events": 562,
+        "observed_constant_occurrences": 171,
+        "projected_tactics": 132,
+        "resumed": 0,
+        "skipped_failed": 0,
+        "theorems": 55
+      },
+      "resumed": {
+        "complete": true,
+        "executed": 0,
+        "native_events": 562,
+        "observed_constant_occurrences": 171,
+        "projected_tactics": 132,
+        "resumed": 3,
+        "skipped_failed": 0,
+        "theorems": 55
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "mathlib-native-batch-attempt-1",
+      "id": 17718036326,
+      "sha256": "11b12da40eb1ff408b1eff5b66e08a85a2d7199873e0364aedecb19a17396853",
+      "bytes": 119589,
+      "expires_at": "2027-01-22T23:24:01Z",
+      "url": "https://github.com/JUNNYOfficial/New-Mode-Math/actions/runs/51462692377/artifacts/17718036326"
+    },
+    {
+      "name": "mathlib-native-shard-1-attempt-1",
+      "id": 17716653538,
+      "sha256": "5f1d6152b34a0d16776de3aae2397db79afde465a56d3ba34d0565ee5a38260a",
+      "bytes": 64209,
+      "expires_at": "2027-01-22T23:23:49Z",
+      "url": "https://github.com/JUNNYOfficial/New-Mode-Math/actions/runs/51462692377/artifacts/17716653538"
+    },
+    {
+      "name": "mathlib-native-shard-0-attempt-1",
+      "id": 17715924000,
+      "sha256": "b51e85b7a9868e55dd0487dbcde9d8f49de8e06b7bd45fb119eb059cd067cd45",
+      "bytes": 157945,
+      "expires_at": "2027-01-22T23:23:43Z",
+      "url": "https://github.com/JUNNYOfficial/New-Mode-Math/actions/runs/51462692377/artifacts/17715924000"
+    }
+  ]
+}

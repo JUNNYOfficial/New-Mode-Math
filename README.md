@@ -373,6 +373,8 @@ python -m src.native_lean_batch merge --manifest configs/mathlib4-native-batch.j
 
 GitHub Actions 手动运行可指定先前 run ID 和 attempt，从同一仓库的 checkpoint 附件续跑；
 只有完全相同的计划和提取环境才允许恢复。默认附件保留 30 天。
+[6 模块批次回执](data/provenance/mathlib4-native-batch.json) 已验证：272 条定理、2,510 个原生事件、612 个投影 tactic、578 次常量引用；两次 checkpoint 验证共复用 6 个模块且未重复提取。
+[全库模块目录回执](data/provenance/mathlib4-native-full-plan.json) 仅从固定 Git tree 盘点出 8,788 个模块，按 8 个/片规划 1,099 片，不执行全库编译。
 全库分片提取、完整依赖图和重新发布 Parquet 尚未完成。
 
 ## 用法

@@ -1,0 +1,21 @@
+{
+  "policy": "mathlib4_native_full_inventory_v1",
+  "commit": "e6a7f414813163f9588500eb7eb4fa0bce139429",
+  "module_count": 8788,
+  "shard_size": 8,
+  "shard_count": 1099,
+  "plan_sha256": "6c5057eac9f21aaf72d79fe33f978440f10a5c2591630f3fee677172f3316a92",
+  "scope": "inventory only; no full-library elaboration",
+  "repository_commit": "db6b118763c0a4012284a038501681644b9aedf1",
+  "workflow_run": "https://github.com/JUNNYOfficial/New-Mode-Math/actions/runs/51463016803",
+  "artifacts": [
+    {
+      "name": "mathlib4-full-module-plan",
+      "id": 17716638606,
+      "sha256": "3c900567e7941461f680043f3559dcb209d6f0ff465711ac28086a66924c13e5",
+      "bytes": 335780,
+      "expires_at": "2027-01-22T23:24:49Z",
+      "url": "https://github.com/JUNNYOfficial/New-Mode-Math/actions/runs/51463016803/artifacts/17716638606"
+    }
+  ]
+}
