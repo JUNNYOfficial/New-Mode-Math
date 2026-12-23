@@ -1,0 +1,50 @@
+name: Corpus quality checks
+on:
+  push:
+    paths:
+      - 'src/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'configs/**'
+      - 'data/quality/**'
+      - 'data/provenance/**'
+      - 'data/verification/**'
+      - 'data/hf-quality/**'
+      - 'data/splits/**'
+      - '.github/workflows/corpus-quality.yml'
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'configs/**'
+      - 'data/quality/**'
+      - 'data/provenance/**'
+      - 'data/verification/**'
+      - 'data/hf-quality/**'
+      - 'data/splits/**'
+      - '.github/workflows/corpus-quality.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile and test textual matcher
+        run: |
+          c++ -std=c++17 -O3 scripts/corpus_lsh.cpp -o /tmp/corpus_lsh
+          CORPUS_LSH=/tmp/corpus_lsh python -m unittest discover -s tests -v
+      - name: Check published P1 quality index
+        run: python -m src.audit_quality --splits data/splits --quality data/quality
+      - name: Check P2 provenance, supplemental verification and Parquet hashes
+        run: |
+          python -m src.audit_p2 --splits data/splits --quality data/quality \
+            --provenance data/provenance --evidence configs/provenance_evidence.json \
+            --verification data/verification/p2 --prior data/verification/lean-core.jsonl.gz \
+            --parquet data/hf-quality/verified_p2
