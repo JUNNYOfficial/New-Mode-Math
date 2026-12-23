@@ -1,0 +1,20 @@
+{
+  "version": "Lean (version 4.12.0, arm64-apple-darwin23.6.0, commit dc2533473114, Release)",
+  "sources": {
+    "mathlib4": {
+      "context_or_complex_proof_unavailable": 171665,
+      "core_check_failed": 12034,
+      "verified_core": 32
+    },
+    "lean-github": {
+      "context_or_complex_proof_unavailable": 20960,
+      "core_check_failed": 33,
+      "verified_core": 16
+    },
+    "lean-workbook": {
+      "no_proof": 127391,
+      "context_or_complex_proof_unavailable": 12823
+    }
+  },
+  "note": "Reconstruct only simple, context-independent declarations with exact source proof, under Lean core with autoImplicit=false. Core check errors may indicate omitted Mathlib context and are not invalid proofs in the source project."
+}

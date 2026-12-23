@@ -14,7 +14,24 @@ Lean / Coq / Isabelle / Metamath / HOL 的、可复现的**清洗后训练语料
 
 清洗后的数据以 gzip 压缩的 JSONL 形式放在 `data/processed/*.jsonl.gz` 和 `data/processed/*.jsonl.partNNNN.gz`（原始 `.jsonl` 未纳入版本库，可用管线一键复现）。**每条记录都带 `license` 字段**标明其来源许可证；各数据集的具体来源、许可证与清洗方式详见 [SOURCES.md](SOURCES.md)。
 
-HuggingFace `datasets` 兼容的 parquet 导出：运行 `python3 -m src.export_hf` 生成 `data/hf/*.parquet`（含合并的 `all.parquet` 与 `dataset_info.json`），随后可 `load_dataset("parquet", data_files="data/hf/all.parquet", split="train")` 加载全量数据。不要用通配符同时加载合并文件和各来源文件，否则记录会重复。
+HuggingFace `datasets` 兼容的 Parquet 已发布到 `data/hf/`，共 16 个来源、1,243,902 条记录。较大的来源分片存储，使用 [dataset_info.json](data/hf/dataset_info.json) 中的文件清单加载，可避免读取重复数据：
+
+```python
+import json
+from pathlib import Path
+from datasets import load_dataset
+
+root = Path("data/hf")
+info = json.loads((root / "dataset_info.json").read_text(encoding="utf-8"))
+files = [
+    str(root / name)
+    for entry in info["splits"].values()
+    for name in (entry.get("file_names") or [entry["file_name"]])
+]
+ds = load_dataset("parquet", data_files=files, split="train")
+```
+
+运行 `python3 -m src.export_hf` 可在本地重新导出各来源及合并的 `all.parquet`（合并文件超过 GitHub 单文件限制，未纳入版本库）。在无法安装 PyArrow 时，也可使用 `npm install --prefix scripts` 后运行 `node scripts/export_parquet.mjs data/processed data/hf-local`。该导出器按批写入 GZIP Parquet，并全量回读校验内容哈希。
 
 各数据集的记录数、领域分布、许可证分布、证明长度统计见 `data/stats.json`（运行 `python3 -m src.stats` 重新生成）。
 
@@ -117,3 +134,10 @@ python -m unittest discover -s tests -t .
 清洗阶段保留适配器输出的 `statement` 原文。去重、ID 和切分仍会折叠空白，字符串内部空白有意义时可能误合并。AFP 按条目目录和理论文件名中的关键词推断领域，未匹配时保留 `other`。需要重新清洗并运行 `python3 -m src.stats` 才能更新历史统计。Parquet 导出按批同时写入单来源和合并文件，默认每批最多 4096 条，累计达到 800 万字符也会触发写入。
 
 在已配置依赖和 Lean 版本的项目目录运行 `python3 -m src.verify Example.lean --timeout 30`。仅对可信完整文件运行，外部语料请在隔离环境中执行。每个文件输出一行 JSON，任一文件未通过则退出码为 1。警告视为错误。占位符、axiom 和声明检测采用文本匹配，注释也可能触发。compiled 仅表示文件编译成功，未检查所有依赖公理，也不表示已逐条验证 JSONL 证明。
+
+
+## 证明校验覆盖率
+
+最新 [验证报告](data/verification/summary.json) 对所有记录进行了状态统计。Metamath 使用原始固定版本作为上下文，把清洗后的实际证明序列写回对应定理后运行官方 `VERIFY PROOF *`。set.mm 48,587 条、iset.mm 16,595 条全部通过。编译发现的一条失效引用（`setmm-metamath-acycgr1v`）已经从固定版本修复，并同步到 JSONL、验证集和 Parquet。Lean 4.12 核心环境中另有 48 条简单证明通过。未提供证明、自然语言证明、环境/上下文缺失的记录仍保留未验证状态。
+
+参见 [验证方法及重跑命令](data/verification/README.md)。不要把未编译的记录用于已验证子集。

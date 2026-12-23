@@ -1,0 +1,12 @@
+{
+  "source_blob_sha": "fceeb211a75edb48ff06f99142199c95d1416d48",
+  "verification": "native Metamath",
+  "verifier_version": "Metamath - Version 0.200.pre 17-Aug-2026      Type HELP for help, EXIT to exit.",
+  "database_verified": true,
+  "total": 16595,
+  "status_counts": {
+    "verified": 16595
+  },
+  "source_revision": "e2dd60be005e44d7f2cd549e22eaf711c4c32b04",
+  "verifier_revision": "580b4bd5ae6f2a0d746398b0033cddccba1b418b"
+}

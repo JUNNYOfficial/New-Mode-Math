@@ -1,0 +1,164 @@
+{
+  "total_records": 1243902,
+  "verified_records": 65230,
+  "statuses": {
+    "core_check_failed": 12067,
+    "informal_proof": 27957,
+    "no_proof": 225399,
+    "not_compiled_missing_environment_or_context": 913249,
+    "verified": 65182,
+    "verified_core": 48
+  },
+  "datasets": {
+    "afp": {
+      "records": 283056,
+      "statuses": {
+        "not_compiled_missing_environment_or_context": 283056
+      }
+    },
+    "coq-facts-props-proofs": {
+      "records": 165978,
+      "statuses": {
+        "not_compiled_missing_environment_or_context": 165978
+      }
+    },
+    "hol-light": {
+      "records": 35647,
+      "statuses": {
+        "not_compiled_missing_environment_or_context": 35647
+      }
+    },
+    "hol4": {
+      "records": 59568,
+      "statuses": {
+        "not_compiled_missing_environment_or_context": 59568
+      }
+    },
+    "isetmm": {
+      "records": 16595,
+      "statuses": {
+        "verified": 16595
+      }
+    },
+    "lean-github": {
+      "records": 21009,
+      "statuses": {
+        "core_check_failed": 33,
+        "not_compiled_missing_environment_or_context": 20960,
+        "verified_core": 16
+      }
+    },
+    "lean-workbook": {
+      "records": 140214,
+      "statuses": {
+        "no_proof": 127391,
+        "not_compiled_missing_environment_or_context": 12823
+      }
+    },
+    "leandojo": {
+      "records": 97729,
+      "statuses": {
+        "no_proof": 97674,
+        "not_compiled_missing_environment_or_context": 55
+      }
+    },
+    "mathcomp": {
+      "records": 16054,
+      "statuses": {
+        "not_compiled_missing_environment_or_context": 16054
+      }
+    },
+    "mathlib": {
+      "records": 70448,
+      "statuses": {
+        "not_compiled_missing_environment_or_context": 70448
+      }
+    },
+    "mathlib4": {
+      "records": 183731,
+      "statuses": {
+        "core_check_failed": 12034,
+        "not_compiled_missing_environment_or_context": 171665,
+        "verified_core": 32
+      }
+    },
+    "minif2f": {
+      "records": 489,
+      "statuses": {
+        "no_proof": 334,
+        "not_compiled_missing_environment_or_context": 155
+      }
+    },
+    "mizar-mml": {
+      "records": 76840,
+      "statuses": {
+        "not_compiled_missing_environment_or_context": 76840
+      }
+    },
+    "naturalproofs": {
+      "records": 27588,
+      "statuses": {
+        "informal_proof": 27588
+      }
+    },
+    "proofnet": {
+      "records": 369,
+      "statuses": {
+        "informal_proof": 369
+      }
+    },
+    "setmm": {
+      "records": 48587,
+      "statuses": {
+        "verified": 48587
+      }
+    }
+  },
+  "metamath": {
+    "setmm": {
+      "source_blob_sha": "d4bf8b77920d4e9fce09ef3d618317fb0361cf29",
+      "verification": "native Metamath",
+      "verifier_version": "Metamath - Version 0.200.pre 17-Aug-2026      Type HELP for help, EXIT to exit.",
+      "database_verified": true,
+      "total": 48587,
+      "status_counts": {
+        "verified": 48587
+      },
+      "source_revision": "e2dd60be005e44d7f2cd549e22eaf711c4c32b04",
+      "verifier_revision": "580b4bd5ae6f2a0d746398b0033cddccba1b418b"
+    },
+    "isetmm": {
+      "source_blob_sha": "fceeb211a75edb48ff06f99142199c95d1416d48",
+      "verification": "native Metamath",
+      "verifier_version": "Metamath - Version 0.200.pre 17-Aug-2026      Type HELP for help, EXIT to exit.",
+      "database_verified": true,
+      "total": 16595,
+      "status_counts": {
+        "verified": 16595
+      },
+      "source_revision": "e2dd60be005e44d7f2cd549e22eaf711c4c32b04",
+      "verifier_revision": "580b4bd5ae6f2a0d746398b0033cddccba1b418b"
+    }
+  },
+  "lean_core": {
+    "version": "Lean (version 4.12.0, arm64-apple-darwin23.6.0, commit dc2533473114, Release)",
+    "sources": {
+      "mathlib4": {
+        "context_or_complex_proof_unavailable": 171665,
+        "core_check_failed": 12034,
+        "verified_core": 32
+      },
+      "lean-github": {
+        "context_or_complex_proof_unavailable": 20960,
+        "core_check_failed": 33,
+        "verified_core": 16
+      },
+      "lean-workbook": {
+        "no_proof": 127391,
+        "context_or_complex_proof_unavailable": 12823
+      }
+    },
+    "note": "Reconstruct only simple, context-independent declarations with exact source proof, under Lean core with autoImplicit=false. Core check errors may indicate omitted Mathlib context and are not invalid proofs in the source project."
+  },
+  "note": "Only records actually accepted by the native verifier or Lean core count as verified. Core check failures do not imply invalidity in the source project. Informal and missing proofs cannot be compiled as formal proofs."
+}

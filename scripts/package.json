@@ -1,0 +1,9 @@
+{
+  "name": "new-mode-math-parquet-tools",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "hyparquet": "1.35.3",
+    "hyparquet-writer": "0.18.12"
+  }
+}

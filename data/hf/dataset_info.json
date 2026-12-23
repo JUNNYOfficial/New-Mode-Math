@@ -1,35 +1,410 @@
 {
-  "description": "AI4Science 形式化定理证明语料：跨 Lean / Coq / Metamath 的统一 schema，每条记录含 statement / proof / proof_len / num_steps / field / license 等字段。",
-  "license": "mixed (see per-record 'license' field and SOURCES.md)",
-  "total_num_rows": 415208,
+  "description": "AI4Science 形式化数学与定理证明语料（16 个来源）",
+  "license": "mixed (see per-record license and SOURCES.md)",
+  "total_num_rows": 1243902,
   "splits": {
+    "afp": {
+      "file_names": [
+        "afp-000.parquet",
+        "afp-001.parquet",
+        "afp-002.parquet",
+        "afp-003.parquet",
+        "afp-004.parquet",
+        "afp-005.parquet"
+      ],
+      "num_examples": 283056,
+      "parts": [
+        {
+          "file_name": "afp-000.parquet",
+          "num_examples": 51375,
+          "bytes": 5206603,
+          "content_sha256": "7dadf7ae493d54b956afd248e19fd0928a19b95ebb768b8d08e87323e5ce7164"
+        },
+        {
+          "file_name": "afp-001.parquet",
+          "num_examples": 47386,
+          "bytes": 5433814,
+          "content_sha256": "728559e103aee977c6010882dd7f1043ea9342285ce3e8f22a8d7a3b8135b39a"
+        },
+        {
+          "file_name": "afp-002.parquet",
+          "num_examples": 44291,
+          "bytes": 5229687,
+          "content_sha256": "b35e11adf7f7b3116b64d5e2b0f79a58983be68fec04c3124759efb934775ebc"
+        },
+        {
+          "file_name": "afp-003.parquet",
+          "num_examples": 49136,
+          "bytes": 5415891,
+          "content_sha256": "e043d51842db4157fbac9aa0a96e48507b830a3d36bd8431bc31b1690615ee30"
+        },
+        {
+          "file_name": "afp-004.parquet",
+          "num_examples": 46468,
+          "bytes": 5526027,
+          "content_sha256": "665bd56bc24a658b1086d8cd9bc867eb0fa5e8f9c10cce8ec7a311305e99629e"
+        },
+        {
+          "file_name": "afp-005.parquet",
+          "num_examples": 44400,
+          "bytes": 4517799,
+          "content_sha256": "4d36cedb6d0538d29185bbd849415be0ea1cea1e0b45fcd8fb9c939b145a00f3"
+        }
+      ],
+      "content_sha256": "252f3899a8cd134411ddfd2127a18cac317bfc237768cc4a036631b6d5288159"
+    },
     "coq-facts-props-proofs": {
-      "file_name": "coq-facts-props-proofs.parquet",
-      "num_examples": 165978
+      "file_names": [
+        "coq-facts-props-proofs-000.parquet",
+        "coq-facts-props-proofs-001.parquet",
+        "coq-facts-props-proofs-002.parquet",
+        "coq-facts-props-proofs-003.parquet"
+      ],
+      "num_examples": 165978,
+      "parts": [
+        {
+          "file_name": "coq-facts-props-proofs-000.parquet",
+          "num_examples": 55058,
+          "bytes": 5397091,
+          "content_sha256": "ccac739f694abb4445d78b20c542dfd1c9e1cb955005406534d59467521af849"
+        },
+        {
+          "file_name": "coq-facts-props-proofs-001.parquet",
+          "num_examples": 44910,
+          "bytes": 5315722,
+          "content_sha256": "fa3470e26efccd275b7f662fccc2a61350ab47d99d52b984bfa42c59b4312dae"
+        },
+        {
+          "file_name": "coq-facts-props-proofs-002.parquet",
+          "num_examples": 49750,
+          "bytes": 5481674,
+          "content_sha256": "a801b168f822ba6b7beef46ecc9b3de80171634c173501c18160602c5f2718ad"
+        },
+        {
+          "file_name": "coq-facts-props-proofs-003.parquet",
+          "num_examples": 16260,
+          "bytes": 1882038,
+          "content_sha256": "d04dbede64825d6e147fc256d132a1b31403e8eac09cdc0e2ee792a014093b9c"
+        }
+      ],
+      "content_sha256": "8b94e1656e6d68f0c3831c85deae83ea3cf75a5aa4d6789200e26c0fe63bea25"
+    },
+    "hol-light": {
+      "file_names": [
+        "hol-light-000.parquet",
+        "hol-light-001.parquet"
+      ],
+      "num_examples": 35647,
+      "parts": [
+        {
+          "file_name": "hol-light-000.parquet",
+          "num_examples": 35558,
+          "bytes": 5473056,
+          "content_sha256": "e32636477956b1193ab1eaa0afc80490a2af89301903733a0bb4bf8d6f437eb2"
+        },
+        {
+          "file_name": "hol-light-001.parquet",
+          "num_examples": 89,
+          "bytes": 10420,
+          "content_sha256": "0b27042928478bfce70e093c0449ef26ac1a5cae5abf3e252f3fe6435b2c41b2"
+        }
+      ],
+      "content_sha256": "8b07426552c6e2b33ad87a58be26e4b4316f963fa6db9997cb1241abe265872d"
+    },
+    "hol4": {
+      "file_names": [
+        "hol4-000.parquet",
+        "hol4-001.parquet"
+      ],
+      "num_examples": 59568,
+      "parts": [
+        {
+          "file_name": "hol4-000.parquet",
+          "num_examples": 49016,
+          "bytes": 5622744,
+          "content_sha256": "079370c2ba80b08b02b0be0913a21f89e0db5160ceeb78a61c8f8f22372cab90"
+        },
+        {
+          "file_name": "hol4-001.parquet",
+          "num_examples": 10552,
+          "bytes": 1384582,
+          "content_sha256": "539a3bda01932f03a8119a1212eccd94720019051b7b83997bfc53b79995f951"
+        }
+      ],
+      "content_sha256": "5f4f6d26c80109cd7a7b63658768acdbbb16099bf883c8b1fa2b804f775dff0f"
+    },
+    "isetmm": {
+      "file_name": "isetmm.parquet",
+      "num_examples": 16595,
+      "parts": [
+        {
+          "file_name": "isetmm.parquet",
+          "num_examples": 16595,
+          "bytes": 3359171,
+          "content_sha256": "a8b3868831c5454eda73eae28b7d0107b3231fa930df51f2d682b04108ade973"
+        }
+      ],
+      "content_sha256": "a8b3868831c5454eda73eae28b7d0107b3231fa930df51f2d682b04108ade973"
+    },
+    "lean-github": {
+      "file_name": "lean-github.parquet",
+      "num_examples": 21009,
+      "parts": [
+        {
+          "file_name": "lean-github.parquet",
+          "num_examples": 21009,
+          "bytes": 2800682,
+          "content_sha256": "872aef2b7c5b380c15b3360ed84d8d2c1af336d4451f35bf1aff5d6304551796"
+        }
+      ],
+      "content_sha256": "872aef2b7c5b380c15b3360ed84d8d2c1af336d4451f35bf1aff5d6304551796"
+    },
+    "lean-workbook": {
+      "file_names": [
+        "lean-workbook-000.parquet",
+        "lean-workbook-001.parquet",
+        "lean-workbook-002.parquet"
+      ],
+      "num_examples": 140214,
+      "parts": [
+        {
+          "file_name": "lean-workbook-000.parquet",
+          "num_examples": 49862,
+          "bytes": 5635935,
+          "content_sha256": "62c045c875f47f78bff33a9a1a11b237f0df2d7ea0f3012b7bd94501fa69f199"
+        },
+        {
+          "file_name": "lean-workbook-001.parquet",
+          "num_examples": 45876,
+          "bytes": 5367072,
+          "content_sha256": "cbcb15306c66eb683fe3cfd045864a6cc9aa28cb064e21d0e726b6b42f17e6b3"
+        },
+        {
+          "file_name": "lean-workbook-002.parquet",
+          "num_examples": 44476,
+          "bytes": 5232714,
+          "content_sha256": "75be92de9fc6dba9643793874a990bfe2142352ebf708956f7d3b711cfa7db85"
+        }
+      ],
+      "content_sha256": "b4a9e40789efa4aa0757cc970185aa57ca395613da9d84f5f6a289117fa76360"
+    },
+    "leandojo": {
+      "file_name": "leandojo.parquet",
+      "num_examples": 97729,
+      "parts": [
+        {
+          "file_name": "leandojo.parquet",
+          "num_examples": 97729,
+          "bytes": 4843858,
+          "content_sha256": "28257f7e6261010893ca3f3e76ad39390ee2a6391c345477eef8c83124701bc3"
+        }
+      ],
+      "content_sha256": "28257f7e6261010893ca3f3e76ad39390ee2a6391c345477eef8c83124701bc3"
     },
     "mathcomp": {
       "file_name": "mathcomp.parquet",
-      "num_examples": 16054
+      "num_examples": 16054,
+      "parts": [
+        {
+          "file_name": "mathcomp.parquet",
+          "num_examples": 16054,
+          "bytes": 1247650,
+          "content_sha256": "858e4dbb9feea2a657c176eeadedbfd67886804a9777157ce0b8cd04e5dcb360"
+        }
+      ],
+      "content_sha256": "858e4dbb9feea2a657c176eeadedbfd67886804a9777157ce0b8cd04e5dcb360"
+    },
+    "mathlib": {
+      "file_names": [
+        "mathlib-000.parquet",
+        "mathlib-001.parquet"
+      ],
+      "num_examples": 70448,
+      "parts": [
+        {
+          "file_name": "mathlib-000.parquet",
+          "num_examples": 48136,
+          "bytes": 5753785,
+          "content_sha256": "8325e4afd859ba0e665f39321adc4e23c580ff910d15e29da42a0234f075b94f"
+        },
+        {
+          "file_name": "mathlib-001.parquet",
+          "num_examples": 22312,
+          "bytes": 2714635,
+          "content_sha256": "656faaadf3109694f55945b9c6f85d2b02fc46278ab92a9475a16ce1e8a4e6bd"
+        }
+      ],
+      "content_sha256": "c3478b30c2a55ba6b33964d050b78271a403220798d5033b1ef4d4dcd7ad69b3"
     },
     "mathlib4": {
-      "file_name": "mathlib4.parquet",
-      "num_examples": 183731
+      "file_names": [
+        "mathlib4-000.parquet",
+        "mathlib4-001.parquet",
+        "mathlib4-002.parquet",
+        "mathlib4-003.parquet"
+      ],
+      "num_examples": 183731,
+      "parts": [
+        {
+          "file_name": "mathlib4-000.parquet",
+          "num_examples": 47210,
+          "bytes": 4610572,
+          "content_sha256": "98d339fb30f094b5f2f67d3f528b790b1b0a71b879a667c56635644f5b65c07e"
+        },
+        {
+          "file_name": "mathlib4-001.parquet",
+          "num_examples": 53927,
+          "bytes": 5408539,
+          "content_sha256": "91965c620f77cf238cf7d6508d41453dffc1a762f0e7ab5aae6d35b9c35fba28"
+        },
+        {
+          "file_name": "mathlib4-002.parquet",
+          "num_examples": 50300,
+          "bytes": 5373901,
+          "content_sha256": "c3a913ad2fee1e30592030954ba26693d043d9a54e18160fe9abe006bb11f887"
+        },
+        {
+          "file_name": "mathlib4-003.parquet",
+          "num_examples": 32294,
+          "bytes": 3542798,
+          "content_sha256": "17be68f3b6e9fc0b3c326d1c455bac96d1843a742835cf24755128e453d82ec4"
+        }
+      ],
+      "content_sha256": "c7e5876518e1a23effc43cdd22b3df686cfa26c98fef93aec50bdec718b57397"
     },
     "minif2f": {
       "file_name": "minif2f.parquet",
-      "num_examples": 489
+      "num_examples": 489,
+      "parts": [
+        {
+          "file_name": "minif2f.parquet",
+          "num_examples": 489,
+          "bytes": 34220,
+          "content_sha256": "4b1b99df9514761e88ebfcea318f1f9e1eb92b8527eecd298a503d0503635f84"
+        }
+      ],
+      "content_sha256": "4b1b99df9514761e88ebfcea318f1f9e1eb92b8527eecd298a503d0503635f84"
+    },
+    "mizar-mml": {
+      "file_names": [
+        "mizar-mml-000.parquet",
+        "mizar-mml-001.parquet",
+        "mizar-mml-002.parquet"
+      ],
+      "num_examples": 76840,
+      "parts": [
+        {
+          "file_name": "mizar-mml-000.parquet",
+          "num_examples": 29272,
+          "bytes": 5371276,
+          "content_sha256": "4226633dea8752504152a839f3bc7ad57bb3228fc3945f2eb3d1b3f3b566fb73"
+        },
+        {
+          "file_name": "mizar-mml-001.parquet",
+          "num_examples": 27355,
+          "bytes": 5350087,
+          "content_sha256": "c71a718a6e74cddc7ef7ee5a887828005c99bfeb8b03949e61eadae5c11e16f3"
+        },
+        {
+          "file_name": "mizar-mml-002.parquet",
+          "num_examples": 20213,
+          "bytes": 3000733,
+          "content_sha256": "c7f36eac030f82bce4ed17ba49e34dad2f0ec0ea1c7713ec53d194417e2a061f"
+        }
+      ],
+      "content_sha256": "7c86e08d35824f23caf3874652d28ca6af2a33dc6b8d624b379b9ae1f384a688"
+    },
+    "naturalproofs": {
+      "file_names": [
+        "naturalproofs-000.parquet",
+        "naturalproofs-001.parquet",
+        "naturalproofs-002.parquet"
+      ],
+      "num_examples": 27588,
+      "parts": [
+        {
+          "file_name": "naturalproofs-000.parquet",
+          "num_examples": 13703,
+          "bytes": 5371375,
+          "content_sha256": "4844141b8b9bc0a5c6b1e585d19f0ff972491e6dd85303bb8cc31058ffc4d1f9"
+        },
+        {
+          "file_name": "naturalproofs-001.parquet",
+          "num_examples": 12688,
+          "bytes": 5350098,
+          "content_sha256": "47bce916d04ab3d695e201ec0abd7288f8d54a6d95bf223e8192c324d1ac06da"
+        },
+        {
+          "file_name": "naturalproofs-002.parquet",
+          "num_examples": 1197,
+          "bytes": 523458,
+          "content_sha256": "4a9a9eb661ecdf55e86d5949e28df14b3ce7338eb6df8a80baf5590ba0941150"
+        }
+      ],
+      "content_sha256": "2bf5bdf4a09aa8755255980bd00010b7c50ca0d7ed1bd181966c586ce88ea665"
     },
     "proofnet": {
       "file_name": "proofnet.parquet",
-      "num_examples": 369
+      "num_examples": 369,
+      "parts": [
+        {
+          "file_name": "proofnet.parquet",
+          "num_examples": 369,
+          "bytes": 120365,
+          "content_sha256": "9a59693bc1c05631218191fa961206428964734ed9b365f7c047b79b5236a7f2"
+        }
+      ],
+      "content_sha256": "9a59693bc1c05631218191fa961206428964734ed9b365f7c047b79b5236a7f2"
     },
     "setmm": {
-      "file_name": "setmm.parquet",
-      "num_examples": 48587
+      "file_names": [
+        "setmm-000.parquet",
+        "setmm-001.parquet",
+        "setmm-002.parquet",
+        "setmm-003.parquet"
+      ],
+      "num_examples": 48587,
+      "parts": [
+        {
+          "file_name": "setmm-000.parquet",
+          "num_examples": 23149,
+          "bytes": 5271077,
+          "content_sha256": "5b3992e6e87f3c8eb0148883881322a7256be2bc1bc8446f7336fcf4c3843fbc"
+        },
+        {
+          "file_name": "setmm-001.parquet",
+          "num_examples": 9839,
+          "bytes": 5204936,
+          "content_sha256": "819e14b9a34cdcef77a7d4364fbd549c61632e34656734f8a1c51cdd7df25f0c"
+        },
+        {
+          "file_name": "setmm-002.parquet",
+          "num_examples": 11774,
+          "bytes": 5110861,
+          "content_sha256": "8b792ab4fbb47e207b72828c3887613013953c95d259942dc9aab01e28d62b7e"
+        },
+        {
+          "file_name": "setmm-003.parquet",
+          "num_examples": 3825,
+          "bytes": 1844555,
+          "content_sha256": "23aba06411420310f8502fb763ae223f60ce8b66ef97f127dc00c6b641379391"
+        }
+      ],
+      "content_sha256": "46a0364b2c8530335e6a607ede5845587964e62bd1ac9a755c08fab021175ac9"
     }
   },
   "combined": {
     "file_name": "all.parquet",
-    "num_examples": 415208
+    "num_examples": 1243902,
+    "content_sha256": "c3b0b0c070bc4a7f12728f2742d05ddeca8984e58598c1a20997b1626becc1e7",
+    "local_only": true
+  },
+  "format": "parquet",
+  "compression": "GZIP",
+  "writer": {
+    "name": "hyparquet-writer",
+    "version": "0.18.12",
+    "reader": "hyparquet 1.35.3",
+    "validation": "All rows read back; canonical content_sha256 checked."
   }
 }
