@@ -51,8 +51,8 @@ def build_parser() -> argparse.ArgumentParser:
     clean.add_argument("--max-steps", type=int, default=None, help="drop records with more proof steps")
     clean.add_argument("--drop-trivial", action="store_true", help="drop single-tactic trivial proofs (by simp/by refl/auto...)")
     clean.add_argument("--ascii-only", action="store_true", help="drop non-ASCII statements")
-    clean.add_argument("--identity-policy", choices=["verbatim_v2", "legacy_v1"], default="verbatim_v2",
-                       help="verbatim_v2 preserves formal/NL variants; legacy_v1 reproduces historical releases")
+    clean.add_argument("--identity-policy", choices=["verbatim_v2", "legacy_v1", "legacy_hol_archive"], default="verbatim_v2",
+                       help="verbatim_v2 preserves formal/NL variants; legacy_v1 retains the earlier hash policy; legacy_hol_archive reconstructs the historical HOL archive")
     clean.add_argument("--dedup-key", help="comma-separated fields used for exact dedup")
     clean.add_argument(
         "--dedup-mode",

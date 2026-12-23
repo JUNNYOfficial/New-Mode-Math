@@ -44,7 +44,7 @@ def _verbatim_hash(record, fields):
 
 
 def _make_id(record: dict, policy="verbatim_v2") -> str:
-    if policy == "legacy_v1":
+    if policy in ("legacy_v1", "legacy_hol_archive"):
         digest = _hash(record, ("prover", "statement", "proof"))[:12]
     elif policy == "verbatim_v2":
         digest = "v2-" + _verbatim_hash(record, IDENTITY_FIELDS)[:24]
@@ -73,14 +73,20 @@ def _is_trivial(proof: str | None) -> bool:
 
 def normalize(records: Iterator[dict], stats: dict, options: dict | None = None) -> Iterator[dict]:
     policy = (options or {}).get("identity_policy", "verbatim_v2")
-    if policy not in ("legacy_v1", "verbatim_v2"):
+    if policy not in ("legacy_v1", "legacy_hol_archive", "verbatim_v2"):
         raise ValueError("unknown identity policy")
     for record in records:
         out = dict(record)
+        # Only historical HOL archive reconstruction may fold whitespace.
+        if policy == "legacy_hol_archive":
+            if out.get("dataset") not in ("hol4", "hol-light"):
+                raise ValueError("legacy_hol_archive is restricted to HOL4/HOL Light")
+            if isinstance(out.get("statement"), str):
+                out["statement"] = _norm(out["statement"])
         # Formal statements can contain layout-sensitive syntax and literals.
-        if policy == "legacy_v1" and isinstance(out.get("statement_nl"), str):
+        if policy != "verbatim_v2" and isinstance(out.get("statement_nl"), str):
             out["statement_nl"] = _norm(out["statement_nl"])
-        for key in (("proof", "theorem_name") if policy == "legacy_v1" else ("theorem_name",)):
+        for key in (("proof", "theorem_name") if policy != "verbatim_v2" else ("theorem_name",)):
             if isinstance(out.get(key), str):
                 out[key] = out[key].strip()
         out.setdefault("imports", [])
@@ -99,7 +105,7 @@ def dedup(records: Iterator[dict], stats: dict, options: dict | None = None) -> 
     mode = options.get("dedup_mode", "exact")
     keys = options.get("dedup_key")
     policy = options.get("identity_policy", "verbatim_v2")
-    if policy not in ("legacy_v1", "verbatim_v2"):
+    if policy not in ("legacy_v1", "legacy_hol_archive", "verbatim_v2"):
         raise ValueError("unknown identity policy")
     if keys is None:
         keys = (["prover", "statement"] if mode == "statement" else
@@ -110,7 +116,7 @@ def dedup(records: Iterator[dict], stats: dict, options: dict | None = None) -> 
     seen: set[str] = set()
     dropped = 0
     for record in records:
-        digest = (_hash if policy == "legacy_v1" else _verbatim_hash)(record, list(keys))
+        digest = (_hash if policy != "verbatim_v2" else _verbatim_hash)(record, list(keys))
         if digest in seen:
             dropped += 1
             continue

@@ -59,3 +59,12 @@ class TransparencyTests(unittest.TestCase):
                 pairs = {(r["left_id"], r["right_id"]) for r in map(json.loads, f)}
             self.assertIn(("a", "b"), pairs)
             self.assertNotIn(("a", "d"), pairs)
+
+    def test_hol_archive_replay_is_opt_in(self):
+        row = {"dataset": "hol4", "prover": "hol4", "statement": "A   =\n A", "proof": "REFL_TAC"}
+        modern = next(stages.normalize(iter([row]), {}))
+        historical = next(stages.normalize(iter([row]), {}, {"identity_policy": "legacy_hol_archive"}))
+        self.assertEqual(modern["statement"], row["statement"])
+        self.assertEqual(historical["statement"], "A = A")
+        with self.assertRaises(ValueError):
+            next(stages.normalize(iter([dict(row, dataset="mathlib4")]), {}, {"identity_policy": "legacy_hol_archive"}))

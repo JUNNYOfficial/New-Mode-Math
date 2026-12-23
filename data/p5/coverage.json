@@ -18,7 +18,7 @@
     },
     "hol-light": {
       "native_replay_unresolved": 35647,
-      "revision": "main",
+      "revision": "0130160f71456413fd6caf320055721cafbd6682",
       "status_counts": {
         "native_replay_pending": 35647
       },
@@ -26,7 +26,7 @@
     },
     "hol4": {
       "native_replay_unresolved": 59568,
-      "revision": "main",
+      "revision": "14c9a6bfe42ce57fdb7190ce41e7c171925b1780",
       "status_counts": {
         "native_replay_pending": 59568
       },
@@ -180,7 +180,7 @@
     }
   },
   "policy": "p5_coverage_v1",
-  "registry_sha256": "3d34aba24c4a1567e50989618bf1f8f6980b6e9b0eecd7355beeaa31368f7a8e",
+  "registry_sha256": "07b9df8e0f248cfcf3319120e91c281a6e0145c1816fb83194942919ffcdb975",
   "shards": {
     "benchmark_test.jsonl.gz": {
       "sha256": "226ce1d84adb74c9def3ada6127f966189f75331f41c8e2a93f1519ac9746f4f",

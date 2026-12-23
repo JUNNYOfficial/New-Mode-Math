@@ -74,7 +74,7 @@ gzip -9 -kf data/processed/*.jsonl
 python3 -m src stats && python3 -m src export-hf && python3 -m src split
 ```
 
-> 版本固定：`mathlib4/mathcomp/minif2f/proofnet/setmm/isetmm/mathlib` 用 `commit`（git SHA）；`afp` 用 `release`（`afp-2026-12-12.tar.gz`）；`coq-facts-props-proofs` 用固定 HF SHA；历史 HOL 镜像登记为 `main`，不是固定 SHA，必须另行通过镜像重放证据核对。
+> 版本固定：`mathlib4/mathcomp/minif2f/proofnet/setmm/isetmm/mathlib` 用 `commit`（git SHA）；`afp` 用 `release`（`afp-2026-12-12.tar.gz`）；`coq-facts-props-proofs` 用固定 HF SHA；HOL 镜像原登记为 `main`；现已通过历史归档重放固定为完整 SHA，见下方回执。
 
 ## 许可与合规说明
 
@@ -147,3 +147,18 @@ DynamicDatabase().trace_repository(
 缺失及额外 ID 均为 0；唯一不同字段为 statement（分别 56,536 和 22,415 条），proof/source 等字段均匹配。
 历史 `normalize` 实现曾折叠 statement 的空白。本轮新增历史归档模式的显式归一化回放，
 同时保留原始适配器输出的逐字段比对；必须通过完整记录哈希才视为可复现。
+
+### 第三轮：完整历史归档重放通过
+
+[最终重放回执](data/provenance/hol-source-verified.json)：两个固定镜像使用历史空白折叠规则后，
+95,215 条归档记录的完整 JSON 内容哈希多重集合完全一致，缺失及额外记录均为 0。
+因此注册表 `configs/datasets.json` 已固定为上方的两个镜像 SHA。
+这证明当前固定版本可以重建历史归档，不证明它就是当初下载时的版本，也不证明 HOL 原生编译已完成。
+现代无损清洗仍保留 adapter 输出；仅显式选择 `--identity-policy legacy_hol_archive` 才会折叠历史 HOL statement。
+
+```bash
+python -m src download --dataset hol4 --dataset hol-light
+python -m src clean --dataset hol4 --raw data/raw/hol4/train.parquet --out /tmp/hol4.jsonl --identity-policy legacy_hol_archive
+python -m src clean --dataset hol-light --raw data/raw/hol-light/train.parquet --out /tmp/hol-light.jsonl --identity-policy legacy_hol_archive
+python -m scripts.audit_hol_source
+```

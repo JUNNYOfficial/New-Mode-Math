@@ -34,7 +34,7 @@ def main(argv: list[str] | None = None) -> None:
 
         raw = RAW_ROOT / name / d["raw_path"]
         out = PROCESSED / f"{name}.jsonl"
-        options = {"require_proof": not d.get("no_require_proof", False), "identity_policy": "legacy_v1"}
+        options = {"require_proof": not d.get("no_require_proof", False), "identity_policy": "legacy_hol_archive" if name in ("hol4", "hol-light") else "legacy_v1"}
         stats = pipeline.clean(d, raw, out, options=options)
         if stats["output.records"] > 0:
             for shard in PROCESSED.glob(f"{name}.jsonl.part[0-9][0-9][0-9][0-9].gz"):
