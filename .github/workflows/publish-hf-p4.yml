@@ -1,0 +1,30 @@
+name: Publish P4 to Hugging Face
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-hf-p4.yml'
+permissions:
+  contents: read
+concurrency:
+  group: huggingface-p4-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'JUNNYOfficial/New-Mode-Math'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Audit P4 before release
+        run: python -m src.audit_p4 --splits data/splits --graph data/graph --p4 data/p4
+      - name: Install Hub and dataset loader
+        run: pip install huggingface_hub==0.34.4 datasets==3.6.0
+      - name: Publish and verify remote files
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python -m scripts.publish_hf_p4 --p4 data/p4

@@ -1,0 +1,52 @@
+{
+  "p0": {
+    "all_rows_accounted_for": true,
+    "benchmark_text_overlap_in_train_valid_test": 0,
+    "counts": {
+      "benchmark_test": 430,
+      "benchmark_valid": 428,
+      "quarantine": 48254,
+      "test": 59651,
+      "train": 1075365,
+      "valid": 59774
+    },
+    "cross_train_valid_test_exact_group_overlap": 0,
+    "total": 1243902
+  },
+  "p1": {
+    "detail": "all rows, masks, match IDs, view counts: {'clean': 447147, 'near_dedup': 443446, 'verified': 41717, 'all_formal': 841321} {'training_exact': 113565, 'training_near': 12245, 'evaluation_near': 4474, 'evaluation_exact': 10319} {'valid': 7663, 'test': 7120, 'benchmark_test': 6, 'benchmark_valid': 4}",
+    "status": "passed"
+  },
+  "p2": {
+    "detail": "Audited 1243902 rows, 1339 source groups, 16120 supplemental checks, 3 added verified training rows",
+    "status": "passed"
+  },
+  "p3": {
+    "detail": "P3 audit passed {'records': 65182, 'proof_steps': 86236370, 'assertion_edges': 1924808, 'hypothesis_edges': 506648} {'records': 447147, 'short': 107203, 'near_dedup': 443446, 'verified_p2': 41706, 'closed': 268, 'medium': 223232, 'long': 116712} {'lean_token_identity': 8138, 'metamath_label_and_statement': 11102, 'terminal_identifier_identity': 6777} 268 4446",
+    "status": "passed"
+  },
+  "p4": {
+    "all_ids_accounted": true,
+    "audit": "p4_dependency_and_publication_v1",
+    "cross_partition_exact_token_groups": 0,
+    "dependency_edges_checked": 1126162,
+    "excluded_near_matches": 20,
+    "metamath_rows": 65182,
+    "non_metamath_rows_unchanged": 1178720,
+    "published_counts": {
+      "test": 3259,
+      "train": 58644,
+      "validation": 3259
+    },
+    "source_context": 36,
+    "source_context_checked_against_raw": true,
+    "source_rows_checked": 1243902,
+    "train_or_validation_to_later_partition_edges": 0
+  },
+  "unit_tests": {
+    "passed": 37,
+    "skip_reason": "local PyArrow unavailable",
+    "skipped": 1,
+    "total": 38
+  }
+}

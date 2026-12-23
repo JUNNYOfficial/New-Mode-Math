@@ -10,6 +10,8 @@ on:
       - 'data/provenance/**'
       - 'data/verification/**'
       - 'data/hf-quality/**'
+      - 'data/p4/**'
+      - 'data/p4-candidates/**'
       - 'data/graph/**'
       - 'data/curriculum/**'
       - 'data/hf-p3/**'
@@ -25,6 +27,8 @@ on:
       - 'data/provenance/**'
       - 'data/verification/**'
       - 'data/hf-quality/**'
+      - 'data/p4/**'
+      - 'data/p4-candidates/**'
       - 'data/graph/**'
       - 'data/curriculum/**'
       - 'data/hf-p3/**'
@@ -59,3 +63,5 @@ jobs:
           python -m src.audit_p3 --splits data/splits --quality data/quality \
             --verification data/verification --graph data/graph --course data/curriculum \
             --hf data/hf-p3 --extra data/verification/p2
+      - name: Check P4 dependency-aware split
+        run: python -m src.audit_p4 --splits data/splits --graph data/graph --p4 data/p4
