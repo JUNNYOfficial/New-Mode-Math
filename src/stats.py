@@ -5,33 +5,14 @@ Run: python3 -m src.stats
 
 from __future__ import annotations
 
-import gzip
 import json
 import statistics
 from pathlib import Path
 
+from .processed import collect, iter_lines
+
 PROCESSED = Path("data/processed")
 OUT = Path("data/stats.json")
-
-
-def _iter(path: Path):
-    opener = gzip.open if path.name.endswith(".gz") else open
-    with opener(path, "rt", encoding="utf-8") as f:
-        for line in f:
-            line = line.strip()
-            if line:
-                yield json.loads(line)
-
-
-def _collect(processed: Path) -> dict[str, Path]:
-    sources: dict[str, Path] = {}
-    for p in sorted(processed.glob("*.jsonl*")):
-        if not (p.suffix == ".jsonl" or p.name.endswith(".jsonl.gz")):
-            continue
-        name = p.name[:-len(".jsonl.gz")] if p.name.endswith(".jsonl.gz") else p.stem
-        if name not in sources or p.suffix == ".jsonl":
-            sources[name] = p
-    return sources
 
 
 def _median(values: list[int]) -> float:
@@ -42,7 +23,7 @@ def main(argv: list[str] | None = None) -> None:
     datasets: dict[str, dict] = {}
     total = 0
 
-    for name, path in sorted(_collect(PROCESSED).items()):
+    for name, paths in sorted(collect(PROCESSED).items()):
         fields: dict[str, int] = {}
         licenses: dict[str, int] = {}
         records = 0
@@ -51,7 +32,8 @@ def main(argv: list[str] | None = None) -> None:
         steps: list[int] = []
         prover = dataset = None
 
-        for r in _iter(path):
+        for line in iter_lines(paths):
+            r = json.loads(line)
             records += 1
             prover = prover or r.get("prover")
             dataset = dataset or r.get("dataset")

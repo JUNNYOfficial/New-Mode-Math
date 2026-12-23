@@ -14,11 +14,11 @@ Lean / Coq / Isabelle / Metamath / HOL 的、可复现的**清洗后训练语料
 
 清洗后的数据以 gzip 压缩的 JSONL 形式放在 `data/processed/*.jsonl.gz`（原始 `.jsonl` 未纳入版本库，可用管线一键复现）。**每条记录都带 `license` 字段**标明其来源许可证；各数据集的具体来源、许可证与清洗方式详见 [SOURCES.md](SOURCES.md)。
 
-HuggingFace `datasets` 兼容的 parquet 导出：运行 `python3 -m src.export_hf` 生成 `data/hf/*.parquet`（含合并的 `all.parquet` 与 `dataset_info.json`），随后可 `load_dataset("parquet", data_files="data/hf/*.parquet")` 加载。
+HuggingFace `datasets` 兼容的 parquet 导出：运行 `python3 -m src.export_hf` 生成 `data/hf/*.parquet`（含合并的 `all.parquet` 与 `dataset_info.json`），随后可 `load_dataset("parquet", data_files="data/hf/all.parquet", split="train")` 加载全量数据。不要用通配符同时加载合并文件和各来源文件，否则记录会重复。
 
 各数据集的记录数、领域分布、许可证分布、证明长度统计见 `data/stats.json`（运行 `python3 -m src.stats` 重新生成）。
 
-训练/验证/测试切分：`python3 -m src split` 按 id 哈希做 90/5/5 切分，生成 `data/splits/{train,valid,test}.jsonl.gz`（确定性，可复现）。清洗时可用 `--drop-trivial` 剔除 `by simp`/`reflexivity`/`blast` 等单一步骤的平凡证明。
+训练/验证/测试切分：`python3 -m src split` 按证明器和合并空白后的定理语句分组，按组哈希做约 90/5/5 切分（跨来源、跨证明保持同组，升级后请重新生成三份切分），生成 `data/splits/{train,valid,test}.jsonl.gz`（确定性，可复现）。清洗时可用 `--drop-trivial` 剔除 `by simp`/`reflexivity`/`blast` 等单一步骤的平凡证明。
 
 > 注意：本仓库**代码**遵循仓库根目录 `LICENSE`（GPL-2.0）；`data/processed/` 下的**数据**分别遵循其上游许可证（Apache-2.0 / MIT / CC0-1.0），二者相互独立。
 
@@ -90,6 +90,8 @@ python -m src validate-file --file data/processed/minif2f.jsonl
 - `--min-statement-len N`、`--allowed-provers lean4,coq`、`--ascii-only`
 - `--dedup-key prover,statement,proof`：精确去重键（默认 `prover,statement,proof`）
 - `--on-error warn|drop|raise`：校验失败的处理方式
+
+使用 `--shard-lines` 时请将输出路径设为 `名称.jsonl`，在空目录中生成从 `.part0000` 开始的连续分片。统计、切分与导出会按来源合并读取。请勿混放同名整文件与分片，重新生成时请使用新目录以免残留旧分片。
 
 ## 运行测试
 

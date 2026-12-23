@@ -7,16 +7,17 @@ To keep a single uniform schema across all sources, the nested `source`
 (struct) and `imports` (list) fields are stored as JSON strings. Load with:
 
     from datasets import load_dataset
-    ds = load_dataset("parquet", data_files="data/hf/*.parquet")
+    ds = load_dataset("parquet", data_files="data/hf/all.parquet", split="train")
 
 Requires pyarrow.
 """
 
 from __future__ import annotations
 
-import gzip
 import json
 from pathlib import Path
+
+from .processed import collect, iter_lines
 
 import pyarrow as pa
 import pyarrow.parquet as pq
@@ -62,15 +63,6 @@ def _normalize_table(table: pa.Table) -> pa.Table:
     return pa.Table.from_arrays(arrays, names=names)
 
 
-def _iter_records(path: Path):
-    opener = gzip.open if path.name.endswith(".jsonl.gz") else open
-    with opener(path, "rt", encoding="utf-8") as f:
-        for line in f:
-            line = line.strip()
-            if line:
-                yield json.loads(line)
-
-
 def _normalize(record: dict) -> dict:
     record = dict(record)
     if isinstance(record.get("source"), (dict, list)):
@@ -80,24 +72,12 @@ def _normalize(record: dict) -> dict:
     return record
 
 
-def _collect(processed: Path) -> dict[str, Path]:
-    """Return {base_name: path}, preferring uncompressed .jsonl over .jsonl.gz."""
-    sources: dict[str, Path] = {}
-    for path in sorted(processed.glob("*.jsonl*")):
-        if not (path.suffix == ".jsonl" or path.name.endswith(".jsonl.gz")):
-            continue
-        name = path.name[:-len(".jsonl.gz")] if path.name.endswith(".jsonl.gz") else path.stem
-        if name not in sources or path.suffix == ".jsonl":
-            sources[name] = path
-    return sources
-
-
 def export(processed: Path = PROCESSED_DIR, out: Path = HF_DIR) -> dict[str, int]:
     out.mkdir(parents=True, exist_ok=True)
     tables: dict[str, pa.Table] = {}
 
-    for name, path in sorted(_collect(processed).items()):
-        records = [_normalize(r) for r in _iter_records(path)]
+    for name, paths in sorted(collect(processed).items()):
+        records = [_normalize(json.loads(line)) for line in iter_lines(paths)]
         table = _normalize_table(pa.Table.from_pylist(records))
         pq.write_table(table, str(out / f"{name}.parquet"))
         tables[name] = table
