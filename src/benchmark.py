@@ -80,6 +80,8 @@ def benchmark_index(sources: dict[str, list[Path]]) -> tuple[set, set, dict]:
 def route(row: dict, index: tuple[set, set, dict]) -> tuple[str | None, str | None]:
     exact, normalized, manifest = index
     source = row.get("source") or {}
+    if isinstance(source, dict) and source.get("trace_pilot"):
+        return "quarantine", "native_trace_pilot"
     if isinstance(source, dict) and source.get("benchmark_split"):
         return "quarantine", "external_benchmark_trace"
     if row.get("dataset") in BENCHMARKS:

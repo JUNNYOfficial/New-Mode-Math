@@ -1,0 +1,74 @@
+name: Native Mathlib4 trace pilot
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/native-lean-trace.yml'
+      - 'scripts/lean_native/**'
+      - 'src/native_lean_trace.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: native-lean-trace
+  cancel-in-progress: false
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      MATHLIB_COMMIT: e6a7f414813163f9588500eb7eb4fa0bce139429
+    steps:
+      - name: Checkout extraction code only
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            schema
+            scripts/lean_native
+            tests
+      - name: Checkout fixed Mathlib4
+        uses: actions/checkout@v4
+        with:
+          repository: leanprover-community/mathlib4
+          ref: e6a7f414813163f9588500eb7eb4fa0bce139429
+          path: _mathlib
+          persist-credentials: false
+      - name: Install project Lean toolchain
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: _mathlib
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - name: Assert pinned project version
+        working-directory: _mathlib
+        run: |
+          test "$(git rev-parse HEAD)" = "$MATHLIB_COMMIT"
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v4.37.0"
+          lean --version
+      - name: Compile and exercise the extractor under Lean 4.37
+        working-directory: _mathlib
+        run: |
+          lean --run "$GITHUB_WORKSPACE/scripts/lean_native/Extract.lean" \
+            "$GITHUB_WORKSPACE/scripts/lean_native/Smoke.lean" Smoke "$RUNNER_TEMP/core-events.jsonl"
+          test -s "$RUNNER_TEMP/core-events.jsonl"
+      - name: Fetch cache for the selected module only
+        working-directory: _mathlib
+        run: lake exe cache get Mathlib/Data/Nat/Basic.lean
+      - name: Native elaboration trace for one Mathlib module
+        run: |
+          python3 -m src.native_lean_trace --project _mathlib \
+            --file Mathlib/Data/Nat/Basic.lean --module Mathlib.Data.Nat.Basic \
+            --commit "$MATHLIB_COMMIT" --out "$RUNNER_TEMP/mathlib-native-pilot"
+      - name: Upload bounded audit artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mathlib4-native-trace-pilot
+          path: ${{ runner.temp }}/mathlib-native-pilot
+          if-no-files-found: error
+          retention-days: 30

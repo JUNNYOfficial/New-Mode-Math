@@ -321,6 +321,30 @@ python -m src clean --registry configs/lean-trace-datasets.json --dataset leando
   --out /tmp/leandojo-audit/leandojo-lean4.jsonl --on-error raise
 ```
 
+### 固定 Mathlib4 原生 trace 试点（P0）
+
+历史 Mathlib4 归档对应上游 commit `e6a7f414813163f9588500eb7eb4fa0bce139429`，
+其 `lean-toolchain` 为 `leanprover/lean4:v4.37.0`。
+新 [原生提取器](scripts/lean_native/Extract.lean) 从 Lean elaborator InfoTree
+读取真实 tactic 前后状态、源文件 UTF-8 字节范围与已解析的常量引用；
+保留所有嵌套事件及语法类别，投影数组只收集已知 Lean tactic parser 节点，
+不是完整执行时序/完整依赖集合。没有把常量引用伪装成完整定理依赖，也不按行拆 proof。
+
+[试点工作流](.github/workflows/native-lean-trace.yml) 固定上游提交、工具链和 Lake manifest，
+只取 `Mathlib/Data/Nat/Basic.lean` 所需缓存，原生 elaboration 成功后生成
+独立的 `events.jsonl`、`records.jsonl` 和 `receipt.json`，包含校验哈希及上游许可文本。
+本地 Core 4.12 smoke 已验证；Mathlib4 4.37 的全量提取与许可证复核尚未完成。
+试点的 statement 是已 elaborated 的类型而非旧 archive 原文；proof 为 null，
+原生事件在 proof_steps 中。它不能证明历史 archive 的具体证明脚本全部可重放。
+试点只作审计；不得混入训练集或自动发布 HF，P0 会隔离此类记录。
+
+```bash
+# 已有对应 commit 的干净 Mathlib4 checkout，且目标文件依赖缓存已安装
+python -m src.native_lean_trace --project /path/to/mathlib4 \
+  --file Mathlib/Data/Nat/Basic.lean --module Mathlib.Data.Nat.Basic \
+  --commit e6a7f414813163f9588500eb7eb4fa0bce139429 --out /tmp/mathlib-native-pilot
+```
+
 ## 用法
 
 核心 JSONL 清洗与部分审计只用 Python 标准库；Parquet 导入/导出需要 PyArrow（或 Node 导出工具），P1 相似度扫描需要 C++17，原生证明验证需要相应证明器及工程上下文。
