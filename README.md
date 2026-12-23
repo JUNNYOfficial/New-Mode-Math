@@ -126,6 +126,59 @@ python3 -m src.audit_p2 --splits data/splits --quality data/quality --provenance
 
 复现补充验证需安装 Lean 4.12 core（`python3 -m scripts.verify_lean_p2 --splits data/splits --prior data/verification/lean-core.jsonl.gz --out data/verification-p2-local --lean lean`）。它不下载或执行外部项目代码。完整 Mathlib、Coq、Isabelle、HOL、Mizar 原生环境与原始固定源码仍需配置后才能真正全量编译。
 
+### P3：定理依赖、形式步骤与课程学习
+
+[依赖图](data/graph/summary.json) 基于两个固定版本的 Metamath 数据库及已有原生验证记录。数据库内标签按声明顺序编号；每条 theorem→assertion 引用边记录出现次数，也记录假设引用、最大栈深和依赖深度。构建时对 86,236,370 个已展开证明标签进行栈元数和前向引用检查，原生验证证据仍来自 P0/P2。
+
+| 项目 | 数量 |
+|---|---:|
+| 数据库标签节点（含公理、假设） | 153,832 |
+| 已验证定理节点 | 65,182 |
+| 定理→断言引用边（每条证明内唯一标签） | 1,924,808 |
+| 定理→假设引用边（每条证明内唯一标签） | 506,648 |
+| P0 Metamath 训练记录 | 58,635 |
+| 直接引用 P0 评测定理的训练记录 | 30,540 |
+| 直接或传递引用 P0 评测定理的训练记录 | 58,064 |
+| 祖先包含未入档定理的训练记录 | 49,776 |
+| 严格依赖视图（P1 verified train，无上述引用或不完整祖先） | 268 |
+
+依赖风险计数可能重叠。原库中有 36 个未入档的定理，导致部分祖先不完整；这不意味着原证明无效。随机定理切分存在库依赖交叉，是否构成评测泄漏取决于任务是否允许预先访问完整库。严格视图仅保证已记录的 P0 分区依赖隔离，不保证语义隔离，也不是对全部 P1 筛选条件的传递闭包。**完整依赖图包含评测和非训练节点，不应直接作为训练集。**
+
+[HF-ready P3 数据包](data/hf-p3/README.md) 包含两种配置：268 条 theorem–proof–steps 记录，以及 4,446 条独立形式过渡记录；两个配置来源相同，勿重复计算为独立样本。中间表达式由原有标签证明的代入及栈重放得到，最终表达式与定理语句核对一致，不是生成的自然语言推理。原生验证负责额外的 disjoint-variable 约束。
+
+```python
+from datasets import load_dataset
+proofs = load_dataset("json", data_files="data/hf-p3/proof-steps.jsonl.gz", split="train")
+transitions = load_dataset("json", data_files="data/hf-p3/transitions.jsonl.gz", split="train")
+```
+
+[课程索引及对齐候选](data/curriculum/summary.json) 仅基于 P0 train：447,147 条 P1 clean 记录按证明器内部的证明字符数与近似步骤数分位数（p25/p75）分级；取两项中较高的长度级别。
+
+| 长度级别（非数学难度） | 记录数 |
+|---|---:|
+| short | 107,203 |
+| medium | 223,232 |
+| long | 116,712 |
+
+支持按证明器、现有领域标签和级别选取，或同时要求 near_dedup、verified、closed。course 中 verified_p2 与 P1 clean 交集为 41,706 条，near_dedup 为 443,446 条。另有 26,017 对**待审对齐候选**：Lean 3/4 token 一致 8,138 对，set.mm/iset.mm 标签与语句一致 11,102 对，跨不同正式证明器末级名称相同 6,777 对。没有发现符合条件的跨 prover 完全一致自然语言配对。末级名称是弱候选信号，两种 Metamath 逻辑体系也不自动等价；所有候选标为 unverified，不直接作为语义等价训练标签。
+
+```bash
+python3 -m src.curriculum export --splits data/splits --course data/curriculum --tier short --near-dedup --out data/course-short
+python3 -m src.curriculum export --splits data/splits --course data/curriculum --closed --out data/course-closed
+python3 -m src.audit_p3 --splits data/splits --quality data/quality --verification data/verification --graph data/graph --course data/curriculum --hf data/hf-p3 --extra data/verification/p2
+```
+
+复现依赖图需取 [验证报告](data/verification/summary.json) 所记固定版本原始 set.mm/iset.mm，命令（不要用更新版源码替代）：
+
+```bash
+python3 -m src.metamath_graph --splits data/splits --quality data/quality --verification data/verification --setmm /path/to/set.mm --isetmm /path/to/iset.mm --out data/graph-local
+python3 -m src.metamath_steps --splits data/splits --graph data/graph-local --out data/steps-local
+python3 -m src.hf_p3 --steps data/steps-local --out data/hf-p3-local
+python3 -m src.curriculum build --splits data/splits --quality data/quality --graph data/graph-local --extra data/verification/p2 --out data/curriculum-local
+```
+
+P3 不重写 P0 分区、P1 索引或 P2 原生验证结果。HF 数据包为 GitHub 上可直接加载、可复制到 Hub 的版本化 JSONL，尚未上传外部 Hugging Face Hub。
+
 ## 目录结构
 
 ```

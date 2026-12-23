@@ -1,0 +1,90 @@
+{
+  "datasets": {
+    "isetmm": {
+      "counts": {
+        "assertion_edges": 385219,
+        "closed_train": 213,
+        "hypothesis_edges": 97474,
+        "max_dependency_depth": 79,
+        "max_stack": 210,
+        "p1_verified_train": 13447,
+        "proof_steps": 10618164,
+        "records": 16595,
+        "train": 14958,
+        "train_direct_heldout": 6756,
+        "train_incomplete_ancestry": 9582,
+        "train_transitive_heldout": 14627
+      },
+      "graph_sha256": "5a36aa66f514c9d57e362fbb3983bf3eafb294c6bbf3cdeb1904fc05d1a9f6e4",
+      "node_kinds": {
+        "$a": 927,
+        "$e": 14144,
+        "$f": 101,
+        "$p": 16600
+      },
+      "nodes": 31772,
+      "nodes_sha256": "1db899cf48b3abd109c02baccba7feda27fb3d4d0e6d516ff3d670bc7014dacf",
+      "source_blob_sha": "fceeb211a75edb48ff06f99142199c95d1416d48",
+      "untracked_source_theorems": 5,
+      "verification_sha256": "36d8ff1c843d9b047db2f456d360d9c966c38d8d0383f69b4154859268e888ef"
+    },
+    "setmm": {
+      "counts": {
+        "assertion_edges": 1539589,
+        "closed_train": 55,
+        "hypothesis_edges": 409174,
+        "max_dependency_depth": 55,
+        "max_stack": 512,
+        "p1_verified_train": 28231,
+        "proof_steps": 75618206,
+        "records": 48587,
+        "train": 43677,
+        "train_direct_heldout": 23784,
+        "train_incomplete_ancestry": 40194,
+        "train_transitive_heldout": 43437
+      },
+      "graph_sha256": "d66cd66fe1e51a52179d4364d771270697eba47d001afa6e14173655cd160aa1",
+      "node_kinds": {
+        "$a": 3090,
+        "$e": 69984,
+        "$f": 368,
+        "$p": 48618
+      },
+      "nodes": 122060,
+      "nodes_sha256": "847942242f5187d268542db894fc0666cee7221f90327130c8abcee572a7c507",
+      "source_blob_sha": "d4bf8b77920d4e9fce09ef3d618317fb0361cf29",
+      "untracked_source_theorems": 31,
+      "verification_sha256": "9063a10acbfbfdc3e5abce9a9d49ad85a21e85139d2a68e29ef9aa621d7adb09"
+    }
+  },
+  "note": "Graph archive includes holdout; every numeric label ID is local to its database. Edges count unique labels per proof, not full semantic entailment. Source theorem absent from archive makes ancestry incomplete. closed_train is P1 verified train without detected direct/transitive reference to held-out recorded theorem or incomplete ancestry. Stack arity checked; native verification is original P2 evidence.",
+  "policy": "native_verified_metamath_graph_v1",
+  "quality_sha256": "5043f914c31d85e699d0c8abc612c37676ce363e5c8f985bc92fd4f8e4f31f9d",
+  "split_sha256": {
+    "benchmark_test.jsonl.gz": "226ce1d84adb74c9def3ada6127f966189f75331f41c8e2a93f1519ac9746f4f",
+    "benchmark_valid.jsonl.gz": "58a403145bc5afb0136b331a777c564a8d32512b3341e7d1326322cab6a89c07",
+    "quarantine-000.jsonl.gz": "fce992f7a9bf245843ec7ca78eac2ad1c909aa1fb5f88a6d4d26530b9add8671",
+    "quarantine-001.jsonl.gz": "552832ab81da3278ff63dc724b16d10c377309da9371360701d52337c1896caf",
+    "quarantine-002.jsonl.gz": "924c1cb35faa4ac9036c108ac192375ff3c0358ffe3ff9d3697479a235212e76",
+    "test.jsonl.gz": "5242749cfe5133c117ebf2a6e8e429e7aa25f7864c58e29f368c481593f6ca9f",
+    "train-000.jsonl.gz": "640ea038dd02c54c9e5a84acbaf58d0399b6e41cc94ddec5e0395d0ba106aab6",
+    "train-001.jsonl.gz": "c2de92675c0af0461ed13459bda77ac3c21fa6b0a27559a7358d2b53ac62e93f",
+    "train-002.jsonl.gz": "aae6cbbbac78ebe40df62853466a2a5bfd4aede8c091d8417be26bb171ef5335",
+    "train-003.jsonl.gz": "f5f9dd6f3909f96ef6e1310199927b5fb9dabac72fd0916619cbddbd1fe2c50a",
+    "train-004.jsonl.gz": "9b4460476cb72de23485ed4c6b8a01b9f7bba599adf88728a84e8c5ffa20dedf",
+    "train-005.jsonl.gz": "0d4274bc0219ca4d12d38af4b873e1f5f65465f6854ad6e40b3990faa776d8d9",
+    "train-006.jsonl.gz": "d6a3f80350e4dea67cab84c0ef7c7edeeb0b7759a8bac64eda5ce9f901f7a574",
+    "train-007.jsonl.gz": "456f873c1b6caa686b693cc4012ef57f53f58285c86979c634c648256dce5b90",
+    "train-008.jsonl.gz": "f1f4072d6a14109b1a34303ef5949ed419b46a620c2d8a5f759c4c820bebc99a",
+    "train-009.jsonl.gz": "42278d8effc355ac634190ebca481b2e8624611f4f5de1d02ad0bc0fef0adebe",
+    "train-010.jsonl.gz": "98c04f2ee8e8a579fa5a8dde3be4ab0cff3a82e062988a92e0d814e5e3374101",
+    "train-011.jsonl.gz": "5abe7e56856c678e021119c68a3eac4905de1a8b95f2d48de714dcb54f39cea9",
+    "train-012.jsonl.gz": "333ce65d818183cb5892a20287a17c38094e0925627b30a9bb3656e3ac8c9fd6",
+    "train-013.jsonl.gz": "8665744b947ae01835c4df9d1cdf39671362b7b0cd9c08d49cdb3caa271a8d27",
+    "train-014.jsonl.gz": "84fc370d48f08410e57988ef8250235e7b6208fc4e75deedaedafc57bc974ab2",
+    "train-015.jsonl.gz": "463036b80b283e1570c492e1f80cc66dda3a831f7082974b6e528a709b577e72",
+    "train-016.jsonl.gz": "e061b087c262edba6a86b594f6c0fd762e8f5c620174ed9d5e53f6e039014adc",
+    "train-017.jsonl.gz": "fbf8d48fac4b054e2370c35a7de63af0dab8f5e6ea6f5341d0bda58b8689cbce",
+    "valid.jsonl.gz": "2afd5a4eeb4f5cdfe60602c7e70a0c22c667e8cd93f3506a0ef0b5780d856604"
+  }
+}

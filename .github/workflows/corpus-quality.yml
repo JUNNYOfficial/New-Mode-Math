@@ -10,6 +10,9 @@ on:
       - 'data/provenance/**'
       - 'data/verification/**'
       - 'data/hf-quality/**'
+      - 'data/graph/**'
+      - 'data/curriculum/**'
+      - 'data/hf-p3/**'
       - 'data/splits/**'
       - '.github/workflows/corpus-quality.yml'
   pull_request:
@@ -22,6 +25,9 @@ on:
       - 'data/provenance/**'
       - 'data/verification/**'
       - 'data/hf-quality/**'
+      - 'data/graph/**'
+      - 'data/curriculum/**'
+      - 'data/hf-p3/**'
       - 'data/splits/**'
       - '.github/workflows/corpus-quality.yml'
   workflow_dispatch:
@@ -48,3 +54,8 @@ jobs:
             --provenance data/provenance --evidence configs/provenance_evidence.json \
             --verification data/verification/p2 --prior data/verification/lean-core.jsonl.gz \
             --parquet data/hf-quality/verified_p2
+      - name: Check P3 graph, alignment, curriculum and proof transitions
+        run: |
+          python -m src.audit_p3 --splits data/splits --quality data/quality \
+            --verification data/verification --graph data/graph --course data/curriculum \
+            --hf data/hf-p3 --extra data/verification/p2

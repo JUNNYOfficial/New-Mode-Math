@@ -1,0 +1,565 @@
+{
+  "alignment_bucket_cap": 12,
+  "alignment_counts": {
+    "lean_token_identity": 8138,
+    "metamath_label_and_statement": 11102,
+    "terminal_identifier_identity": 6777
+  },
+  "alignment_sha256": "df788788bf9d9fa835dfe30da5d86969c88daac37400b3a18e2ce241d29d61d1",
+  "by_field": {
+    "algebra": {
+      "closed": 0,
+      "long": 16273,
+      "medium": 33676,
+      "near_dedup": 71458,
+      "records": 71904,
+      "short": 21955,
+      "verified_p2": 0
+    },
+    "algebraic_geometry": {
+      "closed": 0,
+      "long": 853,
+      "medium": 1196,
+      "near_dedup": 2370,
+      "records": 2410,
+      "short": 361,
+      "verified_p2": 0
+    },
+    "algebraic_topology": {
+      "closed": 0,
+      "long": 410,
+      "medium": 598,
+      "near_dedup": 1333,
+      "records": 1346,
+      "short": 338,
+      "verified_p2": 0
+    },
+    "algorithms": {
+      "closed": 0,
+      "long": 2072,
+      "medium": 3295,
+      "near_dedup": 6376,
+      "records": 6388,
+      "short": 1021,
+      "verified_p2": 0
+    },
+    "analysis": {
+      "closed": 2,
+      "long": 19258,
+      "medium": 32628,
+      "near_dedup": 62620,
+      "records": 63432,
+      "short": 11546,
+      "verified_p2": 4047
+    },
+    "basic": {
+      "closed": 0,
+      "long": 127,
+      "medium": 728,
+      "near_dedup": 1338,
+      "records": 1342,
+      "short": 487,
+      "verified_p2": 0
+    },
+    "category_theory": {
+      "closed": 0,
+      "long": 2612,
+      "medium": 4753,
+      "near_dedup": 9703,
+      "records": 9870,
+      "short": 2505,
+      "verified_p2": 0
+    },
+    "combinatorics": {
+      "closed": 0,
+      "long": 3887,
+      "medium": 7183,
+      "near_dedup": 14121,
+      "records": 14188,
+      "short": 3118,
+      "verified_p2": 0
+    },
+    "condensed": {
+      "closed": 0,
+      "long": 19,
+      "medium": 8,
+      "near_dedup": 35,
+      "records": 36,
+      "short": 9,
+      "verified_p2": 0
+    },
+    "control_theory": {
+      "closed": 0,
+      "long": 38,
+      "medium": 108,
+      "near_dedup": 208,
+      "records": 208,
+      "short": 62,
+      "verified_p2": 0
+    },
+    "data": {
+      "closed": 0,
+      "long": 4237,
+      "medium": 11317,
+      "near_dedup": 22119,
+      "records": 22219,
+      "short": 6665,
+      "verified_p2": 27
+    },
+    "dynamics": {
+      "closed": 0,
+      "long": 232,
+      "medium": 496,
+      "near_dedup": 831,
+      "records": 839,
+      "short": 111,
+      "verified_p2": 0
+    },
+    "floating_point": {
+      "closed": 0,
+      "long": 1454,
+      "medium": 1339,
+      "near_dedup": 3081,
+      "records": 3090,
+      "short": 297,
+      "verified_p2": 0
+    },
+    "geometry": {
+      "closed": 0,
+      "long": 6523,
+      "medium": 8536,
+      "near_dedup": 17937,
+      "records": 18033,
+      "short": 2974,
+      "verified_p2": 20
+    },
+    "information_theory": {
+      "closed": 0,
+      "long": 855,
+      "medium": 1320,
+      "near_dedup": 2888,
+      "records": 2893,
+      "short": 718,
+      "verified_p2": 0
+    },
+    "linear_algebra": {
+      "closed": 0,
+      "long": 2631,
+      "medium": 4719,
+      "near_dedup": 9262,
+      "records": 9330,
+      "short": 1980,
+      "verified_p2": 0
+    },
+    "logic": {
+      "closed": 0,
+      "long": 12634,
+      "medium": 25934,
+      "near_dedup": 51637,
+      "records": 51942,
+      "short": 13374,
+      "verified_p2": 0
+    },
+    "measure_theory": {
+      "closed": 0,
+      "long": 4278,
+      "medium": 5634,
+      "near_dedup": 10990,
+      "records": 11219,
+      "short": 1307,
+      "verified_p2": 0
+    },
+    "meta": {
+      "closed": 0,
+      "long": 328,
+      "medium": 680,
+      "near_dedup": 1395,
+      "records": 1403,
+      "short": 395,
+      "verified_p2": 1
+    },
+    "number_theory": {
+      "closed": 0,
+      "long": 5013,
+      "medium": 10161,
+      "near_dedup": 17155,
+      "records": 17228,
+      "short": 2054,
+      "verified_p2": 3812
+    },
+    "order_theory": {
+      "closed": 0,
+      "long": 1534,
+      "medium": 6133,
+      "near_dedup": 11853,
+      "records": 11923,
+      "short": 4256,
+      "verified_p2": 0
+    },
+    "other": {
+      "closed": 8,
+      "long": 8654,
+      "medium": 17998,
+      "near_dedup": 36975,
+      "records": 37254,
+      "short": 10602,
+      "verified_p2": 2564
+    },
+    "predicate_logic": {
+      "closed": 32,
+      "long": 39,
+      "medium": 466,
+      "near_dedup": 1126,
+      "records": 1138,
+      "short": 633,
+      "verified_p2": 1138
+    },
+    "probability": {
+      "closed": 0,
+      "long": 4286,
+      "medium": 4681,
+      "near_dedup": 10267,
+      "records": 10402,
+      "short": 1435,
+      "verified_p2": 0
+    },
+    "programming_languages": {
+      "closed": 0,
+      "long": 1274,
+      "medium": 2718,
+      "near_dedup": 5527,
+      "records": 5551,
+      "short": 1559,
+      "verified_p2": 0
+    },
+    "propositional_logic": {
+      "closed": 199,
+      "long": 1366,
+      "medium": 2990,
+      "near_dedup": 7225,
+      "records": 7296,
+      "short": 2940,
+      "verified_p2": 7296
+    },
+    "set_theory": {
+      "closed": 27,
+      "long": 7786,
+      "medium": 16514,
+      "near_dedup": 29818,
+      "records": 30163,
+      "short": 5863,
+      "verified_p2": 22801
+    },
+    "test_suite": {
+      "closed": 0,
+      "long": 3,
+      "near_dedup": 30,
+      "records": 30,
+      "short": 27,
+      "verified_p2": 0
+    },
+    "topology": {
+      "closed": 0,
+      "long": 5419,
+      "medium": 10759,
+      "near_dedup": 19902,
+      "records": 20128,
+      "short": 3950,
+      "verified_p2": 0
+    },
+    "verification": {
+      "closed": 0,
+      "long": 2617,
+      "medium": 6664,
+      "near_dedup": 13866,
+      "records": 13942,
+      "short": 4661,
+      "verified_p2": 0
+    }
+  },
+  "by_prover": {
+    "coq": {
+      "closed": 0,
+      "long": 35152,
+      "medium": 68330,
+      "near_dedup": 138245,
+      "records": 138792,
+      "short": 35310,
+      "verified_p2": 0
+    },
+    "hol-light": {
+      "closed": 0,
+      "long": 8293,
+      "medium": 15507,
+      "near_dedup": 31142,
+      "records": 31567,
+      "short": 7767,
+      "verified_p2": 0
+    },
+    "hol4": {
+      "closed": 0,
+      "long": 14073,
+      "medium": 26263,
+      "near_dedup": 52748,
+      "records": 53117,
+      "short": 12781,
+      "verified_p2": 0
+    },
+    "lean3": {
+      "closed": 0,
+      "long": 12780,
+      "medium": 23000,
+      "near_dedup": 47327,
+      "records": 47804,
+      "short": 12024,
+      "verified_p2": 0
+    },
+    "lean4": {
+      "closed": 0,
+      "long": 35816,
+      "medium": 69186,
+      "near_dedup": 132830,
+      "records": 134189,
+      "short": 29187,
+      "verified_p2": 28
+    },
+    "metamath": {
+      "closed": 268,
+      "long": 10598,
+      "medium": 20946,
+      "near_dedup": 41154,
+      "records": 41678,
+      "short": 10134,
+      "verified_p2": 41678
+    }
+  },
+  "counts": {
+    "closed": 268,
+    "long": 116712,
+    "medium": 223232,
+    "near_dedup": 443446,
+    "records": 447147,
+    "short": 107203,
+    "verified_p2": 41706
+  },
+  "extra_verification_sha256": "e6ea99727dbc685d73f557bb54cbae7439d72591a550e8c66c39e31270c73333",
+  "graph_sha256": "85f2f57db8bce0fc0bee21f6f93e9e1135a6c49d8bbe9dd5fdaef259e5a7e806",
+  "index_bytes": 1075365,
+  "index_sha256": "c7efb55bb05d54f00e6e94cc044e2124ae79588beb79440fada267ec9e21719c",
+  "note": "Courses cover P1 clean train only. Tiers max of within-prover proof character and step-length percentile buckets (p25,p75); not mathematical difficulty. Verified_p2 is the intersection with clean; closed is the strict Metamath dependency view. Alignment candidates train-only, not semantic equivalents or approved pairs.",
+  "oversized_alignment_groups": {
+    "lean_token_identity": 5,
+    "natural_language_identity": 8,
+    "terminal_identifier_identity": 274
+  },
+  "policy": "train_only_curriculum_v1",
+  "quality_sha256": "5043f914c31d85e699d0c8abc612c37676ce363e5c8f985bc92fd4f8e4f31f9d",
+  "sources": {
+    "train-000.jsonl.gz": {
+      "count": 100000,
+      "mask_sha256": "f4f56b4989ae48e5185763cf3b4cb1c652cd4d59909de011d488e66228f15bf6",
+      "offset": 0,
+      "source_sha256": "640ea038dd02c54c9e5a84acbaf58d0399b6e41cc94ddec5e0395d0ba106aab6"
+    },
+    "train-001.jsonl.gz": {
+      "count": 100000,
+      "mask_sha256": "23a764d2c5f263a1f8671ce1462438c749769271b33281f7b3bd44f13c7a0b2d",
+      "offset": 100000,
+      "source_sha256": "c2de92675c0af0461ed13459bda77ac3c21fa6b0a27559a7358d2b53ac62e93f"
+    },
+    "train-002.jsonl.gz": {
+      "count": 100000,
+      "mask_sha256": "6ad817bc95a67e60e4d00e712c8be4a27f93d418e5abe0e1f337c32c34400887",
+      "offset": 200000,
+      "source_sha256": "aae6cbbbac78ebe40df62853466a2a5bfd4aede8c091d8417be26bb171ef5335"
+    },
+    "train-003.jsonl.gz": {
+      "count": 100000,
+      "mask_sha256": "6dcca31678b4f951ce359c6e43dd3dbd58ef8e66dcea0294ae3b4de5231b7a48",
+      "offset": 300000,
+      "source_sha256": "f5f9dd6f3909f96ef6e1310199927b5fb9dabac72fd0916619cbddbd1fe2c50a"
+    },
+    "train-004.jsonl.gz": {
+      "count": 50000,
+      "mask_sha256": "0296a72154f68984da8430ad6278ab8b15e42e9d521db937dac6b65219ec4b2e",
+      "offset": 400000,
+      "source_sha256": "9b4460476cb72de23485ed4c6b8a01b9f7bba599adf88728a84e8c5ffa20dedf"
+    },
+    "train-005.jsonl.gz": {
+      "count": 50000,
+      "mask_sha256": "e573de6de4e419b0216a71d1174933385f0350945c54b36ab19c0171c42d3dd8",
+      "offset": 450000,
+      "source_sha256": "0d4274bc0219ca4d12d38af4b873e1f5f65465f6854ad6e40b3990faa776d8d9"
+    },
+    "train-006.jsonl.gz": {
+      "count": 49999,
+      "mask_sha256": "107b16bfb37674ecf6976c929066c41aedf7b67c18bba4f61d4370e461b396d3",
+      "offset": 500000,
+      "source_sha256": "d6a3f80350e4dea67cab84c0ef7c7edeeb0b7759a8bac64eda5ce9f901f7a574"
+    },
+    "train-007.jsonl.gz": {
+      "count": 49997,
+      "mask_sha256": "1c3bd89154a2d4b0fd34d7d9eac71121d7afe59de18922acc42dbe19ac9c6376",
+      "offset": 549999,
+      "source_sha256": "456f873c1b6caa686b693cc4012ef57f53f58285c86979c634c648256dce5b90"
+    },
+    "train-008.jsonl.gz": {
+      "count": 99994,
+      "mask_sha256": "df5bcf5e3d56baede6698a79be84d91a66dddfd796c3749310903d7b5889b57d",
+      "offset": 599996,
+      "source_sha256": "f1f4072d6a14109b1a34303ef5949ed419b46a620c2d8a5f759c4c820bebc99a"
+    },
+    "train-009.jsonl.gz": {
+      "count": 88981,
+      "mask_sha256": "5ec5e12d0a50cadd5cfb90b14eb968b838bd83de586b7526480d03f362647810",
+      "offset": 699990,
+      "source_sha256": "42278d8effc355ac634190ebca481b2e8624611f4f5de1d02ad0bc0fef0adebe"
+    },
+    "train-010.jsonl.gz": {
+      "count": 81198,
+      "mask_sha256": "3c6ebe7d4d07dd0a3a5e032d587d4361a35adc3c7e89806323a9f55d7b22e3c5",
+      "offset": 788971,
+      "source_sha256": "98c04f2ee8e8a579fa5a8dde3be4ab0cff3a82e062988a92e0d814e5e3374101"
+    },
+    "train-011.jsonl.gz": {
+      "count": 41885,
+      "mask_sha256": "828192f20b7b6cbaa78ccf347913be209a41d677c7dd36d5968f4b6c9c58a71a",
+      "offset": 870169,
+      "source_sha256": "5abe7e56856c678e021119c68a3eac4905de1a8b95f2d48de714dcb54f39cea9"
+    },
+    "train-012.jsonl.gz": {
+      "count": 43989,
+      "mask_sha256": "33375d29703e1403780aaeda3d57c3e46092d8e8a7f5d742e0f2e2b3ea7070f2",
+      "offset": 912054,
+      "source_sha256": "333ce65d818183cb5892a20287a17c38094e0925627b30a9bb3656e3ac8c9fd6"
+    },
+    "train-013.jsonl.gz": {
+      "count": 25000,
+      "mask_sha256": "8812c8a09f63e118a95a0f0623eca27af182575c2218b8eb319823d5197f5e02",
+      "offset": 956043,
+      "source_sha256": "8665744b947ae01835c4df9d1cdf39671362b7b0cd9c08d49cdb3caa271a8d27"
+    },
+    "train-014.jsonl.gz": {
+      "count": 25000,
+      "mask_sha256": "65f224cf7ef0b5560e9a169b27c3529e99015802a9a6dc6a8f0afa50b1d29e3a",
+      "offset": 981043,
+      "source_sha256": "84fc370d48f08410e57988ef8250235e7b6208fc4e75deedaedafc57bc974ab2"
+    },
+    "train-015.jsonl.gz": {
+      "count": 25000,
+      "mask_sha256": "00d8e96c6061cf3db12965e4f5b8955f87aa3a8b442db0fcd48291dec116739a",
+      "offset": 1006043,
+      "source_sha256": "463036b80b283e1570c492e1f80cc66dda3a831f7082974b6e528a709b577e72"
+    },
+    "train-016.jsonl.gz": {
+      "count": 24666,
+      "mask_sha256": "0f6968541a517d235c0f30ba9199d3b03efb832e074be9d0df30189eb092582b",
+      "offset": 1031043,
+      "source_sha256": "e061b087c262edba6a86b594f6c0fd762e8f5c620174ed9d5e53f6e039014adc"
+    },
+    "train-017.jsonl.gz": {
+      "count": 19656,
+      "mask_sha256": "3091296a8c85d5d191ebc8cab8556c44df9093333ea87dd0ef21dce3c1e80d31",
+      "offset": 1055709,
+      "source_sha256": "fbf8d48fac4b054e2370c35a7de63af0dab8f5e6ea6f5341d0bda58b8689cbce"
+    }
+  },
+  "thresholds": {
+    "coq": {
+      "chars": {
+        "p25": 51,
+        "p50": 114,
+        "p75": 260,
+        "p90": 658,
+        "p99": 3634
+      },
+      "steps": {
+        "p25": 1,
+        "p50": 1,
+        "p75": 1,
+        "p90": 1,
+        "p99": 1
+      }
+    },
+    "hol-light": {
+      "chars": {
+        "p25": 73,
+        "p50": 194,
+        "p75": 569,
+        "p90": 1589,
+        "p99": 9569
+      },
+      "steps": {
+        "p25": 2,
+        "p50": 4,
+        "p75": 12,
+        "p90": 33,
+        "p99": 201
+      }
+    },
+    "hol4": {
+      "chars": {
+        "p25": 60,
+        "p50": 135,
+        "p75": 357,
+        "p90": 913,
+        "p99": 5538
+      },
+      "steps": {
+        "p25": 2,
+        "p50": 4,
+        "p75": 9,
+        "p90": 21,
+        "p99": 114
+      }
+    },
+    "lean3": {
+      "chars": {
+        "p25": 35,
+        "p50": 70,
+        "p75": 164,
+        "p90": 381,
+        "p99": 1570
+      },
+      "steps": {
+        "p25": 1,
+        "p50": 1,
+        "p75": 5,
+        "p90": 10,
+        "p99": 33
+      }
+    },
+    "lean4": {
+      "chars": {
+        "p25": 29,
+        "p50": 64,
+        "p75": 148,
+        "p90": 342,
+        "p99": 1411
+      },
+      "steps": {
+        "p25": 1,
+        "p50": 2,
+        "p75": 4,
+        "p90": 8,
+        "p99": 29
+      }
+    },
+    "metamath": {
+      "chars": {
+        "p25": 239,
+        "p50": 857,
+        "p75": 3176,
+        "p90": 10560,
+        "p99": 87098
+      },
+      "steps": {
+        "p25": 57,
+        "p50": 215,
+        "p75": 816,
+        "p90": 2744,
+        "p99": 22260
+      }
+    }
+  }
+}

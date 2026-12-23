@@ -1,0 +1,22 @@
+{
+  "configs": {
+    "proofs": {
+      "file": "proof-steps.jsonl.gz",
+      "rows": 268,
+      "sha256": "84954c800aa92c41151bc30e994bb579d87f684b4181a970b0f72448deb76ca3"
+    },
+    "steps": {
+      "file": "transitions.jsonl.gz",
+      "rows": 4446,
+      "sha256": "07b2e4257f96b036bb20e230193963baa5259d753ef4e457f764d8471e07a22e"
+    }
+  },
+  "corpus_kind": "dependency_closed_training_only",
+  "graph_summary_sha256": "85f2f57db8bce0fc0bee21f6f93e9e1135a6c49d8bbe9dd5fdaef259e5a7e806",
+  "steps_summary_sha256": "667628c7c84a23cf04453d328709b6fa2ba6305b0cfc13eece2037fa11df5021",
+  "transition_dataset_counts": {
+    "isetmm": 3052,
+    "setmm": 1394
+  },
+  "version": "p3.0.0"
+}

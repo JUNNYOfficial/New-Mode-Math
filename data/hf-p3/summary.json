@@ -1,0 +1,14 @@
+{
+  "data_sha256": "84954c800aa92c41151bc30e994bb579d87f684b4181a970b0f72448deb76ca3",
+  "dataset_counts": {
+    "isetmm": 213,
+    "setmm": 55
+  },
+  "graph_summary_sha256": "85f2f57db8bce0fc0bee21f6f93e9e1135a6c49d8bbe9dd5fdaef259e5a7e806",
+  "max_steps": 256,
+  "max_theorems": 1000,
+  "note": "No generated natural-language chain of thought. Intermediate expressions are deterministic actual Metamath substitutions; disjoint-variable checks rely on native proof verification.",
+  "records": 268,
+  "selection": "closed_train",
+  "steps": 4446
+}
