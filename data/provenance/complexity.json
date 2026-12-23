@@ -1,0 +1,362 @@
+{
+  "note": "Within-prover descriptive quantiles, not calibrated difficulty. num_steps uses existing extraction heuristics (Metamath labels, other provers lines); field tags are existing heuristic labels; all partitions included.",
+  "policy": "proof_size_proxies_v1",
+  "provers": {
+    "coq": {
+      "fields": {
+        "algebra": 35550,
+        "algorithms": 7729,
+        "analysis": 17409,
+        "category_theory": 3107,
+        "combinatorics": 9532,
+        "floating_point": 3868,
+        "geometry": 15910,
+        "information_theory": 3099,
+        "logic": 44632,
+        "number_theory": 8570,
+        "order_theory": 1191,
+        "other": 3857,
+        "probability": 2811,
+        "programming_languages": 7250,
+        "set_theory": 786,
+        "test_suite": 55,
+        "topology": 727,
+        "verification": 15949
+      },
+      "formal_proofs": 182032,
+      "missing_steps": 0,
+      "proof_chars": {
+        "quantiles": {
+          "p25": 49,
+          "p50": 108,
+          "p75": 251,
+          "p90": 636,
+          "p99": 3498
+        },
+        "records": 182032
+      },
+      "records": 182032,
+      "steps": {
+        "quantiles": {
+          "p25": 1,
+          "p50": 1,
+          "p75": 1,
+          "p90": 1,
+          "p99": 4
+        },
+        "records": 182032
+      }
+    },
+    "hol-light": {
+      "fields": {
+        "analysis": 15762,
+        "logic": 9355,
+        "number_theory": 331,
+        "other": 6245,
+        "probability": 1934,
+        "topology": 2020
+      },
+      "formal_proofs": 35647,
+      "missing_steps": 0,
+      "proof_chars": {
+        "quantiles": {
+          "p25": 73,
+          "p50": 194,
+          "p75": 571,
+          "p90": 1590,
+          "p99": 9639
+        },
+        "records": 35647
+      },
+      "records": 35647,
+      "steps": {
+        "quantiles": {
+          "p25": 2,
+          "p50": 4,
+          "p75": 12,
+          "p90": 33,
+          "p99": 202
+        },
+        "records": 35647
+      }
+    },
+    "hol4": {
+      "fields": {
+        "algebra": 8286,
+        "analysis": 6274,
+        "combinatorics": 718,
+        "linear_algebra": 366,
+        "logic": 4900,
+        "number_theory": 1581,
+        "other": 30303,
+        "probability": 3123,
+        "set_theory": 4017
+      },
+      "formal_proofs": 59568,
+      "missing_steps": 0,
+      "proof_chars": {
+        "quantiles": {
+          "p25": 60,
+          "p50": 135,
+          "p75": 356,
+          "p90": 907,
+          "p99": 5533
+        },
+        "records": 59568
+      },
+      "records": 59568,
+      "steps": {
+        "quantiles": {
+          "p25": 2,
+          "p50": 4,
+          "p75": 9,
+          "p90": 21,
+          "p99": 114
+        },
+        "records": 59568
+      }
+    },
+    "isabelle": {
+      "fields": {
+        "algebra": 5571,
+        "analysis": 5640,
+        "automata_theory": 2770,
+        "geometry": 1736,
+        "graph_theory": 3328,
+        "linear_algebra": 3067,
+        "logic": 5683,
+        "number_theory": 18,
+        "other": 253859,
+        "probability": 431,
+        "topology": 953
+      },
+      "formal_proofs": 283056,
+      "missing_steps": 0,
+      "proof_chars": {
+        "quantiles": {
+          "p25": 33,
+          "p50": 76,
+          "p75": 342,
+          "p90": 962,
+          "p99": 3790
+        },
+        "records": 283056
+      },
+      "records": 283056,
+      "steps": {
+        "quantiles": {
+          "p25": 1,
+          "p50": 1,
+          "p75": 8,
+          "p90": 19,
+          "p99": 65
+        },
+        "records": 283056
+      }
+    },
+    "lean3": {
+      "fields": {
+        "algebra": 33350,
+        "algebraic_geometry": 1521,
+        "algebraic_topology": 554,
+        "analysis": 19356,
+        "category_theory": 7210,
+        "combinatorics": 2807,
+        "control_theory": 339,
+        "data": 35965,
+        "dynamics": 621,
+        "geometry": 3450,
+        "information_theory": 72,
+        "linear_algebra": 7707,
+        "logic": 4910,
+        "measure_theory": 10630,
+        "meta": 1287,
+        "number_theory": 3431,
+        "olympiad": 157,
+        "order_theory": 12094,
+        "other": 1481,
+        "probability": 2038,
+        "set_theory": 3816,
+        "topology": 16239
+      },
+      "formal_proofs": 70658,
+      "missing_steps": 0,
+      "proof_chars": {
+        "quantiles": {
+          "p25": 43,
+          "p50": 105,
+          "p75": 302,
+          "p90": 744,
+          "p99": 2878
+        },
+        "records": 70658
+      },
+      "records": 169035,
+      "steps": {
+        "quantiles": {
+          "p25": 1,
+          "p50": 2,
+          "p75": 8,
+          "p90": 17,
+          "p99": 61
+        },
+        "records": 70658
+      }
+    },
+    "lean4": {
+      "fields": {
+        "algebra": 101575,
+        "algebraic_geometry": 3072,
+        "algebraic_topology": 1902,
+        "analysis": 40725,
+        "basic": 1813,
+        "category_theory": 12346,
+        "combinatorics": 6397,
+        "condensed": 86,
+        "control_theory": 205,
+        "data": 15991,
+        "dynamics": 786,
+        "geometry": 6765,
+        "information_theory": 138,
+        "linear_algebra": 10096,
+        "logic": 3426,
+        "measure_theory": 9874,
+        "meta": 1315,
+        "number_theory": 15594,
+        "order_theory": 11097,
+        "other": 75575,
+        "probability": 3618,
+        "set_theory": 5585,
+        "topology": 16973
+      },
+      "formal_proofs": 217563,
+      "missing_steps": 0,
+      "proof_chars": {
+        "quantiles": {
+          "p25": 39,
+          "p50": 97,
+          "p75": 296,
+          "p90": 797,
+          "p99": 2748
+        },
+        "records": 217563
+      },
+      "records": 344954,
+      "steps": {
+        "quantiles": {
+          "p25": 1,
+          "p50": 3,
+          "p75": 8,
+          "p90": 20,
+          "p99": 82
+        },
+        "records": 217563
+      }
+    },
+    "metamath": {
+      "fields": {
+        "analysis": 6169,
+        "geometry": 20,
+        "number_theory": 5804,
+        "other": 4429,
+        "predicate_logic": 2348,
+        "propositional_logic": 13430,
+        "set_theory": 32982
+      },
+      "formal_proofs": 65182,
+      "missing_steps": 0,
+      "proof_chars": {
+        "quantiles": {
+          "p25": 164,
+          "p50": 622,
+          "p75": 2454,
+          "p90": 8486,
+          "p99": 73574
+        },
+        "records": 65182
+      },
+      "records": 65182,
+      "steps": {
+        "quantiles": {
+          "p25": 39,
+          "p50": 155,
+          "p75": 628,
+          "p90": 2211,
+          "p99": 18916
+        },
+        "records": 65182
+      }
+    },
+    "mizar": {
+      "fields": {
+        "algebra": 12019,
+        "algorithms": 82,
+        "analysis": 11757,
+        "category_theory": 1164,
+        "combinatorics": 5745,
+        "geometry": 2717,
+        "information_theory": 65,
+        "linear_algebra": 2209,
+        "logic": 8529,
+        "measure_theory": 2147,
+        "number_theory": 10816,
+        "order_theory": 4518,
+        "probability": 561,
+        "set_theory": 2994,
+        "topology": 7072,
+        "verification": 4445
+      },
+      "formal_proofs": 76840,
+      "missing_steps": 0,
+      "proof_chars": {
+        "quantiles": {
+          "p25": 164,
+          "p50": 395,
+          "p75": 931,
+          "p90": 1764,
+          "p99": 6654
+        },
+        "records": 76840
+      },
+      "records": 76840,
+      "steps": {
+        "quantiles": {
+          "p25": 5,
+          "p50": 12,
+          "p75": 26,
+          "p90": 50,
+          "p99": 174
+        },
+        "records": 76840
+      }
+    },
+    "other": {
+      "fields": {
+        "algebra": 2798,
+        "algebraic_geometry": 12456,
+        "analysis": 3617,
+        "combinatorics": 249,
+        "geometry": 344,
+        "linear_algebra": 763,
+        "logic": 285,
+        "number_theory": 2754,
+        "order_theory": 43,
+        "other": 1216,
+        "probability": 66,
+        "set_theory": 2029,
+        "topology": 968
+      },
+      "formal_proofs": 0,
+      "missing_steps": 0,
+      "proof_chars": {
+        "quantiles": null,
+        "records": 0
+      },
+      "records": 27588,
+      "steps": {
+        "quantiles": null,
+        "records": 0
+      }
+    }
+  }
+}

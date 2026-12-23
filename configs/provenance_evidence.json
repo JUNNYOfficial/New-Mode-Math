@@ -1,0 +1,1118 @@
+{
+  "lean_github": [
+    {
+      "repo": "https://github.com/iehality/lean4-logic.git",
+      "commit": "9cee05ba7c48d586f7e488ef44f6445dea8102f8",
+      "count": 1478,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/apnelson1/Matroid.git",
+      "commit": "c4c5b123e7c5d5c8ade48c584918cfc72a90d0fc",
+      "count": 1437,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/apnelson1/Matroid/blob/c4c5b123e7c5d5c8ade48c584918cfc72a90d0fc/LICENSE"
+    },
+    {
+      "repo": "https://github.com/lecopivo/SciLean.git",
+      "commit": "2d1a4e79acf3a256ba2ec8ac2848d13f219b9684",
+      "count": 1049,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "e97bf01c50dfb20764ba2ef1b5b786fe3d547dd2",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/lecopivo/SciLean/blob/2d1a4e79acf3a256ba2ec8ac2848d13f219b9684/LICENSE"
+    },
+    {
+      "repo": "https://github.com/girving/ray.git",
+      "commit": "0be790285dd0fce78913b0cb9bddaffa94bd25f9",
+      "count": 972,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "8dada3edaf50dbc082c9a125058f25def75e625a",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/girving/ray/blob/0be790285dd0fce78913b0cb9bddaffa94bd25f9/LICENSE"
+    },
+    {
+      "repo": "https://github.com/iehality/Arithmetization.git",
+      "commit": "3fd1c8cb2852545e568542e0e72980ff54b8fdf7",
+      "count": 828,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/leanprover/leansat.git",
+      "commit": "2d35cfecd72f3eff77ebec9ce01481b0bff4def5",
+      "count": 754,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "813da297567374691eaae7a88739dbbefd2afdfd",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/leanprover/leansat/blob/2d35cfecd72f3eff77ebec9ce01481b0bff4def5/LICENSE"
+    },
+    {
+      "repo": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd.git",
+      "commit": "44ddc830bac2f494c1cc85ae10e65a353119a2f9",
+      "count": 651,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/44ddc830bac2f494c1cc85ae10e65a353119a2f9/LICENSE"
+    },
+    {
+      "repo": "https://github.com/AntoineChambert-Loir/DividedPowers4.git",
+      "commit": "18a13603ed0158d2880b6b0b0369d78417040a1d",
+      "count": 650,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/Junology/algdata.git",
+      "commit": "a81d528f854efc31a7bb1028d7b6e33f5888328d",
+      "count": 508,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "7ea63c9f9a12b2814c5493acccf3d166305e7973",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/Junology/algdata/blob/a81d528f854efc31a7bb1028d7b6e33f5888328d/LICENSE"
+    },
+    {
+      "repo": "https://github.com/leanprover-community/flt-regular.git",
+      "commit": "90156d71b13ed782d488d91b409990dd57e40531",
+      "count": 472,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "8dada3edaf50dbc082c9a125058f25def75e625a",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/leanprover-community/flt-regular/blob/90156d71b13ed782d488d91b409990dd57e40531/LICENSE"
+    },
+    {
+      "repo": "https://github.com/cruhland/lean4-axiomatic.git",
+      "commit": "3b1fa5357e45f126fba9ed92ceb2e94b48bbcb42",
+      "count": 414,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/mortarsanjaya/IMOSLLean4.git",
+      "commit": "be127d301e366822fbeeeda49d9fd5b998fb4eb5",
+      "count": 408,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/mortarsanjaya/IMOSLLean4/blob/be127d301e366822fbeeeda49d9fd5b998fb4eb5/LICENSE"
+    },
+    {
+      "repo": "https://github.com/AntoineChambert-Loir/Jordan4.git",
+      "commit": "d49910c127be01229697737a55a2d756e908d3e1",
+      "count": 399,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/jvlmdr/forml.git",
+      "commit": "7f47e2de445edbd74333af11ee85cc19dda485fe",
+      "count": 372,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/pthomas505/FOL.git",
+      "commit": "097a4abea51b641d144539b9a0f7516f3b9d818c",
+      "count": 367,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/YaelDillies/LeanCamCombi.git",
+      "commit": "034199694e3b91536d03bc4a8b0cdbd659cdf50f",
+      "count": 358,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/dwrensha/compfiles.git",
+      "commit": "d34215f3691bc0b10212f132d0ffe9612e2dbd4b",
+      "count": 321,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "8dada3edaf50dbc082c9a125058f25def75e625a",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/dwrensha/compfiles/blob/d34215f3691bc0b10212f132d0ffe9612e2dbd4b/LICENSE"
+    },
+    {
+      "repo": "https://github.com/fgdorais/GMLInit.git",
+      "commit": "08a55338bb5631fe31ff536f068cb6784844985d",
+      "count": 319,
+      "status": "root_license_observed",
+      "license_candidate": "CC0-1.0",
+      "license_blob_sha": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/fgdorais/GMLInit/blob/08a55338bb5631fe31ff536f068cb6784844985d/LICENSE"
+    },
+    {
+      "repo": "https://github.com/djvelleman/HTPILeanPackage.git",
+      "commit": "4d23e94fff351c65b5e1345c43451f2aa9908c27",
+      "count": 318,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/djvelleman/HTPILeanPackage/blob/4d23e94fff351c65b5e1345c43451f2aa9908c27/LICENSE"
+    },
+    {
+      "repo": "https://github.com/fgdorais/extra4.git",
+      "commit": "eb1c6c30f5790bed1bb4b01534d271a2490d9730",
+      "count": 276,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/fgdorais/extra4/blob/eb1c6c30f5790bed1bb4b01534d271a2490d9730/LICENSE"
+    },
+    {
+      "repo": "https://github.com/opencompl/lean-mlir.git",
+      "commit": "e43d21592801e5e40477b14b7a554e356060c40c",
+      "count": 273,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/BrownCS1951x/fpv2023.git",
+      "commit": "9aaf6b5c454aa9a70fc4e6807adf3123b001ea66",
+      "count": 270,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/JamesGallicchio/LeanSAT.git",
+      "commit": "5d1649c4c5a9b797c2d46287156ac7338dab392d",
+      "count": 270,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/siddhartha-gadgil/GroupComp.git",
+      "commit": "d840e88534b0c6605f81ecc35728f3c3d9abc34e",
+      "count": 256,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/siddhartha-gadgil/GroupComp/blob/d840e88534b0c6605f81ecc35728f3c3d9abc34e/LICENSE"
+    },
+    {
+      "repo": "https://github.com/m4lvin/lean4-pdl.git",
+      "commit": "9bdec9526383547ba7f73e0613a92179a6d1cd76",
+      "count": 250,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/m4lvin/lean4-pdl/blob/9bdec9526383547ba7f73e0613a92179a6d1cd76/LICENSE"
+    },
+    {
+      "repo": "https://github.com/digama0/lean4lean.git",
+      "commit": "c534f13d8d25f5e1891b6d18cc76b601ee87aa66",
+      "count": 249,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/linesthatinterlace/controlbits.git",
+      "commit": "4a0d924f7bd9e6dcc6719ef05314fdfd702c6a01",
+      "count": 232,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/ufmg-smite/lean-smt.git",
+      "commit": "1c870041542025ee49184112b8ca372adb9b7ecd",
+      "count": 226,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "0bdd59716b414937c51ea5a30b7670cea6cb3638",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/ufmg-smite/lean-smt/blob/1c870041542025ee49184112b8ca372adb9b7ecd/LICENSE"
+    },
+    {
+      "repo": "https://github.com/KisaraBlue/ec-tate-lean.git",
+      "commit": "b9d36a5b70bb0958bf9741ae6216a43b35c87ed4",
+      "count": 200,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/fpvandoorn/LeanCourse23.git",
+      "commit": "7b0a3cf61b802764dc7baee9d9825e9c62cf9c5d",
+      "count": 197,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/fpvandoorn/LeanCourse23/blob/7b0a3cf61b802764dc7baee9d9825e9c62cf9c5d/LICENSE"
+    },
+    {
+      "repo": "https://github.com/lf-lang/reactor-model.git",
+      "commit": "e6cff6279316b8d24c2d19e31dd8dcb787f714e3",
+      "count": 189,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/lf-lang/reactor-model/blob/e6cff6279316b8d24c2d19e31dd8dcb787f714e3/LICENSE"
+    },
+    {
+      "repo": "https://github.com/kmill/msri2023_graphs.git",
+      "commit": "c87c12d835cabc843f7f9c83d4c947c11d8ff043",
+      "count": 168,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "8dada3edaf50dbc082c9a125058f25def75e625a",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/kmill/msri2023_graphs/blob/c87c12d835cabc843f7f9c83d4c947c11d8ff043/LICENSE"
+    },
+    {
+      "repo": "https://github.com/Junology/fifteen.git",
+      "commit": "08597f04a432b1e3e8c95d64871a6e9c1d850129",
+      "count": 167,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "7ea63c9f9a12b2814c5493acccf3d166305e7973",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/Junology/fifteen/blob/08597f04a432b1e3e8c95d64871a6e9c1d850129/LICENSE"
+    },
+    {
+      "repo": "https://github.com/kovach/etch.git",
+      "commit": "b9e66fe99c33dc1edd926626e598ba00d5d78627",
+      "count": 166,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/kovach/etch/blob/b9e66fe99c33dc1edd926626e598ba00d5d78627/LICENSE"
+    },
+    {
+      "repo": "https://github.com/jeremysalwen/advent_of_lean_2022.git",
+      "commit": "96035d07c4f9f133fe79fe02cdf5792b597881c0",
+      "count": 157,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/fpvandoorn/carleson.git",
+      "commit": "6d448ddfa1ff78506367ab09a8caac5351011ead",
+      "count": 156,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/fpvandoorn/carleson/blob/6d448ddfa1ff78506367ab09a8caac5351011ead/LICENSE"
+    },
+    {
+      "repo": "https://github.com/pandaman64/lean-regex.git",
+      "commit": "b09278c27db9756f7501d9c3bb2c6ebbd6cf4b55",
+      "count": 150,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/pandaman64/lean-regex/blob/b09278c27db9756f7501d9c3bb2c6ebbd6cf4b55/LICENSE"
+    },
+    {
+      "repo": "https://github.com/avigad/mathematics_in_lean_source.git",
+      "commit": "3fa84e6b3135a3ae41edc6ca195abf0fb1ae3ac3",
+      "count": 138,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/jt496/Mordell4.git",
+      "commit": "7122ed9f517b0aac41e87b96b38dcc22f47e8c79",
+      "count": 135,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/jrr6/lean-tables.git",
+      "commit": "7dfa8308e13cb7b15296cc63fa2cbd26c0d0f712",
+      "count": 133,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/siddhartha-gadgil/Polylean.git",
+      "commit": "3526c75c6575927e8c3abe53060d098d16cce43a",
+      "count": 131,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "8dada3edaf50dbc082c9a125058f25def75e625a",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/siddhartha-gadgil/Polylean/blob/3526c75c6575927e8c3abe53060d098d16cce43a/LICENSE"
+    },
+    {
+      "repo": "https://github.com/yuma-mizuno/lean-math-workshop.git",
+      "commit": "4a69b0130b276b45212e2b12b90032b146b56d67",
+      "count": 131,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/yuma-mizuno/lean-math-workshop/blob/4a69b0130b276b45212e2b12b90032b146b56d67/LICENSE"
+    },
+    {
+      "repo": "https://github.com/verified-optimization/CvxLean.git",
+      "commit": "c62c2f292c6420f31a12e738ebebdfed50f6f840",
+      "count": 130,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "f49a4e16e68b128803cc2dcea614603632b04eac",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/verified-optimization/CvxLean/blob/c62c2f292c6420f31a12e738ebebdfed50f6f840/LICENSE"
+    },
+    {
+      "repo": "https://github.com/katydid/proofs.git",
+      "commit": "8105af686a3bdf193909567f5165835001240640",
+      "count": 126,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/adamtopaz/CopenhagenMasterclass2023.git",
+      "commit": "a293ca1554f7e80d891fd4d86fb092c54d8a0a01",
+      "count": 125,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/zeramorphic/set-theory.git",
+      "commit": "37e9d6e920ff687317f50fa33984b273f1637716",
+      "count": 120,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/ImperialCollegeLondon/formalising-mathematics-2024.git",
+      "commit": "b732ed1352e87b4474b0520d1383994e069f8057",
+      "count": 117,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/ImperialCollegeLondon/formalising-mathematics-2024/blob/b732ed1352e87b4474b0520d1383994e069f8057/LICENSE"
+    },
+    {
+      "repo": "https://github.com/jt496/Turan_4.git",
+      "commit": "329b6acff8f9b8f41609e3e5758ed80c61047eb5",
+      "count": 116,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/vbeffara/RMT4.git",
+      "commit": "c2a092d029d0e6d29a381ac4ad9e85b10d97391c",
+      "count": 113,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "b6b8ea8970b2ceebfe01762be8ccca147becae0d",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/vbeffara/RMT4/blob/c2a092d029d0e6d29a381ac4ad9e85b10d97391c/LICENSE"
+    },
+    {
+      "repo": "https://github.com/MichaelStollBayreuth/Weights.git",
+      "commit": "254942229bd7dd08da911b8408462eb3d15e16be",
+      "count": 113,
+      "status": "root_license_observed",
+      "license_candidate": "GPL-family",
+      "license_blob_sha": "ecbc0593737be657aef92e3adcf3bcbd6fdb812e",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/MichaelStollBayreuth/Weights/blob/254942229bd7dd08da911b8408462eb3d15e16be/LICENSE"
+    },
+    {
+      "repo": "https://github.com/bustercopley/lean-float.git",
+      "commit": "64637ea7ce25f238c5aea385c788442c9f68372e",
+      "count": 108,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/PatrickMassot/GlimpseOfLean.git",
+      "commit": "8d73d32d90ec2315616ad8e720754eeacfb96af6",
+      "count": 102,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/PatrickMassot/GlimpseOfLean/blob/8d73d32d90ec2315616ad8e720754eeacfb96af6/LICENSE"
+    },
+    {
+      "repo": "https://github.com/fpvandoorn/LogicColloquiumTutorial.git",
+      "commit": "9bb5d375ca1fb90e0673b6a86b328670c871ecc5",
+      "count": 94,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/fpvandoorn/LogicColloquiumTutorial/blob/9bb5d375ca1fb90e0673b6a86b328670c871ecc5/LICENSE"
+    },
+    {
+      "repo": "https://github.com/Ruben-VandeVelde/flt4.git",
+      "commit": "4dcb33f3b55ade25b865446ebde5e57d2f327e36",
+      "count": 93,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/knowsys/Formale-Systeme-in-LEAN.git",
+      "commit": "a907e0d06192d385f7cddef2bce22cb2d584ec80",
+      "count": 91,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "71ef7a67330a5ff2a10b01cbef1f3c37e720269f",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/knowsys/Formale-Systeme-in-LEAN/blob/a907e0d06192d385f7cddef2bce22cb2d584ec80/LICENSE"
+    },
+    {
+      "repo": "https://github.com/benjaminfjones/theorem-proving-lean4.git",
+      "commit": "e58128317d5db0470b8e84bc174a39444d3b18d4",
+      "count": 86,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/Jun2M/Main-theorem-of-polytopes.git",
+      "commit": "fb84f7409e05ca9db3a1bbfcd4d0a16001515fe8",
+      "count": 83,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/aronerben/lean4-playground.git",
+      "commit": "5efced915ecee24cd723d28d00aa63f9c7ea0a9c",
+      "count": 82,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/calcu16/lean_complexity.git",
+      "commit": "d267eb4f3952c654f130a119311692c1c1a7cd71",
+      "count": 80,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/riccardobrasca/LeanTeaching.git",
+      "commit": "93ede945e82037dcfb940dd85506aa6b6ad657c9",
+      "count": 76,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/hargoniX/cpdt-lean.git",
+      "commit": "65896137166a8ef74e816efc187346bc8f8bbd22",
+      "count": 76,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/hargoniX/cpdt-lean/blob/65896137166a8ef74e816efc187346bc8f8bbd22/LICENSE"
+    },
+    {
+      "repo": "https://github.com/brown-cs22/CS22-Lean-2023.git",
+      "commit": "cf275edba583a6a153ebc9b754da4c402942d018",
+      "count": 75,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/b-mehta/ExponentialRamsey.git",
+      "commit": "7e17b629a915a082869f494c8afa56a3e1c7a88d",
+      "count": 72,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/JamesGallicchio/LeanColls.git",
+      "commit": "b70e585f7b4927e71826269e0cecf0c5318bb6b4",
+      "count": 71,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/JamesGallicchio/LeanColls/blob/b70e585f7b4927e71826269e0cecf0c5318bb6b4/LICENSE"
+    },
+    {
+      "repo": "https://github.com/Nazgand/NazgandLean4.git",
+      "commit": "a6c5455a06d14c59786b1c23c2d20dada7598be6",
+      "count": 68,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/mguaypaq/lean-bruhat.git",
+      "commit": "1666a1bee2b520d5ba8a662310b4bd257fcf7ac2",
+      "count": 67,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/fpvandoorn/sard.git",
+      "commit": "f4a1bb550136e8591dcd20dca5bdcce766a958c7",
+      "count": 62,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/fpvandoorn/sard/blob/f4a1bb550136e8591dcd20dca5bdcce766a958c7/LICENSE"
+    },
+    {
+      "repo": "https://github.com/kbuzzard/IISc-experiments.git",
+      "commit": "f2f2d7d14b3ec1957fcdd38cc0e3657df6850047",
+      "count": 61,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/eric-wieser/lean-matrix-cookbook.git",
+      "commit": "4a4aed723b1c725a62031c5389991eeecc9c5301",
+      "count": 59,
+      "status": "root_license_observed",
+      "license_candidate": "MIT",
+      "license_blob_sha": "052435b767a0e9bced1a16a82eea8617d2326c1f",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/eric-wieser/lean-matrix-cookbook/blob/4a4aed723b1c725a62031c5389991eeecc9c5301/LICENSE"
+    },
+    {
+      "repo": "https://github.com/MichaelStollBayreuth/EulerProducts.git",
+      "commit": "21e07835d1a467b99b5c3c9390d61ae69404445d",
+      "count": 59,
+      "status": "root_license_observed",
+      "license_candidate": "GPL-family",
+      "license_blob_sha": "ecbc0593737be657aef92e3adcf3bcbd6fdb812e",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/MichaelStollBayreuth/EulerProducts/blob/21e07835d1a467b99b5c3c9390d61ae69404445d/LICENSE"
+    },
+    {
+      "repo": "https://github.com/bridgekat/filter-game.git",
+      "commit": "5a56539b5a17432c39d37ff1b0d294bc1ff1fd34",
+      "count": 58,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/bridgekat/filter-game/blob/5a56539b5a17432c39d37ff1b0d294bc1ff1fd34/LICENSE"
+    },
+    {
+      "repo": "https://github.com/mo271/formal_book.git",
+      "commit": "6fbe8c2985008c0bfb30050750a71b90388ad3a3",
+      "count": 57,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/JamesGallicchio/brunched-invitations.git",
+      "commit": "3082c5ae68d2022b1439310f315a0038dae24e0c",
+      "count": 56,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/codyroux/traat-lean.git",
+      "commit": "f2babab84f81d4003446f476790022ac175d7236",
+      "count": 55,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/ChrisHughes24/lean4bits.git",
+      "commit": "2fdc054ddc4366be51942432d302ff41ff00f208",
+      "count": 55,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/lf-lang/reactor-lean.git",
+      "commit": "d2eb5458446af838be34ebb6f69549b2f6d9c04d",
+      "count": 55,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/opencompl/HOLFloat-Lean.git",
+      "commit": "6207518be26dcfc9980a63727bd1440cdbc6bb7a",
+      "count": 53,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/ianjauslin-rutgers/pythagoras4.git",
+      "commit": "f97e5d2375d2e350b15d79e541520f8ba81600ec",
+      "count": 53,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/lecopivo/Probly.git",
+      "commit": "44db605408610f3784b14e7e5a713b72d742e808",
+      "count": 52,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/Junology/Moncalc.git",
+      "commit": "5c93c9eb907de01720e47397b5701754cc0e00c3",
+      "count": 51,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "7ea63c9f9a12b2814c5493acccf3d166305e7973",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/Junology/Moncalc/blob/5c93c9eb907de01720e47397b5701754cc0e00c3/LICENSE"
+    },
+    {
+      "repo": "https://github.com/AntoineChambert-Loir/Sion4.git",
+      "commit": "7545d2456ea759c214132fc92f4f02a370451231",
+      "count": 50,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/siddhartha-gadgil/Saturn.git",
+      "commit": "ddcebe3081f3f8f359fa4b804b9d09a1f1706c22",
+      "count": 49,
+      "status": "root_license_observed",
+      "license_candidate": "MIT",
+      "license_blob_sha": "6982450ca93a06f5df5e051ff8d5ebb4f075fbb9",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/siddhartha-gadgil/Saturn/blob/ddcebe3081f3f8f359fa4b804b9d09a1f1706c22/LICENSE"
+    },
+    {
+      "repo": "https://github.com/vbeffara/Lean4_misc.git",
+      "commit": "1afbf60a0a95ae1c95fbf438c2cfcf67ca309efb",
+      "count": 48,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/BoltonBailey/formal-snarks-project.git",
+      "commit": "848140efbc2979deecbb5ae3b17dc5194eeb2a69",
+      "count": 45,
+      "status": "root_license_observed",
+      "license_candidate": "MIT",
+      "license_blob_sha": "e8cb5e2dd2f79d454ba928c0a9702b3302ca60d3",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/BoltonBailey/formal-snarks-project/blob/848140efbc2979deecbb5ae3b17dc5194eeb2a69/LICENSE"
+    },
+    {
+      "repo": "https://github.com/Ruben-VandeVelde/algebra-i.git",
+      "commit": "b4852b5538060d7d33a834a4c349d255e7e643dc",
+      "count": 44,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/negiizhao/Algorithm.git",
+      "commit": "ae2bb2d101ce546ffe90434d718f919ef346c2ea",
+      "count": 44,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/pandaman64/QuickSortInLean.git",
+      "commit": "ab0aaee0aed280959328844f9a6cd13bf00c5935",
+      "count": 42,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/RemyCiterin/LeanCoInd.git",
+      "commit": "69d305ae769624f460f9c1ee6a0351917f4b74cf",
+      "count": 42,
+      "status": "root_license_observed",
+      "license_candidate": "GPL-family",
+      "license_blob_sha": "d159169d1050894d3ea3b98e1c965c4058208fe1",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/RemyCiterin/LeanCoInd/blob/69d305ae769624f460f9c1ee6a0351917f4b74cf/LICENSE"
+    },
+    {
+      "repo": "https://github.com/NiclausCarlson/Diploma.git",
+      "commit": "cfbf1c583235c77dd187a13de3e8b94ac59ff8de",
+      "count": 41,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/Karthik-Dulam/reals-quasi-morphisms.git",
+      "commit": "6047cd6aec353b84fe8f6d4e98341d387217e14c",
+      "count": 40,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "8964936f5200eb9bd27d1f6f0fa79d6e6452fbcd",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/Karthik-Dulam/reals-quasi-morphisms/blob/6047cd6aec353b84fe8f6d4e98341d387217e14c/LICENSE"
+    },
+    {
+      "repo": "https://github.com/gleachkr/Completeness-For-Fine-Semantics.git",
+      "commit": "0d8cc9a4c9c53181a2bf1541d2ed5a39c2593f0f",
+      "count": 39,
+      "status": "root_license_observed",
+      "license_candidate": "MIT",
+      "license_blob_sha": "418de7be4fe9aeca57356705c7ff6450a369a2fa",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/gleachkr/Completeness-For-Fine-Semantics/blob/0d8cc9a4c9c53181a2bf1541d2ed5a39c2593f0f/LICENSE"
+    },
+    {
+      "repo": "https://github.com/alexjbest/ant-lorentz.git",
+      "commit": "1f97add294b2d50f99537c15583666d78b0d7e24",
+      "count": 39,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/alexkeizer/QpfTypes.git",
+      "commit": "9ae743a0c848d59dedaab80f2af93aaf5decaace",
+      "count": 39,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/alexkeizer/QpfTypes/blob/9ae743a0c848d59dedaab80f2af93aaf5decaace/LICENSE"
+    },
+    {
+      "repo": "https://github.com/jvlmdr/from_the_book.git",
+      "commit": "9fb6080539a2f32bb24719600a9e7531abf2328d",
+      "count": 38,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/jappaaa/Bachelor-project.git",
+      "commit": "4fbe2f7dea59fe4f963c0364af56f77ff7b6c323",
+      "count": 38,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/zeramorphic/lambda_calculi.git",
+      "commit": "1b485231bf1e4f70be77b658b3c448b98084b5d2",
+      "count": 37,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/kevinsullivan/cs2120f23.git",
+      "commit": "c2da7c4a6be769c6fca375a54e8c1fa31ba2854b",
+      "count": 33,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/SnO2WMaN/lean4-propositional-logic.git",
+      "commit": "01e7b1a79bbbe2b5aa55cc4806cff3eb45efd7cb",
+      "count": 31,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/fgdorais/lean4-ascii.git",
+      "commit": "c01f0c30c6c0bca60d2f2216a70f500de38d75f2",
+      "count": 31,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/fgdorais/lean4-ascii/blob/c01f0c30c6c0bca60d2f2216a70f500de38d75f2/LICENSE"
+    },
+    {
+      "repo": "https://github.com/alexkeizer/list-powers-problem.git",
+      "commit": "1a89e605f3cdcd339eb30bbc84370bb566459027",
+      "count": 30,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/Odomontois/advent2022-lean.git",
+      "commit": "75634a2257287ec1536690f8dbd92573f670e0e2",
+      "count": 29,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/rikitoro/fpil.git",
+      "commit": "e2b88c51c20736c51d68efb7d199ba551250db74",
+      "count": 26,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/prakol16/hfzfa.git",
+      "commit": "42f2108fbb73a5f82b26976da0d1b3157855e17d",
+      "count": 25,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/robertylewis/CS22-Lean-Dev.git",
+      "commit": "a2dd2fc7ddc1f969567b2476719b9976cd12682b",
+      "count": 23,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/breakerzirconia/s-infinity.git",
+      "commit": "cf8d3c7efe1b5b2d7f492b0330ad8cfeeba75ae7",
+      "count": 23,
+      "status": "root_license_observed",
+      "license_candidate": "MIT",
+      "license_blob_sha": "161fb5a3877d0a6a263161f01546d260550bc5b8",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/breakerzirconia/s-infinity/blob/cf8d3c7efe1b5b2d7f492b0330ad8cfeeba75ae7/LICENSE"
+    },
+    {
+      "repo": "https://github.com/digama0/mm-lean4.git",
+      "commit": "6a427edecb851cec04818848a755c0145a5f2e98",
+      "count": 19,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/zeramorphic/category-theory.git",
+      "commit": "6fd505ce3a3f8ed01594999fdac36bf0d1939c7c",
+      "count": 19,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/UofSC-Spring-2023-SCHC-411-H01/notes.git",
+      "commit": "72bc9ee3a0c93523fec747000cb89a6983f00afb",
+      "count": 18,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/alexkeizer/LeanMeetup.git",
+      "commit": "98bea524b3beaa38c37d61d1fa7592c24fa36c52",
+      "count": 18,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/loewenheim/projective-plane.git",
+      "commit": "7ade52678ac3df537f38d04de46db9aca752f3ca",
+      "count": 17,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/mariainesdff/skew_polynomials.git",
+      "commit": "16371a025f5c867f83ff258a22df5c0341793888",
+      "count": 16,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/robertylewis/leanclass.git",
+      "commit": "f609276675431388632d46619581bdb7c557be50",
+      "count": 16,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/JOSHCLUNE/VerusLeanStd.git",
+      "commit": "5d6e2b282c6edc077aa15430efe347a31616b377",
+      "count": 16,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/Junology/dijkstra.git",
+      "commit": "81543f27ea34811910c10871ecf7e6243f952b19",
+      "count": 16,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "7ea63c9f9a12b2814c5493acccf3d166305e7973",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/Junology/dijkstra/blob/81543f27ea34811910c10871ecf7e6243f952b19/LICENSE"
+    },
+    {
+      "repo": "https://github.com/siddhartha-gadgil/proofs-and-programs-2023.git",
+      "commit": "92fd2d8464d8687b5b0bcd7b17612440c304d19c",
+      "count": 15,
+      "status": "root_license_observed",
+      "license_candidate": "MIT",
+      "license_blob_sha": "433b4dbeadaff6d20823be3e73c23e0f347dbd11",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/siddhartha-gadgil/proofs-and-programs-2023/blob/92fd2d8464d8687b5b0bcd7b17612440c304d19c/LICENSE"
+    },
+    {
+      "repo": "https://github.com/riccardobrasca/kaplanski4.git",
+      "commit": "8ce06ea30eebf3d860376bd64d58163730445d82",
+      "count": 15,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/avigad/lamr.git",
+      "commit": "ede572b236b3188134d67a6ff2f93d8b639ac90d",
+      "count": 15,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/Julek/bucharest-lean-ac.git",
+      "commit": "74eb93786c19e75694b8a446d539bb728585eba8",
+      "count": 14,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/marcusrossel/weighted-tree-automata.git",
+      "commit": "4991f05d511bb98e2e8c26644c46b3d103ee2510",
+      "count": 14,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/rikitoro/FM2023_exercise.git",
+      "commit": "5f189bdf83b1e5fba19d25a36272bd87dfcdcc55",
+      "count": 14,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/JLimperg/regensburg-itp-school-2023.git",
+      "commit": "7307618fa6d85c090896d29021541cd67920d750",
+      "count": 13,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/JLimperg/regensburg-itp-school-2023/blob/7307618fa6d85c090896d29021541cd67920d750/LICENSE"
+    },
+    {
+      "repo": "https://github.com/fpvandoorn/LeanInRome.git",
+      "commit": "55e064179515cdc8f96fd8e82b2c106fb80e5c0e",
+      "count": 13,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/plumsirawit/basic-algebra.git",
+      "commit": "1af1dce64d6eade7635361dd5a7c1eda24ea6af7",
+      "count": 12,
+      "status": "root_license_observed",
+      "license_candidate": "MIT",
+      "license_blob_sha": "33da98f10e330668ab5190e27f1871c83a4ceeb6",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/plumsirawit/basic-algebra/blob/1af1dce64d6eade7635361dd5a7c1eda24ea6af7/LICENSE"
+    },
+    {
+      "repo": "https://github.com/marcusrossel/stlc.git",
+      "commit": "be4267bee7d356d3875b4c30d64fe627de7f83a7",
+      "count": 12,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/lurk-lab/YatimaStdLib.lean.git",
+      "commit": "3037f0c14128751b95510c2723f067ec7a494f08",
+      "count": 12,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/dupuisf/aoc2023.git",
+      "commit": "6d65860193cbb889b4f260cd0f6cd04d43f1cc59",
+      "count": 10,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/goens/lean-power-calc.git",
+      "commit": "b68b0f976d150a157030b01d1437a8e9cbf660fd",
+      "count": 9,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/ramyshahin/variability.git",
+      "commit": "ea811a1dd43062271ef66c1b8d29f5c2bc98d9bd",
+      "count": 9,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/mirkootter/lean-mt.git",
+      "commit": "8553958cbe6183e24e161e9f090ea376ebdd73cc",
+      "count": 9,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/JamesGallicchio/lean_rms.git",
+      "commit": "b2eba106861c05584458e01a241153abd30d0b5b",
+      "count": 9,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/cruhland/lean4-analysis.git",
+      "commit": "e48553c40a65962fa08f8a86a9001433bf422a62",
+      "count": 8,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/fpvandoorn/HausdorffSchoolLean.git",
+      "commit": "df1f295ee528dee88a26d22a6446c7cade7232f5",
+      "count": 8,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/fpvandoorn/HausdorffSchoolLean/blob/df1f295ee528dee88a26d22a6446c7cade7232f5/LICENSE"
+    },
+    {
+      "repo": "https://github.com/Vilin97/random_graphs.git",
+      "commit": "1a403704fb98abab33c848a08ca8c570585f24b0",
+      "count": 7,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/optimisticexquisite/lean-rsa-project.git",
+      "commit": "90bbe814568802ed4b5bcfc04516de36a1a1e50f",
+      "count": 7,
+      "status": "root_license_observed",
+      "license_candidate": "MIT",
+      "license_blob_sha": "e2d87ce2baf863e15641f549e44f2bdc80ca8d60",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/optimisticexquisite/lean-rsa-project/blob/90bbe814568802ed4b5bcfc04516de36a1a1e50f/LICENSE"
+    },
+    {
+      "repo": "https://github.com/leanprover-community/lean4-metaprogramming-book.git",
+      "commit": "4ffaf965bc5735b09250e626092329ad558e4d1f",
+      "count": 7,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "9c8f3ea0871e0bfe81da0fa6e7c1d7d156dc380e",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/leanprover-community/lean4-metaprogramming-book/blob/4ffaf965bc5735b09250e626092329ad558e4d1f/LICENSE"
+    },
+    {
+      "repo": "https://github.com/opencompl/egg-tactic-code.git",
+      "commit": "8b4aa748047a43213fc2c0dfca6b7af4a475f785",
+      "count": 6,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/PatrickMassot/GaloisConnectionGame.git",
+      "commit": "c25799a01b35601b41ddb8be28903f5d7ef2c521",
+      "count": 6,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/Human-Oriented-ATP/lean-tactics.git",
+      "commit": "a62b1d3dd89deaf243ff9536cb31a318ea91c628",
+      "count": 4,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/dwrensha/lean4-maze.git",
+      "commit": "79497250a226b05f0c9a9515f5ebe0da341a3121",
+      "count": 4,
+      "status": "root_license_observed",
+      "license_candidate": "Apache-2.0",
+      "license_blob_sha": "8dada3edaf50dbc082c9a125058f25def75e625a",
+      "license_path": "LICENSE",
+      "license_url": "https://github.com/dwrensha/lean4-maze/blob/79497250a226b05f0c9a9515f5ebe0da341a3121/LICENSE"
+    },
+    {
+      "repo": "https://github.com/benjaminfjones/reckonlean.git",
+      "commit": "8768f7342ba226cfc2d7b92e47432f1da66eff25",
+      "count": 4,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/lurk-lab/yatima.git",
+      "commit": "d9f20f51bca748878b8561661fe8bc19a7dba609",
+      "count": 3,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/SnO2WMaN/lean4-concatenation-theory.git",
+      "commit": "d349bba77cfdc254e83d5870fd7c0051f658c46a",
+      "count": 2,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/JOSHCLUNE/DuperDemo.git",
+      "commit": "d9b81acd15c4189db6013b03934c4234802e2933",
+      "count": 1,
+      "status": "no_root_license_retrieved"
+    },
+    {
+      "repo": "https://github.com/djvelleman/STG4.git",
+      "commit": "46767db4a44ce18bb801236279c9f9bf11b83632",
+      "count": 1,
+      "status": "no_root_license_retrieved"
+    }
+  ],
+  "afp_entry_pages": [
+    {
+      "entry": "AutoCorres2",
+      "declaration": "BSD License",
+      "url": "https://isa-afp.org/entries/AutoCorres2.html",
+      "scope": "current page, no archive release binding; individual file SPDX may differ",
+      "file_example": {
+        "url": "https://isa-afp.org/browser_info/current/AFP/AutoCorres2/Introduction_AutoCorres2.html",
+        "declaration": "BSD-2-Clause"
+      }
+    },
+    {
+      "entry": "JinjaThreads",
+      "declaration": "BSD License",
+      "url": "https://devel.isa-afp.org/entries/JinjaThreads.html",
+      "scope": "development page, no archive release binding"
+    },
+    {
+      "entry": "Crypto_Standards",
+      "declaration": "BSD License",
+      "url": "https://devel.isa-afp.org/entries/Crypto_Standards.html",
+      "scope": "development page, no archive release binding"
+    }
+  ],
+  "lean_workbook": {
+    "declaration": "Apache-2.0",
+    "url": "https://huggingface.co/datasets/internlm/Lean-Workbook/tree/5cd33def8ad900aeaf923859c76ce61dcf34f222",
+    "published_file_sha256": "577430f83caf094f1d9b99c9a3d18d92130fa21e74939d1b528b39c1927a7b0c",
+    "file_url": "https://huggingface.co/datasets/internlm/Lean-Workbook/blob/4db66c03298bb5a20b5b1e1923d8f42051a4851f/lean_workbook.json",
+    "scope": "upstream card and pointer observed; archived input not available for checksum verification"
+  },
+  "afp_policy_url": "https://isa-afp.org/download/",
+  "afp_license_url": "https://devel.isa-afp.org/about/",
+  "note": "Lean-Github license candidates are inferred from retrieved root LICENSE content at exact recorded commit; per-file terms not reviewed. For nonretrieved repositories the result is inconclusive."
+}

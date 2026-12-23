@@ -105,3 +105,7 @@ DynamicDatabase().trace_repository(
 ```
 
 再用 `lean_dojo_v2.lean_dojo.data_extraction.dataset` 转成 JSONL 后接入本仓库的 `clean` 管线。
+
+## P2 许可证证据审计
+
+见 [来源分组汇总](data/provenance/summary.json) 与 [固定版本证据清单](configs/provenance_evidence.json)。未取得原始文件和归档哈希的来源仍标为待核查，不自动授予许可；根目录许可证并非逐文件授权证明。

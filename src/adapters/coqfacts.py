@@ -21,7 +21,7 @@ _HEADER = re.compile(
     re.IGNORECASE,
 )
 _PROOF_PREFIX = re.compile(r"^\s*Proof\.\s*", re.IGNORECASE)
-_QED_SUFFIX = re.compile(r"\s*(?:Qed|Defined|Admitted)\.\s*$", re.IGNORECASE)
+_QED_SUFFIX = re.compile(r"\s*(Qed|Defined|Admitted|Abort)\.\s*$", re.IGNORECASE)
 
 
 class CoqFactsPropsProofsAdapter(Adapter):
@@ -46,9 +46,11 @@ class CoqFactsPropsProofsAdapter(Adapter):
         license_by_repo: dict[str, str] = {}
         if info_path.exists():
             for row in pq.read_table(info_path).to_pylist():
-                license_by_repo[row.get("symbolic_name") or ""] = (
-                    row.get("spdx-id") or "unknown"
-                )
+                repo = row.get("symbolic_name") or ""
+                license_value = row.get("spdx-id") or "unknown"
+                if repo in license_by_repo and license_by_repo[repo] != license_value:
+                    raise ValueError(f"Conflicting source licenses: {repo}")
+                license_by_repo[repo] = license_value
 
         table = pq.read_table(props_path)
         for row in table.to_pylist():
@@ -60,17 +62,20 @@ class CoqFactsPropsProofsAdapter(Adapter):
         header = _HEADER.match(proposition)
         symbolic_name = row.get("symbolic_name") or ""
 
+        end = _QED_SUFFIX.search(proof)
+        terminator = end.group(1) if end else None
         return {
             "prover": self.prover,
             "dataset": self.dataset,
             "theorem_name": header.group(2) if header else "",
             "statement": proposition.strip(),
-            "proof": _strip_proof(proof),
+            "proof": None if terminator and terminator.lower() in ("admitted", "abort") else _strip_proof(proof),
             "imports": (row.get("imports") or "").split(),
             "assertion_type": header.group(1).lower() if header else "theorem",
             "source": {
                 "file": row.get("filename") or "",
                 "symbolic_name": symbolic_name,
+                "proof_terminator": terminator,
             },
             "license": license_by_repo.get(symbolic_name, "unknown"),
         }

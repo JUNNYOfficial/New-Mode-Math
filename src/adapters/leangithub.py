@@ -2,7 +2,7 @@
 
 Reads `lean-github.parquet` (columns url/commit/file_path/full_name/start/end/
 tactic/state_before/state_after) and groups consecutive tactic steps by
-(url, file_path, full_name) into theorem-level records: the statement is the
+(url, commit, file_path, full_name) into theorem-level records: the statement is the
 initial `state_before` goal, the proof is the ordered tactic sequence.
 """
 
@@ -40,8 +40,8 @@ class LeanGithubAdapter(Adapter):
         path = source / "lean-github.parquet" if source.is_dir() else source
         df = pq.read_table(str(path)).to_pandas()
 
-        grouped = df.groupby(["url", "file_path", "full_name"], sort=False)
-        for (url, file_path, name), grp in grouped:
+        grouped = df.groupby(["url", "commit", "file_path", "full_name"], sort=False, dropna=False)
+        for (url, commit, file_path, name), grp in grouped:
             grp = grp.sort_values("start", key=lambda s: s.map(_start_key))
             tactics = [t for t in grp["tactic"].tolist() if isinstance(t, str) and t.strip()]
             statement = grp["state_before"].iloc[0] or ""
@@ -56,6 +56,6 @@ class LeanGithubAdapter(Adapter):
                 "source": {
                     "repo": url,
                     "file": file_path,
-                    "commit": grp["commit"].iloc[0] or "",
+                    "commit": commit if isinstance(commit, str) else "",
                 },
             }

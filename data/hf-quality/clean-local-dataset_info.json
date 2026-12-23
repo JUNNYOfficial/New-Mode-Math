@@ -1,0 +1,128 @@
+{
+  "additional_verification_summary_sha256": null,
+  "additional_verified_records": 0,
+  "base_view_records": 447147,
+  "combined": {
+    "content_sha256": "873a58a1ebd99f93326d92c1afc95992aba5371c4f7f0cc0b10c24cfbcb6c394",
+    "file_name": "all.parquet",
+    "local_only": true,
+    "num_examples": 447147
+  },
+  "compression": "GZIP",
+  "corpus_kind": "training_quality_view",
+  "description": "New-Mode-Math training quality view: clean",
+  "format": "parquet",
+  "license": "mixed (see per-record license and SOURCES.md)",
+  "publication_status": "local_export_only",
+  "quality_sha256": "5043f914c31d85e699d0c8abc612c37676ce363e5c8f985bc92fd4f8e4f31f9d",
+  "quality_view": "clean",
+  "splits": {
+    "clean": {
+      "content_sha256": "873a58a1ebd99f93326d92c1afc95992aba5371c4f7f0cc0b10c24cfbcb6c394",
+      "file_names": [
+        "clean-000.parquet",
+        "clean-001.parquet",
+        "clean-002.parquet",
+        "clean-003.parquet",
+        "clean-004.parquet",
+        "clean-005.parquet",
+        "clean-006.parquet",
+        "clean-007.parquet",
+        "clean-008.parquet",
+        "clean-009.parquet",
+        "clean-010.parquet",
+        "clean-011.parquet"
+      ],
+      "num_examples": 447147,
+      "parts": [
+        {
+          "bytes": 5476501,
+          "content_sha256": "58aa742c9d2ad887609208846dd6314dfdf1c4f8f1908295dad45db7264cf559",
+          "file_name": "clean-000.parquet",
+          "file_sha256": "1b8d307f1c1382601d153cf55b31643ee75d9c4e3c0ee4f3c601c198f8ed58f6",
+          "num_examples": 56729
+        },
+        {
+          "bytes": 5382596,
+          "content_sha256": "b48e4d35d81fcbe9ddc981ebf57c04bc4e2f8d4768d478cba738d42ff02115a0",
+          "file_name": "clean-001.parquet",
+          "file_sha256": "84e1fc069cd7b653d83082fa208e5699322f7f5e31e2e9d670af381015039f7a",
+          "num_examples": 37283
+        },
+        {
+          "bytes": 5465067,
+          "content_sha256": "2354e9f31dd02aa9ea4378b9b396677f9bd8511bc3a2f659bd0f5cc871d6cab0",
+          "file_name": "clean-002.parquet",
+          "file_sha256": "bedc6d7126c8d54c09a06be6e60ea38be811b1d2022c8d26796774861fd6b59f",
+          "num_examples": 50445
+        },
+        {
+          "bytes": 5359923,
+          "content_sha256": "bc1b34ce11de8791f078fa9a158f6e93d983a0279e7b277e5de84792958bccd4",
+          "file_name": "clean-003.parquet",
+          "file_sha256": "e4dd3f6d54d67e104bb787a443a8f6a13adb69e73e9735f426aca956957a2edf",
+          "num_examples": 37756
+        },
+        {
+          "bytes": 5470032,
+          "content_sha256": "3dd70ceefb4ee8ed8630af967c7cbbc2e46ef9c1869fa1956037ddba987b14b4",
+          "file_name": "clean-004.parquet",
+          "file_sha256": "2758aead2fdd6524c9772daa4f7c1779c0ed4b0d62144e03daa4256c24572570",
+          "num_examples": 44738
+        },
+        {
+          "bytes": 5211380,
+          "content_sha256": "4914235f5de0599fc27f020fc9274135f6205f8c784f2062f3dfcaa154c09535",
+          "file_name": "clean-005.parquet",
+          "file_sha256": "c3e2388ae6dae0726d55e5c031ef9b4976ea7b234bcbbea31eaec2457c12279d",
+          "num_examples": 40515
+        },
+        {
+          "bytes": 4534826,
+          "content_sha256": "5b87d8cfff26305a10fc579688b033eb6eb56f2c5df102e557626f4166389945",
+          "file_name": "clean-006.parquet",
+          "file_sha256": "8b016768ffd50b4eb980860021a0300d0aa4d644efc0b346eb856627eaa5057a",
+          "num_examples": 52875
+        },
+        {
+          "bytes": 5363192,
+          "content_sha256": "260506fa5fa576c1e63db2b1bb8ead0297187e6e9301826f3f78434227bf4f2d",
+          "file_name": "clean-007.parquet",
+          "file_sha256": "3222f50fba7a2b1829d6f73e3f41bc96a4cb041dea0f65e46b53f8db49bc4c8d",
+          "num_examples": 60578
+        },
+        {
+          "bytes": 5309607,
+          "content_sha256": "81446775dcf905217832120261499dc4e68d41a68f38dcceae830198a980f5d7",
+          "file_name": "clean-008.parquet",
+          "file_sha256": "552d03e40fa0c8829db0a35e7a078b792ffdd10c245d8ac0c1c845aa784176a4",
+          "num_examples": 44656
+        },
+        {
+          "bytes": 5294980,
+          "content_sha256": "a4402c15e05dc3d30f20e9c93ff34999df2ec6d320d29805780689fd56746c3b",
+          "file_name": "clean-009.parquet",
+          "file_sha256": "cfd9e1676aa1eca890fbbb814330d413183554679face59635a9494a85160976",
+          "num_examples": 10067
+        },
+        {
+          "bytes": 5221597,
+          "content_sha256": "61d94ec16fa743a1371eb735c0ab0f501eaddc807c7a07b56968debf8462d335",
+          "file_name": "clean-010.parquet",
+          "file_sha256": "bf3be1d050ab633bc3151696c7c6ed1088fa4eee7282305b85465fba534ad66c",
+          "num_examples": 10673
+        },
+        {
+          "bytes": 217765,
+          "content_sha256": "75f889b371a062a261fd9ccd7d8380000f11c0fc893b77e487f2dd70ceecfebd",
+          "file_name": "clean-011.parquet",
+          "file_sha256": "8796c2a52a124f7753519abc65d63644ee3becaf43fd7d3e3b6d2dc69c42d7c6",
+          "num_examples": 832
+        }
+      ]
+    }
+  },
+  "total_num_rows": 447147,
+  "training_partitions": "P0 train only",
+  "usage_note": "Filtered training view; no benchmark, validation, test or quarantine rows. Load only splits file_names, not combined alongside shards. This is an audit manifest for locally verified output; the clean Parquet shards are generated using src.export_quality_parquet and are not stored in Git."
+}

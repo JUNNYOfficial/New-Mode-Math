@@ -1,0 +1,55 @@
+{
+  "additional_verification_summary_sha256": "e6ea99727dbc685d73f557bb54cbae7439d72591a550e8c66c39e31270c73333",
+  "additional_verified_records": 3,
+  "base_view_records": 41717,
+  "combined": {
+    "content_sha256": "613b0749127399c5543e5b6e28352cf9fbda778e8b3a368b72babf57f0a21344",
+    "file_name": "all.parquet",
+    "local_only": true,
+    "num_examples": 41720
+  },
+  "compression": "GZIP",
+  "corpus_kind": "training_quality_view",
+  "description": "New-Mode-Math training quality view: verified_p2",
+  "format": "parquet",
+  "license": "mixed (see per-record license and SOURCES.md)",
+  "quality_sha256": "5043f914c31d85e699d0c8abc612c37676ce363e5c8f985bc92fd4f8e4f31f9d",
+  "quality_view": "verified_p2",
+  "splits": {
+    "verified_p2": {
+      "content_sha256": "613b0749127399c5543e5b6e28352cf9fbda778e8b3a368b72babf57f0a21344",
+      "file_names": [
+        "verified_p2-000.parquet",
+        "verified_p2-001.parquet",
+        "verified_p2-002.parquet"
+      ],
+      "num_examples": 41720,
+      "parts": [
+        {
+          "bytes": 5163144,
+          "content_sha256": "896f04c3d58d227057feca20bc8846207f3f7e865b3397b5d5e94c9a0ab9c4bc",
+          "file_name": "verified_p2-000.parquet",
+          "file_sha256": "599cf6f47384cbc67fdca25c72717a92304cb8f014ee21a20ed2df17b171fa1d",
+          "num_examples": 20832
+        },
+        {
+          "bytes": 5240193,
+          "content_sha256": "fc9f360eb15bf08092bf7bd64368e79ae7069c78bc8ab07ecffdcbda642f3830",
+          "file_name": "verified_p2-001.parquet",
+          "file_sha256": "adf39071aea7194a6dcdd51fef6031461601689e72377d026f1c85febc2cddb2",
+          "num_examples": 9988
+        },
+        {
+          "bytes": 5226451,
+          "content_sha256": "8fad7c398e938acf1f073c0267e39ef2253f51b1422c666bbc84d53cbef34f31",
+          "file_name": "verified_p2-002.parquet",
+          "file_sha256": "00aa50ba95000bcb9bcb235ba9bbc85eaea19702b47bcf1104c3db18a0b0db27",
+          "num_examples": 10900
+        }
+      ]
+    }
+  },
+  "total_num_rows": 41720,
+  "training_partitions": "P0 train only",
+  "usage_note": "Filtered training view; no benchmark, validation, test or quarantine rows. Load only splits file_names, not combined alongside shards."
+}

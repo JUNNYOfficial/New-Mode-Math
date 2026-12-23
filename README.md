@@ -91,6 +91,41 @@ python3 -m src.corpus_quality build --splits data/splits --verification data/ver
 
 策略为区分大小写的 Unicode token 三元组集合、16 个 MinHash、8 个 LSH band、Jaccard ≥ 0.85，并要求近似候选的数字和数学操作符序列一致。Lean 3/4 在评测匹配时使用共同 family；训练内仅同 prover。短文本仅做精确匹配，超过 64 条的 LSH 桶跳过并计数。命中是文本相似而非数学等价；未命中也不保证无污染。训练内排序优先真实验证、非占位形式证明、明确声明许可、来源线索，匹配对象未必最终保留。许可声明不代表法律核验；占位符识别为保守文本启发式，可能误报。完整记录仍可追溯。索引位从低至高为：形式证明、明确许可声明、来源线索、真实验证、评测匹配、训练内精确匹配、训练内近似匹配、可疑占位符。
 
+### P2：来源溯源、补充验证与独立 Parquet
+
+- [来源审计](data/provenance/summary.json) 覆盖全部 1,243,902 条记录、1,339 个来源分组；详细分组见 `data/provenance/groups.jsonl.gz`，实际取得的上游证据见 [provenance_evidence.json](configs/provenance_evidence.json)。
+- Lean-GitHub：144 个仓库固定版本逐一尝试获取根目录许可证；54 个版本成功取得文件（11,258 条记录），90 个版本未取得（9,751 条）。候选许可类型、commit、文件路径与 blob SHA 均有记录。根目录许可不能代替逐文件核对，未取得也不证明无许可证。
+- AFP：1,048 个条目独立分组；三个条目的当前/开发网页有 BSD 声明（17,347 条记录），但未绑定归档版本 2026-12-12，不能自动改写历史许可。AutoCorres2 示例文件的 SPDX 为 BSD-2-Clause，说明不能统一覆盖为 BSD-3-Clause。
+- Coq：135 个项目的已有逐行许可证标签组内一致，未重新取得每个上游原始许可证文件。Lean Workbook 上游数据卡声明 Apache-2.0，已记录固定页面及原始文件 SHA-256；本地原始文件不在，无法核对归档来源。LeanDojo 按 mathlib / Lean 依赖路径区分，源版本待核查。
+- [复杂度统计](data/provenance/complexity.json) 按证明器统计证明文本长度及现有步骤数分位数、领域标签分布。是文本规模代理指标，不是数学难度评级。
+- 修复后续 Coq 提取不再把 Admitted/Abort 当作有效证明，并保留终止符；Lean-GitHub 按仓库、commit、文件、定理名分组，避免跨版本拼接证明。现有归档因原始输入缺失没有重新清洗。
+
+补充 Lean core 验证：在不含隔离集且未进行过 core 检查的 16,120 条安全子集中，4 条通过，16,116 条未通过缺少项目上下文的检查，不等于原证明无效。在原 65,230 条真实验证记录基础上增加至 65,234 条；P1 索引不变，补充报告 [lean-core-extra-summary.json](data/verification/p2/lean-core-extra-summary.json) 独立保存。
+
+| Parquet 训练视图 | 记录数 | 发布状态 |
+|---|---:|---|
+| `verified_p2` | 41,720 | 3 个 Parquet 分片，含 3 条新增通过筛选的证明 |
+| `clean` | 447,147 | 本地已生成并全量回读验证；按命令生成，避免重复上传大语料 |
+
+使用 [verified_p2/dataset_info.json](data/hf-quality/verified_p2/dataset_info.json) 中的分片列表加载，勿重复读取合并本地文件：
+
+```python
+from datasets import load_dataset
+ds = load_dataset("parquet", data_files="data/hf-quality/verified_p2/verified_p2-*.parquet", split="train")
+```
+
+复现任意 P1 Parquet 视图（已有 Node 导出器会逐分片及合并文件全量回读并校验内容哈希）：
+
+```bash
+npm install --prefix scripts
+python3 -m src.export_quality_parquet --splits data/splits --quality data/quality --view clean --out data/hf-quality-local/clean
+python3 -m src.export_quality_parquet --splits data/splits --quality data/quality --view verified --extra-verification data/verification/p2 --out data/hf-quality-local/verified_p2
+python3 -m src.provenance --splits data/splits --evidence configs/provenance_evidence.json --out data/provenance-local/summary.json
+python3 -m src.audit_p2 --splits data/splits --quality data/quality --provenance data/provenance --evidence configs/provenance_evidence.json --verification data/verification/p2 --prior data/verification/lean-core.jsonl.gz --parquet data/hf-quality/verified_p2
+```
+
+复现补充验证需安装 Lean 4.12 core（`python3 -m scripts.verify_lean_p2 --splits data/splits --prior data/verification/lean-core.jsonl.gz --out data/verification-p2-local --lean lean`）。它不下载或执行外部项目代码。完整 Mathlib、Coq、Isabelle、HOL、Mizar 原生环境与原始固定源码仍需配置后才能真正全量编译。
+
 ## 目录结构
 
 ```
