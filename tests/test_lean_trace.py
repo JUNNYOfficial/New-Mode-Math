@@ -121,7 +121,13 @@ class LeanTraceTest(unittest.TestCase):
             info = json.loads((out/"dataset_info.json").read_text())
             self.assertEqual(info["total_num_rows"],2)
             self.assertIn("lean_trace_encoding",info)
-            legacy = subprocess.run(cmd+["--legacy-schema"],capture_output=True,text=True)
+            legacy_out = Path(tmp)/"legacy"
+            before = (out/"all.parquet").read_bytes()
+            legacy = subprocess.run(cmd[:3]+[str(legacy_out),"--include-deps","--legacy-schema"],capture_output=True,text=True)
+            self.assertFalse(legacy_out.exists())
+            blocked = subprocess.run(cmd,capture_output=True,text=True)
+            self.assertNotEqual(blocked.returncode,0)
+            self.assertEqual((out/"all.parquet").read_bytes(),before)
             self.assertNotEqual(legacy.returncode,0)
             self.assertIn("legacy schema would discard trace data",legacy.stderr)
             try:

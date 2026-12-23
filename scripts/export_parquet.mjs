@@ -1,18 +1,18 @@
-import { createReadStream, mkdirSync, renameSync, statSync, writeFileSync } from 'node:fs'
+import { createReadStream, mkdirSync, renameSync, statSync, writeFileSync, mkdtempSync, rmSync, existsSync, readdirSync, rmdirSync } from 'node:fs'
 import { createGunzip, gzipSync, gunzipSync } from 'node:zlib'
 import { createInterface } from 'node:readline'
 import { createHash } from 'node:crypto'
-import { join } from 'node:path'
+import { join, dirname, resolve } from 'node:path'
 import { ParquetWriter } from 'hyparquet-writer'
 import { fileWriter } from 'hyparquet-writer/src/node.js'
 import { asyncBufferFromFile, parquetMetadataAsync, parquetReadObjects } from 'hyparquet'
 
-const [input, output, ...args] = process.argv.slice(2)
+const [input, requestedOutput, ...args] = process.argv.slice(2)
 const includeDeps = args.includes("--include-deps")
 const legacySchema = args.includes("--legacy-schema")
 const traceColumns = ['tactics','premises','proof_states','proof_steps']
 const only = args.filter(a => !["--include-deps", "--legacy-schema"].includes(a))
-if (!input || !output) throw Error('Usage: node export.mjs processed_dir output_dir [source ...]')
+if (!input || !requestedOutput) throw Error('Usage: node export.mjs processed_dir output_dir [source ...]')
 const fs = await import('node:fs/promises')
 const columns = ['id','prover','dataset','theorem_name','statement','statement_nl','proof','imports','source','license','assertion_type','proof_len','num_steps','field']
 if (includeDeps) columns.push("deps", "deps_status")
@@ -21,7 +21,13 @@ const ints = new Set(['proof_len','num_steps'])
 const schema = [{ name:'schema', num_children:columns.length }, ...columns.map(name => ints.has(name) ?
   {name, type:'INT64', repetition_type:'OPTIONAL'} :
   {name, type:'BYTE_ARRAY', converted_type:'UTF8', repetition_type:'OPTIONAL'})]
-mkdirSync(output,{recursive:true})
+// Never overwrite a released or previous successful export. Stage files beside
+// the destination, and publish only after all read-back checks pass.
+const destination = resolve(requestedOutput)
+if (existsSync(destination) && readdirSync(destination).length) throw Error('output directory is not empty')
+mkdirSync(dirname(destination),{recursive:true})
+const output = mkdtempSync(join(dirname(destination), '.parquet-stage-'))
+process.on('exit', () => { if (existsSync(output)) rmSync(output,{recursive:true,force:true}) })
 // Match src.processed.collect: prefer plain JSONL, combine contiguous shards,
  // and reject whole-file/shard conflicts rather than double-counting.
 const groups=new Map()
@@ -130,4 +136,7 @@ info.combined.content_sha256=digest
 if (!legacySchema) info.lean_trace_encoding = 'JSON arrays in nullable UTF8 columns; null = unavailable'
 if (includeDeps) info.deps_encoding = 'JSON array of source labels; null = unknown; deps_status is evidence'
 writeFileSync(join(output,'dataset_info.json'),JSON.stringify(info,null,2)+'\n')
-console.log('verified entire combined file',total,statSync(join(output,'all.parquet')).size)
+const verifiedBytes = statSync(join(output,'all.parquet')).size
+if (existsSync(destination)) rmdirSync(destination) // refuses nonempty destinations
+renameSync(output,destination)
+console.log('verified entire combined file',total,verifiedBytes)

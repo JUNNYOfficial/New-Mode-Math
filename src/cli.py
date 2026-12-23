@@ -25,9 +25,11 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
 
     ls = sub.add_parser("list-datasets", help="list registered datasets")
+    ls.add_argument("--registry", help="alternate data registry JSON")
     ls.add_argument("--json", action="store_true", help="print raw JSON")
 
     clean = sub.add_parser("clean", help="run the cleaning pipeline on a raw dataset")
+    clean.add_argument("--registry", help="alternate data registry JSON")
     clean.add_argument("--dataset", required=True, help="dataset name from configs/datasets.json")
     clean.add_argument("--raw", required=True, help="path to raw source file/dir")
     clean.add_argument("--out", required=True, help="output JSONL path")
@@ -93,7 +95,7 @@ def main(argv: list[str] | None = None) -> None:
     args = build_parser().parse_args(argv)
 
     if args.command == "list-datasets":
-        datasets = load_datasets()
+        datasets = load_datasets(args.registry)
         if args.json:
             print(json.dumps(datasets, indent=2, ensure_ascii=False))
             return
@@ -105,7 +107,7 @@ def main(argv: list[str] | None = None) -> None:
             )
 
     elif args.command == "clean":
-        dataset_entry = get_dataset(args.dataset)
+        dataset_entry = get_dataset(args.dataset, args.registry)
         options = {
             "require_proof": args.require_proof,
             "min_statement_len": args.min_statement_len,

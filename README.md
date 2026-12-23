@@ -307,7 +307,7 @@ PyArrow 新导出包含可空 deps JSON 字符串及状态；Node 导出可加 `
 
 ### Lean 结构化轨迹（新清洗）
 
-- LeanDojo：已有的 `corpus.jsonl` 是文件内声明目录，不把文件级 premises 当作已用前提；若声明含 `traced_tactics` 则保留。显式传入 LeanDojo 的 theorem split JSON 可读取其原始 tactic、annotated_tactic 和 state_before/state_after；须使用对应 Lean 版本的 dataset entry（新注册候选 `leandojo-lean4`，尚未归档，许可待查）。该格式可能只有初始 goal，`source.statement_kind=initial_goal`，拼接 tactic 不等于可编译脚本。
+- LeanDojo：已有的 `corpus.jsonl` 是文件内声明目录，不把文件级 premises 当作已用前提；若声明含 `traced_tactics` 则保留。显式传入 LeanDojo 的 theorem split JSON 可读取其原始 tactic、annotated_tactic 和 state_before/state_after；须使用对应 Lean 版本的 dataset entry（独立实验注册表 `configs/lean-trace-datasets.json` 中的候选 `leandojo-lean4`，尚未归档，许可待查）。该格式可能只有初始 goal，`source.statement_kind=initial_goal`，拼接 tactic 不等于可编译脚本。
 - Lean-GitHub：保留按位置排序的 tactic、前后状态和可用位置；上游无 premise 注解时为 null。Lean Workbook 保留原始 tactic 数组，不推测 proof state。
 - Mathlib / mathlib4 的 .lean 文件仍走 lexical adapter；没有原生 trace 时字段缺失/null，不按换行伪造 tactic、premise 或状态。
 - 空数组表示上游明确提供空列表，null/缺失表示未提供。前提对象是观察到的引用，不保证穷尽依赖。
@@ -317,7 +317,7 @@ PyArrow 新导出包含可空 deps JSON 字符串及状态；Node 导出可加 `
 
 ```bash
 # 已取得固定版本 LeanDojo Lean4 分区 JSON 后，单独生成评测/审计数据
-python -m src clean --dataset leandojo-lean4 --raw /path/to/test.json \
+python -m src clean --registry configs/lean-trace-datasets.json --dataset leandojo-lean4 --raw /path/to/test.json \
   --out /tmp/leandojo-audit/leandojo-lean4.jsonl --on-error raise
 ```
 
