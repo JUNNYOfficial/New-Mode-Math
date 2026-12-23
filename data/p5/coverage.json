@@ -1,0 +1,375 @@
+{
+  "datasets": {
+    "afp": {
+      "native_replay_unresolved": 283056,
+      "revision": "2026-12-12",
+      "status_counts": {
+        "native_replay_pending": 283056
+      },
+      "url": "https://www.isa-afp.org/"
+    },
+    "coq-facts-props-proofs": {
+      "native_replay_unresolved": 165978,
+      "revision": "d8e17b6f83e5feaafbf6408013f2528b8c24d86b",
+      "status_counts": {
+        "native_replay_pending": 165978
+      },
+      "url": "https://huggingface.co/datasets/florath/coq-facts-props-proofs-gen0-v1"
+    },
+    "hol-light": {
+      "native_replay_unresolved": 35647,
+      "revision": "main",
+      "status_counts": {
+        "native_replay_pending": 35647
+      },
+      "url": "https://huggingface.co/datasets/phanerozoic/HOL-Light"
+    },
+    "hol4": {
+      "native_replay_unresolved": 59568,
+      "revision": "main",
+      "status_counts": {
+        "native_replay_pending": 59568
+      },
+      "url": "https://huggingface.co/datasets/phanerozoic/HOL4"
+    },
+    "isetmm": {
+      "native_replay_unresolved": 0,
+      "revision": "e2dd60be005e44d7f2cd549e22eaf711c4c32b04",
+      "status_counts": {
+        "native_metamath_verified": 16595
+      },
+      "url": "https://github.com/metamath/set.mm"
+    },
+    "lean-github": {
+      "native_replay_unresolved": 20993,
+      "revision": "main",
+      "status_counts": {
+        "core_attempt_failed": 45,
+        "lean_core_verified": 16,
+        "native_replay_pending": 20948
+      },
+      "url": "https://huggingface.co/datasets/InternLM/Lean-GitHub"
+    },
+    "lean-workbook": {
+      "native_replay_unresolved": 12823,
+      "revision": "main",
+      "status_counts": {
+        "core_attempt_failed": 26,
+        "native_replay_pending": 12797,
+        "no_proof": 127391
+      },
+      "url": "https://huggingface.co/datasets/InternLM/Lean-Workbook"
+    },
+    "leandojo": {
+      "native_replay_unresolved": 55,
+      "revision": "10114157",
+      "status_counts": {
+        "native_replay_pending": 55,
+        "no_proof": 97674
+      },
+      "url": "https://github.com/lean-dojo/LeanDojo"
+    },
+    "mathcomp": {
+      "native_replay_unresolved": 16054,
+      "revision": "c9ddb279ea2bc4f15f6dc968c0a2ae2a3dd65e38",
+      "status_counts": {
+        "native_replay_pending": 16054
+      },
+      "url": "https://github.com/math-comp/math-comp"
+    },
+    "mathlib": {
+      "native_replay_unresolved": 70448,
+      "revision": "65a1391a0106c9204fe45bc73a039f056558cb83",
+      "status_counts": {
+        "native_replay_pending": 70448
+      },
+      "url": "https://github.com/leanprover-community/mathlib"
+    },
+    "mathlib4": {
+      "native_replay_unresolved": 183695,
+      "revision": "e6a7f414813163f9588500eb7eb4fa0bce139429",
+      "status_counts": {
+        "core_attempt_failed": 28112,
+        "lean_core_verified": 36,
+        "native_replay_pending": 155583
+      },
+      "url": "https://github.com/leanprover-community/mathlib4"
+    },
+    "minif2f": {
+      "native_replay_unresolved": 155,
+      "revision": "4e433ff5cadff23f9911a2bb5bbab2d351ce5554",
+      "status_counts": {
+        "native_replay_pending": 155,
+        "no_proof": 334
+      },
+      "url": "https://github.com/openai/miniF2F"
+    },
+    "mizar-mml": {
+      "native_replay_unresolved": 76840,
+      "revision": null,
+      "status_counts": {
+        "native_replay_pending": 76840
+      },
+      "url": "https://mizar.uwb.edu.pl/system/"
+    },
+    "naturalproofs": {
+      "native_replay_unresolved": 0,
+      "revision": null,
+      "status_counts": {
+        "informal_proof": 27588
+      },
+      "url": "https://doi.org/10.5281/zenodo.4632538"
+    },
+    "proofnet": {
+      "native_replay_unresolved": 0,
+      "revision": "509ad79710ed4f46ff5c282ed5640c1aa9ac3f30",
+      "status_counts": {
+        "informal_proof": 369
+      },
+      "url": "https://github.com/zhangir-azerbayev/ProofNet"
+    },
+    "setmm": {
+      "native_replay_unresolved": 0,
+      "revision": "e2dd60be005e44d7f2cd549e22eaf711c4c32b04",
+      "status_counts": {
+        "native_metamath_verified": 48587
+      },
+      "url": "https://github.com/metamath/set.mm"
+    }
+  },
+  "ledger_sha256": "031ef04463b3c9d187a6739735803c731f70633f2da42afd3704e774cacd075f",
+  "note": "Every P0 record classified; prior native and core results retained separately. Core failures are unresolved, not invalid source proofs. Pending records need pinned source context and a native replay of the actual extracted statement/proof.",
+  "partitions": {
+    "benchmark_test": {
+      "informal_proof": 185,
+      "native_replay_pending": 73,
+      "no_proof": 172
+    },
+    "benchmark_valid": {
+      "informal_proof": 184,
+      "native_replay_pending": 82,
+      "no_proof": 162
+    },
+    "quarantine": {
+      "native_replay_pending": 48250,
+      "no_proof": 4
+    },
+    "test": {
+      "core_attempt_failed": 1410,
+      "informal_proof": 1361,
+      "lean_core_verified": 2,
+      "native_metamath_verified": 3219,
+      "native_replay_pending": 42403,
+      "no_proof": 11256
+    },
+    "train": {
+      "core_attempt_failed": 25264,
+      "informal_proof": 24842,
+      "lean_core_verified": 44,
+      "native_metamath_verified": 58635,
+      "native_replay_pending": 764006,
+      "no_proof": 202574
+    },
+    "valid": {
+      "core_attempt_failed": 1509,
+      "informal_proof": 1385,
+      "lean_core_verified": 6,
+      "native_metamath_verified": 3328,
+      "native_replay_pending": 42315,
+      "no_proof": 11231
+    }
+  },
+  "policy": "p5_coverage_v1",
+  "registry_sha256": "3d34aba24c4a1567e50989618bf1f8f6980b6e9b0eecd7355beeaa31368f7a8e",
+  "shards": {
+    "benchmark_test.jsonl.gz": {
+      "sha256": "226ce1d84adb74c9def3ada6127f966189f75331f41c8e2a93f1519ac9746f4f",
+      "status_counts": {
+        "informal_proof": 185,
+        "native_replay_pending": 73,
+        "no_proof": 172
+      }
+    },
+    "benchmark_valid.jsonl.gz": {
+      "sha256": "58a403145bc5afb0136b331a777c564a8d32512b3341e7d1326322cab6a89c07",
+      "status_counts": {
+        "informal_proof": 184,
+        "native_replay_pending": 82,
+        "no_proof": 162
+      }
+    },
+    "quarantine-000.jsonl.gz": {
+      "sha256": "fce992f7a9bf245843ec7ca78eac2ad1c909aa1fb5f88a6d4d26530b9add8671",
+      "status_counts": {
+        "native_replay_pending": 19996,
+        "no_proof": 4
+      }
+    },
+    "quarantine-001.jsonl.gz": {
+      "sha256": "552832ab81da3278ff63dc724b16d10c377309da9371360701d52337c1896caf",
+      "status_counts": {
+        "native_replay_pending": 20000
+      }
+    },
+    "quarantine-002.jsonl.gz": {
+      "sha256": "924c1cb35faa4ac9036c108ac192375ff3c0358ffe3ff9d3697479a235212e76",
+      "status_counts": {
+        "native_replay_pending": 8254
+      }
+    },
+    "test.jsonl.gz": {
+      "sha256": "5242749cfe5133c117ebf2a6e8e429e7aa25f7864c58e29f368c481593f6ca9f",
+      "status_counts": {
+        "core_attempt_failed": 1410,
+        "informal_proof": 1361,
+        "lean_core_verified": 2,
+        "native_metamath_verified": 3219,
+        "native_replay_pending": 42403,
+        "no_proof": 11256
+      }
+    },
+    "train-000.jsonl.gz": {
+      "sha256": "640ea038dd02c54c9e5a84acbaf58d0399b6e41cc94ddec5e0395d0ba106aab6",
+      "status_counts": {
+        "native_replay_pending": 100000
+      }
+    },
+    "train-001.jsonl.gz": {
+      "sha256": "c2de92675c0af0461ed13459bda77ac3c21fa6b0a27559a7358d2b53ac62e93f",
+      "status_counts": {
+        "native_replay_pending": 100000
+      }
+    },
+    "train-002.jsonl.gz": {
+      "sha256": "aae6cbbbac78ebe40df62853466a2a5bfd4aede8c091d8417be26bb171ef5335",
+      "status_counts": {
+        "native_replay_pending": 100000
+      }
+    },
+    "train-003.jsonl.gz": {
+      "sha256": "f5f9dd6f3909f96ef6e1310199927b5fb9dabac72fd0916619cbddbd1fe2c50a",
+      "status_counts": {
+        "native_replay_pending": 100000
+      }
+    },
+    "train-004.jsonl.gz": {
+      "sha256": "9b4460476cb72de23485ed4c6b8a01b9f7bba599adf88728a84e8c5ffa20dedf",
+      "status_counts": {
+        "native_replay_pending": 50000
+      }
+    },
+    "train-005.jsonl.gz": {
+      "sha256": "0d4274bc0219ca4d12d38af4b873e1f5f65465f6854ad6e40b3990faa776d8d9",
+      "status_counts": {
+        "native_metamath_verified": 10035,
+        "native_replay_pending": 39965
+      }
+    },
+    "train-006.jsonl.gz": {
+      "sha256": "d6a3f80350e4dea67cab84c0ef7c7edeeb0b7759a8bac64eda5ce9f901f7a574",
+      "status_counts": {
+        "core_attempt_failed": 48,
+        "lean_core_verified": 14,
+        "native_metamath_verified": 4923,
+        "native_replay_pending": 21058,
+        "no_proof": 23956
+      }
+    },
+    "train-007.jsonl.gz": {
+      "sha256": "456f873c1b6caa686b693cc4012ef57f53f58285c86979c634c648256dce5b90",
+      "status_counts": {
+        "core_attempt_failed": 9,
+        "native_replay_pending": 4570,
+        "no_proof": 45418
+      }
+    },
+    "train-008.jsonl.gz": {
+      "sha256": "f1f4072d6a14109b1a34303ef5949ed419b46a620c2d8a5f759c4c820bebc99a",
+      "status_counts": {
+        "core_attempt_failed": 7,
+        "native_replay_pending": 4778,
+        "no_proof": 95209
+      }
+    },
+    "train-009.jsonl.gz": {
+      "sha256": "42278d8effc355ac634190ebca481b2e8624611f4f5de1d02ad0bc0fef0adebe",
+      "status_counts": {
+        "native_replay_pending": 50990,
+        "no_proof": 37991
+      }
+    },
+    "train-010.jsonl.gz": {
+      "sha256": "98c04f2ee8e8a579fa5a8dde3be4ab0cff3a82e062988a92e0d814e5e3374101",
+      "status_counts": {
+        "core_attempt_failed": 13652,
+        "lean_core_verified": 29,
+        "native_replay_pending": 67517
+      }
+    },
+    "train-011.jsonl.gz": {
+      "sha256": "5abe7e56856c678e021119c68a3eac4905de1a8b95f2d48de714dcb54f39cea9",
+      "status_counts": {
+        "core_attempt_failed": 7025,
+        "native_replay_pending": 34860
+      }
+    },
+    "train-012.jsonl.gz": {
+      "sha256": "333ce65d818183cb5892a20287a17c38094e0925627b30a9bb3656e3ac8c9fd6",
+      "status_counts": {
+        "core_attempt_failed": 4523,
+        "lean_core_verified": 1,
+        "native_replay_pending": 39465
+      }
+    },
+    "train-013.jsonl.gz": {
+      "sha256": "8665744b947ae01835c4df9d1cdf39671362b7b0cd9c08d49cdb3caa271a8d27",
+      "status_counts": {
+        "native_replay_pending": 25000
+      }
+    },
+    "train-014.jsonl.gz": {
+      "sha256": "84fc370d48f08410e57988ef8250235e7b6208fc4e75deedaedafc57bc974ab2",
+      "status_counts": {
+        "native_replay_pending": 25000
+      }
+    },
+    "train-015.jsonl.gz": {
+      "sha256": "463036b80b283e1570c492e1f80cc66dda3a831f7082974b6e528a709b577e72",
+      "status_counts": {
+        "informal_proof": 24197,
+        "native_replay_pending": 803
+      }
+    },
+    "train-016.jsonl.gz": {
+      "sha256": "e061b087c262edba6a86b594f6c0fd762e8f5c620174ed9d5e53f6e039014adc",
+      "status_counts": {
+        "informal_proof": 645,
+        "native_metamath_verified": 24021
+      }
+    },
+    "train-017.jsonl.gz": {
+      "sha256": "fbf8d48fac4b054e2370c35a7de63af0dab8f5e6ea6f5341d0bda58b8689cbce",
+      "status_counts": {
+        "native_metamath_verified": 19656
+      }
+    },
+    "valid.jsonl.gz": {
+      "sha256": "2afd5a4eeb4f5cdfe60602c7e70a0c22c667e8cd93f3506a0ef0b5780d856604",
+      "status_counts": {
+        "core_attempt_failed": 1509,
+        "informal_proof": 1385,
+        "lean_core_verified": 6,
+        "native_metamath_verified": 3328,
+        "native_replay_pending": 42315,
+        "no_proof": 11231
+      }
+    }
+  },
+  "total": 1243902,
+  "verification_sha256": {
+    "isetmm/records.jsonl.gz": "36d8ff1c843d9b047db2f456d360d9c966c38d8d0383f69b4154859268e888ef",
+    "lean-core.jsonl.gz": "090ed6619ae3b9d07202978aaabe2a90d3672c689deda561d1dc17fc4001707e",
+    "p2/lean-core-extra.jsonl.gz": "4a63599eb55db44d19c523f80d8284f9e43c054a3346228e008474f20193e55a",
+    "setmm/records.jsonl.gz": "9063a10acbfbfdc3e5abce9a9d49ad85a21e85139d2a68e29ef9aa621d7adb09"
+  }
+}

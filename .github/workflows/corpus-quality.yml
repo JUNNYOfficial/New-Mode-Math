@@ -10,6 +10,7 @@ on:
       - 'data/provenance/**'
       - 'data/verification/**'
       - 'data/hf-quality/**'
+      - 'data/p5/**'
       - 'data/p4/**'
       - 'data/p4-candidates/**'
       - 'data/graph/**'
@@ -27,6 +28,7 @@ on:
       - 'data/provenance/**'
       - 'data/verification/**'
       - 'data/hf-quality/**'
+      - 'data/p5/**'
       - 'data/p4/**'
       - 'data/p4-candidates/**'
       - 'data/graph/**'
@@ -67,3 +69,8 @@ jobs:
         run: python -m src.audit_p4 --splits data/splits --graph data/graph --p4 data/p4
       - name: Validate P4 lexical review artifacts
         run: python -m src.audit_p4_candidates --splits data/splits --quality data/quality --p4 data/p4 --graph data/graph --candidates data/p4-candidates
+      - name: Reproduce P5 coverage and stricter evaluation index
+        run: |
+          python -m src.p5 audit --splits data/splits --verification data/verification \
+            --extra data/verification/p2 --registry configs/datasets.json \
+            --p4 data/p4 --graph data/graph --out data/p5

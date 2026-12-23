@@ -206,6 +206,17 @@ python3 -m src.audit_p4 --splits data/splits --graph data/graph --p4 data/p4
 python3 -m src.audit_p4_candidates --splits data/splits --quality data/quality --p4 data/p4 --graph data/graph --candidates data/p4-candidates
 ```
 
+
+### P5：全量验证覆盖与结构化评测视图
+
+[详细报告](data/p5/README.md)｜[覆盖清单](data/p5/coverage.json)｜[原生重跑回执](data/p5/native-replay.json)｜[评测清单](data/p5/evaluation.json)。
+
+本轮重新执行固定库 Metamath 原生验证，归档 65,182 条全部通过；对 P0 的 1,243,902 条逐记录归类，
+区分原生验证、Lean 核心验证、失败尝试、缺少环境、无证明及非形式化证明。P4 上新增保守的
+类型化变量改名结构筛查，保留 2,914 条验证和 3,055 条测试目标，以训练证明步数分位数分层。
+这不是完整语义等价验证或独立评测集；其他证明器的完整原生重放仍待恢复固定项目环境。
+P5 自动审计纳入 CI，变更输入时要求重建，不覆盖 P0/P4 或 Hugging Face 原有数据。
+
 ## 目录结构
 
 ```

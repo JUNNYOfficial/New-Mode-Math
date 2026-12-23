@@ -1,0 +1,47 @@
+{
+  "counts": {
+    "test": {
+      "earlier_shape_candidate": 3,
+      "same_split_shape_candidate": 201,
+      "selected": 3055
+    },
+    "validation": {
+      "earlier_shape_candidate": 1,
+      "same_split_shape_candidate": 344,
+      "selected": 2914
+    }
+  },
+  "graph_sha256": "85f2f57db8bce0fc0bee21f6f93e9e1135a6c49d8bbe9dd5fdaef259e5a7e806",
+  "index_sha256": "5c85578251e97518c86ecbdd244d37f77a779d77a37e4f173b90c47ef4f24fcf",
+  "note": "Typed variable renaming of statement and ordered essential hypotheses; disjointness conditions and semantic equivalence not checked. Collision groups are conservative review candidates, not equivalence proofs. Earlier source context included. Difficulty is proof-length proxy only. P4 view, not IID or independent benchmark.",
+  "p4_sha256": "1cfc10046762a5d95e31dd08047d00d178802ae0c18801fd4bcc1e39bebb4b51",
+  "policy": "p5_typed_shape_eval_v1",
+  "thresholds_train_only": {
+    "isetmm": {
+      "p25": 24,
+      "p50": 86,
+      "p75": 349,
+      "p90": 1233,
+      "p99": 8359
+    },
+    "setmm": {
+      "p25": 42,
+      "p50": 165,
+      "p75": 673,
+      "p90": 2339,
+      "p99": 20918
+    }
+  },
+  "tiers": {
+    "test": {
+      "long": 1303,
+      "medium": 1547,
+      "short": 205
+    },
+    "validation": {
+      "long": 998,
+      "medium": 1599,
+      "short": 317
+    }
+  }
+}
