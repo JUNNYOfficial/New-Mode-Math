@@ -8,9 +8,14 @@ Lean / Coq / Isabelle / Metamath / HOL 的、可复现的**清洗后训练语料
 1. **检索现有数据集** —— 以 `configs/datasets.json` 作为注册表；`status` 标记核对状态：`seed`（待核对）、`verified`（已核对）、`excluded`（已排除）。
 2. **二次清洗** —— 通过本仓库的管线把异构原始数据归一化到统一 schema，再经过去重 / 过滤 / 校验产出干净 JSONL。
 
-筛选原则：**凡捆绑第三方项目、且许可证与捆绑源码不兼容的数据集，一律排除（`excluded`）并换成许可证干净的来源**（例如 CoqGym 因捆绑混合许可证的第三方项目被排除，改采 `coq-facts-props-proofs` 与 `mathcomp`）。
+筛选原则：**凡捆绑第三方项目、且许可证与捆绑源码不兼容的数据集，一律排除（`excluded`）并换成具有可追溯许可信息的候选来源**（例如 CoqGym 因捆绑混合许可证的第三方项目被排除，改采 `coq-facts-props-proofs` 与 `mathcomp`）。
 
 ## 数据与来源
+
+- [GitHub 发布版本与变更记录](CHANGELOG.md)
+- [Hugging Face 数据集](https://huggingface.co/datasets/AperLumen/theorem-proving-corpus)
+- [数据目录、加载方法与 Git ignore 策略](data/README.md)
+
 
 清洗后的数据以 gzip 压缩的 JSONL 形式放在 `data/processed/*.jsonl.gz` 和 `data/processed/*.jsonl.partNNNN.gz`（原始 `.jsonl` 未纳入版本库，可用管线一键复现）。**每条记录都带 `license` 字段**标明其来源许可证；各数据集的具体来源、许可证与清洗方式详见 [SOURCES.md](SOURCES.md)。
 
@@ -179,7 +184,7 @@ python3 -m src.hf_p3 --steps data/steps-local --out data/hf-p3-local
 python3 -m src.curriculum build --splits data/splits --quality data/quality --graph data/graph-local --extra data/verification/p2 --out data/curriculum-local
 ```
 
-P3 不重写 P0 分区、P1 索引或 P2 原生验证结果。HF 数据包为 GitHub 上可直接加载、可复制到 Hub 的版本化 JSONL，尚未上传外部 Hugging Face Hub。
+P3 不重写 P0 分区、P1 索引或 P2 原生验证结果。P3 版本化 JSONL 包保存在 GitHub；其完整包未独立上传 Hub。后续 P4 的独立 CC0 Metamath Parquet 已外部发布（见下文）。
 
 ### P4：依赖感知切分、完整复核及 Hugging Face 发布
 
@@ -239,7 +244,10 @@ P5 自动审计纳入 CI，变更输入时要求重建，不覆盖 P0/P4 或 Hug
 │       └── metamath.py        # Metamath .mm 解析
 ├── data/
 │   ├── raw/                   # 原始数据（gitignore）
-│   └── processed/             # 清洗后 JSONL（gitignore）
+│   ├── processed/             # 压缩 JSONL 归档；未压缩 .jsonl 忽略
+│   ├── hf/                    # 分来源 Parquet 与清单；all.parquet 本地生成
+│   ├── splits/                # P0 固定分区
+│   └── README.md              # 数据目录、审计和复现说明
 └── tests/                     # 样例数据 + 单元测试
 ```
 
@@ -295,7 +303,7 @@ PyArrow 新导出包含可空 deps JSON 字符串及状态；Node 导出可加 `
 
 ## 用法
 
-仅用标准库，无需安装依赖。
+核心 JSONL 清洗与部分审计只用 Python 标准库；Parquet 导入/导出需要 PyArrow（或 Node 导出工具），P1 相似度扫描需要 C++17，原生证明验证需要相应证明器及工程上下文。
 
 ```bash
 # 查看已注册数据集
@@ -334,15 +342,29 @@ python -m unittest discover -s tests -t .
 ## 如何新增数据集 / 适配器
 
 1. 在 `configs/datasets.json` 增加一个条目；若原始数据是 JSONL，用 `adapter=jsonl` 并配置 `field_map`（右侧支持点路径）。
-2. 若格式不同（如 CoqGym、PISA、HOL Light 的 TFRecord），在 `src/adapters/` 新增一个 `Adapter` 子类，并在 `get_adapter` 中注册。
+2. 若是尚未支持的新格式（例如额外 TFRecord 来源；须先核对许可），在 `src/adapters/` 新增一个 `Adapter` 子类，并在 `get_adapter` 中注册。
 3. 在 `src/stages.py` 新增清洗阶段函数，并加入 `_STAGES` 分发表即可被 `--stages` 调用。
 
-## 后续路线
+## 当前实现与后续路线
 
-- 完成「检索」阶段：核对注册表各条目的 URL、许可证、规模与字段，补充遗漏数据集。
-- 补充适配器：LeanDojo / CoqGym / PISA / HOL Light（TFRecord）等。
-- Metamath 压缩证明（RPN）解压、近似候选审计（非破坏性文本相似、需语义核验）、基于真实编译器（`lean` / `coqc` 等）的语法编译校验。
-- 输出 HuggingFace `datasets` 兼容格式与分片。
+| 功能 | 当前状态 |
+|---|---|
+| 数据注册表、统一 schema 与 16 个已归档来源 | 已实现；部分来源许可/历史版本仍待核查 |
+| LeanDojo / PISA / Lean / Coq / Isabelle / HOL 等适配器 | 已实现；PISA 适配器存在不等于 PISA 已归档 |
+| HOL4 / HOL Light | 已实现 Parquet 适配器，95,215 条历史归档可从固定镜像重放；未原生编译 |
+| CoqGym | 明确排除，不在待接入清单；采用 Coq Facts 与 MathComp |
+| Metamath 压缩证明解码、原生校验、依赖审计 | 已完成归档 65,182 条原生验证；P4 65,162 条已发布 |
+| Parquet / Hugging Face datasets 导出 | 已实现，GitHub 分来源 Parquet 已发布；HF P4 独立分支已发布并回读 |
+| 非破坏性近似候选筛查 | 已实现；不等于语义等价或完全无泄漏 |
+| 定理级前提索引、P5 评测视图 | 已实现 Metamath 直接依赖；其他证明器依赖证据仍不完整 |
+
+下一步优先推进：
+
+1. 恢复固定版本的 Lean / Coq / Isabelle / HOL 等原生工程，逐条重放实际归档证明。
+2. 完成未知、混合及逐文件许可复核；保持历史审计证据与数据版本绑定。
+3. 研究跨证明器经形式化验证的语义等价、依赖提取及评测泄漏检测。
+4. 扩展经许可审核且有明确版本的新来源；不重新引入已排除的 CoqGym。
+5. 完善增量审计、版本发布及独立评测；不覆盖已发布的固定数据版本。
 
 ## 格式、分类与编译检查
 
