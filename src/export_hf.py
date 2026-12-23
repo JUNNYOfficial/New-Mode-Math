@@ -4,7 +4,7 @@ Produces `data/hf/<name>.parquet` for each source dataset, a combined
 `data/hf/all.parquet`, and `data/hf/dataset_info.json`.
 
 To keep a single uniform schema across all sources, the nested `source`
-(struct) and `imports` (list) fields are stored as JSON strings. Load with:
+(struct), imports, deps, and Lean trace arrays are stored as JSON strings. Load with:
 
     from datasets import load_dataset
     ds = load_dataset("parquet", data_files="data/hf/all.parquet", split="train")
@@ -48,6 +48,10 @@ CANONICAL = [
     ("field", pa.string()),
     ("deps", pa.string()),
     ("deps_status", pa.string()),
+    ("tactics", pa.string()),
+    ("premises", pa.string()),
+    ("proof_states", pa.string()),
+    ("proof_steps", pa.string()),
 ]
 
 
@@ -59,6 +63,11 @@ def _normalize(record: dict) -> dict:
         record["imports"] = json.dumps(record["imports"], ensure_ascii=False)
     if isinstance(record.get("deps"), list):
         record["deps"] = json.dumps(record["deps"], ensure_ascii=False)
+    for key in ("tactics", "premises", "proof_states", "proof_steps"):
+        if record.get(key) is not None:
+            if not isinstance(record[key], list):
+                raise ValueError(f"{key} must be a JSON array")
+            record[key] = json.dumps(record[key], ensure_ascii=False)
     return record
 
 
@@ -104,6 +113,7 @@ def export(processed: Path = PROCESSED_DIR, out: Path = HF_DIR,
         "training_partitions": "data/splits/meta.json",
         "usage_note": "Full archive includes benchmark/quarantine; use data/splits/train-*.jsonl.gz for training.",
         "license": "mixed (see per-record 'license' field and SOURCES.md)",
+        "lean_trace_encoding": "JSON arrays in nullable UTF8 columns; null = unavailable",
         "total_num_rows": total,
         "splits": {
             name: {"file_name": f"{name}.parquet", "num_examples": count}

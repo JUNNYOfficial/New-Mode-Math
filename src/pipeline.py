@@ -28,7 +28,7 @@ def clean(
 
     # Exact historical HOL replay must not add a field absent from the archive.
     if options.get("identity_policy") in {"legacy_v1", "legacy_hol_archive"}:
-        dataset_entry = dict(dataset_entry, include_deps=False)
+        dataset_entry = dict(dataset_entry, include_deps=False, include_traces=False)
     adapter = get_adapter(dataset_entry, adapter_name)
     records = adapter.iter_records(Path(raw_path))
 

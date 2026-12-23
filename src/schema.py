@@ -61,6 +61,40 @@ def validate_record(record: dict) -> list[str]:
     elif "deps_status" in record:
         errors.append("deps_status requires a deps array")
 
+    tactics = record.get("tactics")
+    if tactics is not None and (not isinstance(tactics, list) or
+                                any(not isinstance(t, str) for t in tactics)):
+        errors.append("field 'tactics' must be a list of strings or null")
+    states = record.get("proof_states")
+    if states is not None:
+        if not isinstance(states, list):
+            errors.append("field 'proof_states' must be a list or null")
+        else:
+            if not isinstance(tactics, list) or len(states) != len(tactics):
+                errors.append("proof_states must align one-to-one with tactics")
+            for i, state in enumerate(states):
+                if (not isinstance(state, dict) or set(state) != {"step_index", "before", "after"}
+                        or type(state["step_index"]) is not int or state["step_index"] != i
+                        or any(state[k] is not None and not isinstance(state[k], str)
+                               for k in ("before", "after"))):
+                    errors.append("invalid proof state at index " + str(i))
+    premises = record.get("premises")
+    if premises is not None:
+        if not isinstance(premises, list):
+            errors.append("field 'premises' must be a list or null")
+        else:
+            for premise in premises:
+                if (not isinstance(premise, dict) or set(premise) != {"step_index", "premise"}
+                        or type(premise["step_index"]) is not int
+                        or not isinstance(tactics, list)
+                        or not 0 <= premise["step_index"] < len(tactics)
+                        or not isinstance(premise["premise"], dict)):
+                    errors.append("invalid tactic premise occurrence")
+    steps = record.get("proof_steps")
+    if steps is not None and (not isinstance(steps, list) or
+                              any(not isinstance(step, dict) for step in steps)):
+        errors.append("field 'proof_steps' must be a list of objects")
+
     source = record.get("source")
     if source is not None and not isinstance(source, dict):
         errors.append("field 'source' must be an object")

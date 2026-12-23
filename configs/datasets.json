@@ -196,6 +196,17 @@
       "notes": "CC0/public domain. Lives as iset.mm inside metamath/set.mm repo (no separate repo). Parseable by built-in metamath adapter. Pinned to same commit as setmm."
     },
     {
+      "name": "leandojo-lean4",
+      "description": "LeanDojo Lean 4 benchmark trace JSON; explicit source split only, held out of ordinary training.",
+      "url": "https://github.com/lean-dojo/LeanDojo",
+      "provers": ["lean4"],
+      "format": "json",
+      "adapter": "leandojo",
+      "license": "unknown",
+      "status": "seed",
+      "notes": "Not part of the published archive. Supply an explicit fixed upstream theorem split JSON, preserve the upstream revision in the source rows, audit licensing and overlap before any release."
+    },
+    {
       "name": "mathlib",
       "description": "Mathlib (Lean 3): the Lean 3 mathematical library (leanprover-community/mathlib), predecessor of mathlib4.",
       "url": "https://github.com/leanprover-community/mathlib",

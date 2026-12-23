@@ -24,6 +24,7 @@ class LeanWorkbookAdapter(Adapter):
     def __init__(self, dataset_entry: dict):
         self.dataset = dataset_entry["name"]
         self.prover = "lean4"
+        self.include_traces = dataset_entry.get("include_traces", True)
 
     def iter_records(self, source: Path) -> Iterator[dict]:
         for path in iter_files(source, (".json",)):
@@ -37,7 +38,7 @@ class LeanWorkbookAdapter(Adapter):
         m = _NAME.search(formal)
         proof = item.get("proof") or []
         proof_str = "\n".join(p for p in proof if isinstance(p, str)).strip() or None
-        return {
+        record = {
             "prover": self.prover,
             "dataset": self.dataset,
             "theorem_name": m.group(1) if m else "",
@@ -52,3 +53,7 @@ class LeanWorkbookAdapter(Adapter):
                 "tags": item.get("tags") or [],
             },
         }
+        if self.include_traces and isinstance(item.get("proof"), list):
+            if all(isinstance(t, str) for t in item["proof"]):
+                record["tactics"] = list(item["proof"])
+        return record

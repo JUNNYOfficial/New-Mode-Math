@@ -66,7 +66,7 @@ ds = load_dataset("json", data_files={
 
 > 注意：本仓库**代码**遵循[LICENSE-CODE](LICENSE-CODE)（原 GPL v2 全文）；`data/processed/` 下的**数据**分别遵循其上游许可证。请按记录和来源核对，尤其是 AFP 的逐条目许可和 Coq 的混合许可。当前统计中 lean-github、lean-workbook、leandojo 标为 `unknown`，不能据此推定已获授权。详见 [LICENSE-DATA](LICENSE-DATA)、[许可分布](data/stats.json) 和 [固定版本上游证据](licenses/upstream/manifest.json)。代码许可不覆盖第三方数据，不作统一授权或企业法务清关保证。
 
-归档许可标签包括 BSD-2-Clause（38,151）、BSD-3-Clause（62,570）、CECILL-B / CeCILL-B（20,218）、MPL-2.0（9,175），以及 Apache-2.0、MIT、CC0-1.0、CC-BY-4.0 和多种 GPL/LGPL、CECILL 版本。以上为归档标签计数，不是逐条法律核验。
+归档许可标签包括 BSD-2-Clause（38,151）、BSD-3-Clause（62,570）、CECILL-B / CeCILL-B（20,218）、MPL-2.0（9,175），以及 Apache-2.0、MIT、CC0-1.0、CC-BY-4.0 和多种 GPL/LGPL、CECILL 版本与 UniMath（10,527）。混合 BSD-3-Clause 或 LGPL 标签另有 283,056 条；unknown 有 258,952 条。以上为归档标签计数，不是逐条法律核验。
 
 ### P1：质量分级与近似重叠审计
 
@@ -283,7 +283,7 @@ python -m src.premise_deps --partition train --out /tmp/p4-train-deps
 用 `id` 连接原记录；`dataset` 区分 set.mm / iset.mm 的标签作用域。
 包含直接引用的定理和公理，不包含局部假设；不可把空 deps 当成独立证明。
 PyArrow 新导出包含可空 deps JSON 字符串及状态；Node 导出可加 `--include-deps`，
-未加保持历史 Parquet 列布局。避免将 evaluation sidecar 混入训练。
+未加则不导出 deps 列；需要历史列布局时另加 `--legacy-schema`（含 trace 的记录会拒绝该模式）。避免将 evaluation sidecar 混入训练。
 
 ## 统一 schema
 
@@ -291,15 +291,35 @@ PyArrow 新导出包含可空 deps JSON 字符串及状态；Node 导出可加 `
 
 | 字段 | 说明 |
 | --- | --- |
-| `id` | 稳定唯一 id（历史 `<dataset>-<prover>-<hash>`；新生成 `<dataset>-<prover>-v2-<hash>`） |
-| `prover` | `lean3 / lean4 / coq / isabelle / metamath / hol-light / hol4 / other` |
+| `id` | 稳定唯一 id（历史 `<dataset>-<prover>-<hash>`；新生成 `<dataset>-<prover>-v2-<hash>`；含结构 trace 的新记录为 `v3`） |
+| `prover` | `lean3 / lean4 / coq / isabelle / metamath / mizar / hol-light / hol4 / other` |
 | `dataset` | 来源数据集名（对应注册表） |
 | `statement` | 形式化命题（目标/类型） |
 | `proof` | 证明脚本 / 证明项；公理或仅命题的基准为 `null` |
 | `statement_nl` | 可选的自然语言表述 |
 | `imports` / `source` / `license` / `assertion_type` | 文件级引入、溯源、许可证、分类 |
 | `deps` / `deps_status` | 可选定理级直接前提标签及证据来源（见下文） |
+| `tactics` | 可选，保持上游顺序的 tactic 字符串数组 |
+| `premises` | 可选，带 `step_index` 和原始 `premise` 描述的前提出现记录；不是完整依赖图 |
+| `proof_states` | 可选，每 tactic 一项 `{step_index, before, after}`，保留原始多行状态 |
+| `proof_steps` | 可选，上游 trace 原对象；保留 annotated_tactic 等元数据 |
 | `raw` | 可选，保留原始记录以便回溯 |
+
+### Lean 结构化轨迹（新清洗）
+
+- LeanDojo：已有的 `corpus.jsonl` 是文件内声明目录，不把文件级 premises 当作已用前提；若声明含 `traced_tactics` 则保留。显式传入 LeanDojo 的 theorem split JSON 可读取其原始 tactic、annotated_tactic 和 state_before/state_after；须使用对应 Lean 版本的 dataset entry（新注册候选 `leandojo-lean4`，尚未归档，许可待查）。该格式可能只有初始 goal，`source.statement_kind=initial_goal`，拼接 tactic 不等于可编译脚本。
+- Lean-GitHub：保留按位置排序的 tactic、前后状态和可用位置；上游无 premise 注解时为 null。Lean Workbook 保留原始 tactic 数组，不推测 proof state。
+- Mathlib / mathlib4 的 .lean 文件仍走 lexical adapter；没有原生 trace 时字段缺失/null，不按换行伪造 tactic、premise 或状态。
+- 空数组表示上游明确提供空列表，null/缺失表示未提供。前提对象是观察到的引用，不保证穷尽依赖。
+- 新 trace 记录使用 v3 内容标识，去重纳入四个结构字段，非 trace 仍用 v2。旧归档、旧 ID 和 P0–P5 不重写。
+- PyArrow 和 Node 新 Parquet 导出保留四个可空 UTF8 JSON 数组列（`json.loads` 解码，null 保持 null）；历史 Parquet 不含这些列。请输出到新目录，不混用新旧列布局。
+- 显式 benchmark split JSON 记录保留原分区与策略并进入 P0 隔离，不可视为训练数据；新来源与既有训练集的跨语料泄漏仍需另行评估。
+
+```bash
+# 已取得固定版本 LeanDojo Lean4 分区 JSON 后，单独生成评测/审计数据
+python -m src clean --dataset leandojo-lean4 --raw /path/to/test.json \
+  --out /tmp/leandojo-audit/leandojo-lean4.jsonl --on-error raise
+```
 
 ## 用法
 
@@ -328,7 +348,7 @@ python -m src validate-file --file data/processed/minif2f.jsonl
 - `--stages`：阶段顺序，默认 `normalize,enrich,dedup,filter,validate`
 - `--require-proof / --no-require-proof`：是否丢弃无证明记录（默认要求有证明）
 - `--min-statement-len N`、`--allowed-provers lean4,coq`、`--ascii-only`
-- `--dedup-key prover,statement,proof`：精确去重键（默认 `prover,statement,proof,statement_nl`；旧版复现用 `--identity-policy legacy_v1`，HOL 历史归档用 `legacy_hol_archive`）
+- `--dedup-key prover,statement,proof`：精确去重键（默认 `prover,statement,proof,statement_nl`，有 trace 时自动包含四个结构字段；旧版复现用 `--identity-policy legacy_v1`，HOL 历史归档用 `legacy_hol_archive`）
 - `--on-error warn|drop|raise`：校验失败的处理方式
 
 使用 `--shard-lines` 时请将输出路径设为 `名称.jsonl`，在空目录中生成从 `.part0000` 开始的连续分片。统计、切分与导出会按来源合并读取，也支持逐片 gzip 压缩（如 AFP）。请勿混放同名整文件与分片，重新生成时请使用新目录以免残留旧分片。
@@ -350,7 +370,9 @@ python -m unittest discover -s tests -t .
 | 功能 | 当前状态 |
 |---|---|
 | 数据注册表、统一 schema 与 16 个已归档来源 | 已实现；部分来源许可/历史版本仍待核查 |
-| LeanDojo / PISA / Lean / Coq / Isabelle / HOL 等适配器 | 已实现；PISA 适配器存在不等于 PISA 已归档 |
+| 已实现适配器 | JSONL、Metamath（set.mm / iset.mm）、NaturalProofs、Mizar、Lean（mathlib / mathlib4）、LeanDojo、Lean Workbook、Lean-GitHub、Coq、Coq Facts、Isabelle、PISA、HOL |
+| Lean4 结构化 trace | LeanDojo / Lean-GitHub / Workbook 中实际存在的结构字段保留；原生 mathlib4 trace 提取和历史 Parquet 重建尚未完成 |
+| PISA | 适配器已实现，不等于 PISA 已归档 |
 | HOL4 / HOL Light | 已实现 Parquet 适配器，95,215 条历史归档可从固定镜像重放；未原生编译 |
 | CoqGym | 明确排除，不在待接入清单；采用 Coq Facts 与 MathComp |
 | Metamath 压缩证明解码、原生校验、依赖审计 | 已完成归档 65,182 条原生验证；P4 65,162 条已发布 |
@@ -363,7 +385,7 @@ python -m unittest discover -s tests -t .
 1. 恢复固定版本的 Lean / Coq / Isabelle / HOL 等原生工程，逐条重放实际归档证明。
 2. 完成未知、混合及逐文件许可复核；保持历史审计证据与数据版本绑定。
 3. 研究跨证明器经形式化验证的语义等价、依赖提取及评测泄漏检测。
-4. 扩展经许可审核且有明确版本的新来源；不重新引入已排除的 CoqGym。
+4. 扩展经许可审核且有明确版本的新来源。
 5. 完善增量审计、版本发布及独立评测；不覆盖已发布的固定数据版本。
 
 ## 格式、分类与编译检查

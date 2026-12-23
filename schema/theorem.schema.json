@@ -88,6 +88,9 @@
       "type": "string",
       "description": "Math domain tag, e.g. algebra, analysis, topology, set_theory, logic, number_theory."
     },
+    "tactics": {"type": ["array", "null"], "items": {"type": "string"}, "description": "Ordered source-provided tactic texts. Absent/null = unavailable; [] = explicitly empty. Not inferred from proof text."},
+    "premises": {"type": ["array", "null"], "items": {"type": "object", "required": ["step_index", "premise"], "properties": {"step_index": {"type": "integer", "minimum": 0}, "premise": {"type": "object"}}, "additionalProperties": false}, "description": "Observed premise occurrences with zero-based tactic index and verbatim upstream descriptor. Partial annotations are not exhaustive direct dependencies; null = no annotation evidence."},
+    "proof_states": {"type": ["array", "null"], "items": {"type": "object", "required": ["step_index", "before", "after"], "properties": {"step_index": {"type": "integer", "minimum": 0}, "before": {"type": ["string", "null"]}, "after": {"type": ["string", "null"]}}, "additionalProperties": false}, "description": "Ordered proof-state pairs; null state = unavailable; exact whitespace preserved."},
     "raw": {
       "type": "object",
       "description": "Optional raw source record preserved verbatim for traceability."

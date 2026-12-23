@@ -9,11 +9,14 @@ import { asyncBufferFromFile, parquetMetadataAsync, parquetReadObjects } from 'h
 
 const [input, output, ...args] = process.argv.slice(2)
 const includeDeps = args.includes("--include-deps")
-const only = args.filter(a => a !== "--include-deps")
+const legacySchema = args.includes("--legacy-schema")
+const traceColumns = ['tactics','premises','proof_states','proof_steps']
+const only = args.filter(a => !["--include-deps", "--legacy-schema"].includes(a))
 if (!input || !output) throw Error('Usage: node export.mjs processed_dir output_dir [source ...]')
 const fs = await import('node:fs/promises')
 const columns = ['id','prover','dataset','theorem_name','statement','statement_nl','proof','imports','source','license','assertion_type','proof_len','num_steps','field']
 if (includeDeps) columns.push("deps", "deps_status")
+if (!legacySchema) columns.push(...traceColumns)
 const ints = new Set(['proof_len','num_steps'])
 const schema = [{ name:'schema', num_children:columns.length }, ...columns.map(name => ints.has(name) ?
   {name, type:'INT64', repetition_type:'OPTIONAL'} :
@@ -51,10 +54,16 @@ if(!sources.length)throw Error('No processed datasets found')
 const config = {schema, codec:'GZIP', compressors:{GZIP: bytes=>gzipSync(bytes,{level:6})}, createdBy:'New-Mode-Math hyparquet-writer 0.18.12', offsetIndex:false, statistics:false}
 function writer(path) {return new ParquetWriter({writer:fileWriter(path),...config})}
 function normalize(r) {
+  if (legacySchema && traceColumns.some(key => r[key] != null)) throw Error('legacy schema would discard trace data')
+
   return columns.map(key=>{
     const value = r[key]
     if (value === null || value === undefined) return null
-    if (key === 'source' || key === 'imports' || key === 'deps') return typeof value === 'string' ? value : JSON.stringify(value)
+    if (traceColumns.includes(key)) {
+      if (!Array.isArray(value)) throw Error(key+' is not an array')
+      return JSON.stringify(value)
+    }
+    if (key === 'source'  || key === 'imports' || key === 'deps') return typeof value === 'string' ? value : JSON.stringify(value)
     if (ints.has(key)) { if (!Number.isSafeInteger(value)) throw Error(key+' invalid integer'); return value }
     if (typeof value !== 'string') throw Error(key+' is not string')
     return value
@@ -118,6 +127,7 @@ const digest=allHash.digest('hex')
 await readCheck(join(output,'all.parquet'),total,digest)
 info.total_num_rows=info.combined.num_examples=total
 info.combined.content_sha256=digest
+if (!legacySchema) info.lean_trace_encoding = 'JSON arrays in nullable UTF8 columns; null = unavailable'
 if (includeDeps) info.deps_encoding = 'JSON array of source labels; null = unknown; deps_status is evidence'
 writeFileSync(join(output,'dataset_info.json'),JSON.stringify(info,null,2)+'\n')
 console.log('verified entire combined file',total,statSync(join(output,'all.parquet')).size)

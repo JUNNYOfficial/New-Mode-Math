@@ -34,6 +34,15 @@ def _hash(record: dict, fields: list[str]) -> str:
 
 
 IDENTITY_FIELDS = ("prover", "statement", "proof", "statement_nl")
+TRACE_FIELDS = ("tactics", "premises", "proof_states", "proof_steps")
+
+
+def _identity_fields(record, fields):
+    # Existing non-trace records keep their v2 identity. New trace variants
+    # must not be deduplicated merely because their rendered proof matches.
+    if any(record.get(k) is not None for k in TRACE_FIELDS):
+        return tuple(dict.fromkeys((*fields, *TRACE_FIELDS)))
+    return fields
 
 
 def _verbatim_hash(record, fields):
@@ -47,7 +56,8 @@ def _make_id(record: dict, policy="verbatim_v2") -> str:
     if policy in ("legacy_v1", "legacy_hol_archive"):
         digest = _hash(record, ("prover", "statement", "proof"))[:12]
     elif policy == "verbatim_v2":
-        digest = "v2-" + _verbatim_hash(record, IDENTITY_FIELDS)[:24]
+        fields = _identity_fields(record, IDENTITY_FIELDS)
+        digest = ("v3-" if fields != IDENTITY_FIELDS else "v2-") + _verbatim_hash(record, fields)[:24]
     else:
         raise ValueError("unknown identity policy")
     return f"{record.get('dataset', 'unknown')}-{record.get('prover', 'unknown')}-{digest}"
@@ -116,7 +126,8 @@ def dedup(records: Iterator[dict], stats: dict, options: dict | None = None) -> 
     seen: set[str] = set()
     dropped = 0
     for record in records:
-        digest = (_hash if policy != "verbatim_v2" else _verbatim_hash)(record, list(keys))
+        record_keys = _identity_fields(record, tuple(keys)) if policy == "verbatim_v2" else keys
+        digest = (_hash if policy != "verbatim_v2" else _verbatim_hash)(record, list(record_keys))
         if digest in seen:
             dropped += 1
             continue

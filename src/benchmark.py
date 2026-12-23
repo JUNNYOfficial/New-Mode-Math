@@ -79,9 +79,13 @@ def benchmark_index(sources: dict[str, list[Path]]) -> tuple[set, set, dict]:
 
 def route(row: dict, index: tuple[set, set, dict]) -> tuple[str | None, str | None]:
     exact, normalized, manifest = index
+    source = row.get("source") or {}
+    if isinstance(source, dict) and source.get("benchmark_split"):
+        return "quarantine", "external_benchmark_trace"
     if row.get("dataset") in BENCHMARKS:
         part = official_split(row, manifest)
         return (f"benchmark_{part}", None) if part else ("quarantine", "unknown_benchmark_origin")
     if group_key(row) in exact or benchmark_key(row) in normalized:
         return "quarantine", "benchmark_text_overlap"
     return None, None
+
