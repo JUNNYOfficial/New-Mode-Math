@@ -46,7 +46,7 @@ corpus = load_dataset("parquet", data_files=files, split="train")  # HF 默认�
 | `data/splits/benchmark_test.jsonl.gz` | 430 |
 | `data/splits/quarantine-*.jsonl.gz` | 48,254 |
 
-真正用于训练的加载方式：
+P0 基础分区加载方式（推荐优先使用下方 P1 质量视图筛选训练数据）：
 
 ```python
 from datasets import load_dataset
@@ -60,6 +60,36 @@ ds = load_dataset("json", data_files={
 运行 `python3 -m src.audit_splits` 校验分区覆盖、ID 唯一性、定理分组和直接 Benchmark 重叠。详见 [P0 审计](data/splits/meta.json)。仅检查规范化文本及去 Lean 声明名后的重叠，不保证语义等价、变量重命名或跨系统翻译的污染已经清除。清洗时可用 `--drop-trivial` 剔除单一步骤的平凡证明。
 
 > 注意：本仓库**代码**遵循仓库根目录 `LICENSE`（GPL-2.0）；`data/processed/` 下的**数据**分别遵循其上游许可证。请按记录和来源核对，尤其是 AFP 的逐条目许可和 Coq 的混合许可。当前统计中 lean-github、lean-workbook、leandojo 标为 `unknown`，不能据此推定已获授权。详见 [许可分布](data/stats.json)。
+
+### P1：质量分级与近似重叠审计
+
+`data/quality/summary.json` 记录逐来源、逐分区的质量计数；`matches.tsv.gz` 保留最佳训练内和评测匹配证据（ID、Jaccard、方法、类别）。质量索引按 P0 分片顺序每条一字节，并以 SHA-256 绑定原文件与索引。原始分区、Parquet 全量归档及官方评测集不被修改。
+
+| 训练视图 | 记录数 | 筛选规则 |
+|---|---:|---|
+| `clean` | 447,147 | 形式证明非空、无可疑占位符、有明确声明的许可及来源线索、无检测到的评测重叠、无训练内精确 token 重复 |
+| `near_dedup` | 443,446 | 在 clean 基础上排除训练内近似匹配 |
+| `verified` | 41,717 | 实际通过原生 Metamath 或 Lean core 检查，且无可疑占位符、评测命中及精确训练重复；仍需独立核对许可 |
+| `all_formal` | 841,321 | 有形式证明、无可疑占位符及评测命中；不要求许可明确或已编译 |
+
+本次扫描覆盖全部 1,075,365 条训练记录与 120,285 条评测记录（含 2 条补充 ProofNet 题目），检测到 14,793 条评测匹配（10,319 精确 token、4,474 近似）及 125,810 条训练内重复候选（113,565 精确、12,245 近似）。另审计 48,254 条隔离记录的质量，但不参与匹配。全量许可分类：614,591 条明确声明、370,359 条混合或需逐条核查、258,952 条未知。
+
+运行 `python3 -m src.audit_quality --splits data/splits --quality data/quality` 可检查所有索引、匹配 ID、视图计数及哈希。
+
+本地生成训练数据（不重复存储全部训练数据）：
+
+```bash
+python3 -m src.corpus_quality export --splits data/splits --quality data/quality --view clean --out data/train-clean
+```
+
+`load_dataset("json", data_files="data/train-clean/train-*.jsonl.gz", split="train")` 即可加载。复现索引需 C++17 编译器和已发布的验证记录：
+
+```bash
+c++ -std=c++17 -O3 scripts/corpus_lsh.cpp -o /tmp/corpus_lsh
+python3 -m src.corpus_quality build --splits data/splits --verification data/verification --out data/quality-new --helper /tmp/corpus_lsh
+```
+
+策略为区分大小写的 Unicode token 三元组集合、16 个 MinHash、8 个 LSH band、Jaccard ≥ 0.85，并要求近似候选的数字和数学操作符序列一致。Lean 3/4 在评测匹配时使用共同 family；训练内仅同 prover。短文本仅做精确匹配，超过 64 条的 LSH 桶跳过并计数。命中是文本相似而非数学等价；未命中也不保证无污染。训练内排序优先真实验证、非占位形式证明、明确声明许可、来源线索，匹配对象未必最终保留。许可声明不代表法律核验；占位符识别为保守文本启发式，可能误报。完整记录仍可追溯。索引位从低至高为：形式证明、明确许可声明、来源线索、真实验证、评测匹配、训练内精确匹配、训练内近似匹配、可疑占位符。
 
 ## 目录结构
 

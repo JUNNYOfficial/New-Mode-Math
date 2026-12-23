@@ -1,5 +1,7 @@
 """Ingest adapters: turn raw dataset files into unified-schema records."""
 
+from __future__ import annotations
+
 from .base import Adapter
 from .coq import CoqAdapter
 from .coqfacts import CoqFactsPropsProofsAdapter
