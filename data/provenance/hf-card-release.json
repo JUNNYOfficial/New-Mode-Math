@@ -1,8 +1,17 @@
 {
   "repo": "AperLumen/theorem-proving-corpus",
-  "before": "8ab54fd0d4a0912dad6a0a5f3a463cf9c23c0c16",
-  "after": "ad1e7d444efc7b393e3b835bbc51b3697a7b7a37",
+  "before": "ad1e7d444efc7b393e3b835bbc51b3697a7b7a37",
+  "after": "240eb7bdd1b062dc501a7f39d03f83d6bd4d0e14",
   "changed_path": "README.md",
   "files_unchanged": true,
-  "workflow_run": "https://github.com/JUNNYOfficial/New-Mode-Math/actions/runs/51384984715"
+  "workflow_run": "https://github.com/JUNNYOfficial/New-Mode-Math/actions/runs/51450779335",
+  "github_commit": "e6196e8fb4175f5445b8ea1bf44a94e50025a3c6",
+  "previous_receipt": {
+    "repo": "AperLumen/theorem-proving-corpus",
+    "before": "8ab54fd0d4a0912dad6a0a5f3a463cf9c23c0c16",
+    "after": "ad1e7d444efc7b393e3b835bbc51b3697a7b7a37",
+    "changed_path": "README.md",
+    "files_unchanged": true,
+    "workflow_run": "https://github.com/JUNNYOfficial/New-Mode-Math/actions/runs/51384984715"
+  }
 }
