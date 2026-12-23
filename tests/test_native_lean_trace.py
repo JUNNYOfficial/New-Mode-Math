@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from src import benchmark, schema
-from src.native_lean_trace import EXTRACTOR, project_events
+from src.native_lean_trace import EXTRACTOR, PIN, project_events, sha
 
 
 class NativeLeanTraceTests(unittest.TestCase):
@@ -28,6 +28,35 @@ class NativeLeanTraceTests(unittest.TestCase):
         self.assertEqual(benchmark.route(row,(set(),set(),{})),("quarantine","native_trace_pilot"))
         with self.assertRaises(ValueError):
             list(project_events([{**event,"end_byte":1000}],source,{}))
+
+    def test_pilot_parquet_roundtrip_if_installed(self):
+        try:
+            import pyarrow
+        except ImportError:
+            self.skipTest("optional pyarrow")
+        from src.native_lean_parquet import export_pilot
+        source = b"exact True.intro"
+        events = [{"full_name":"demo","elaborated_type":"True","start_byte":0,
+                   "end_byte":len(source),"depth":0,"syntax_kind":"Lean.Parser.Tactic.exact",
+                   "observed_constants":[{"full_name":"True.intro","start_byte":6,"end_byte":len(source)}],
+                   "state_before":"⊢ True","state_after":"no goals"}]
+        rows = list(project_events(events,source,{"commit":PIN}))
+        with tempfile.TemporaryDirectory() as tmp:
+            pilot,out = Path(tmp)/"pilot",Path(tmp)/"out"
+            pilot.mkdir()
+            for name,items in (("events.jsonl",events),("records.jsonl",rows)):
+                (pilot/name).write_text("\n".join(json.dumps(x) for x in items)+"\n")
+            (pilot/"LICENSE").write_text("test notice")
+            receipt = {"commit":PIN,"status":"native_file_elaboration_succeeded","theorems":1,
+                       "events_sha256":sha((pilot/"events.jsonl").read_bytes()),
+                       "records_sha256":sha((pilot/"records.jsonl").read_bytes()),"license_notices":["LICENSE"]}
+            (pilot/"receipt.json").write_text(json.dumps(receipt))
+            export_pilot(pilot,out)
+            self.assertTrue(json.loads((out/"parquet-receipt.json").read_text())["readback_verified"])
+            self.assertFalse((out/"all.parquet").exists())
+            (pilot/"records.jsonl").write_text("tampered")
+            with self.assertRaises(ValueError):
+                export_pilot(pilot,Path(tmp)/"second")
 
     def test_actual_core_elaboration_if_installed(self):
         if not shutil.which("lean"):

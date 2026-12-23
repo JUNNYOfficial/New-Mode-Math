@@ -6,6 +6,7 @@ on:
       - '.github/workflows/native-lean-trace.yml'
       - 'scripts/lean_native/**'
       - 'src/native_lean_trace.py'
+      - 'src/native_lean_parquet.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -70,5 +71,21 @@ jobs:
         with:
           name: mathlib4-native-trace-pilot
           path: ${{ runner.temp }}/mathlib-native-pilot
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Parquet exporter
+        run: python3 -m pip install pyarrow==19.0.1
+      - name: Export and read back the actual native pilot rows
+        run: |
+          python3 -m src.native_lean_parquet --pilot "$RUNNER_TEMP/mathlib-native-pilot" \
+            --out "$RUNNER_TEMP/mathlib-native-parquet"
+      - name: Upload separate Parquet audit artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mathlib4-native-parquet-pilot
+          path: ${{ runner.temp }}/mathlib-native-parquet
           if-no-files-found: error
           retention-days: 30
