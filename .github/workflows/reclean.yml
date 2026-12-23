@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install pyarrow numpy
+      - run: pip install pyarrow numpy pandas
       - run: python -m unittest discover -s tests
       - name: Rebuild and audit
         run: |
@@ -66,6 +66,9 @@ jobs:
           summary = json.loads(Path('data/stats.json').read_text())
           assert set(summary['datasets']) == set(old)
           assert counts['all'] == summary['total_records'] == json.loads(Path('data/splits/meta.json').read_text())['total']
+          for name, entry in summary['datasets'].items():
+              assert entry['records'] == counts[name] > 0
+              print(name, old[name]['records'], '->', counts[name])
           print(counts, summary['datasets']['afp']['field'], modes)
           PY
       - uses: actions/upload-artifact@v4
