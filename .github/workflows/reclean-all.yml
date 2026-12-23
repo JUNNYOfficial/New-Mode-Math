@@ -1,0 +1,69 @@
+name: Reclean all 16 raw datasets
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - src/reclean_all.py
+      - .github/workflows/reclean-all.yml
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        dataset: [afp, coq-facts-props-proofs, hol-light, hol4, isetmm, lean-github, lean-workbook, leandojo, mathcomp, mathlib, mathlib4, minif2f, mizar-mml, naturalproofs, proofnet, setmm]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            src
+            schema
+            configs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pyarrow==19.0.1 pandas==2.2.3
+      - name: Rebuild from raw, export and verify every row
+        env:
+          DATASET: ${{ matrix.dataset }}
+        run: python -m src.reclean_all --dataset "$DATASET" --out "$RUNNER_TEMP/reclean"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reclean-${{ matrix.dataset }}-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/reclean/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 30
+  summarize:
+    if: always()
+    needs: source
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            src
+            schema
+            configs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: reclean-*-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/receipts
+      - run: python -m src.reclean_all --inputs "$RUNNER_TEMP/receipts" --out "$RUNNER_TEMP/summary"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reclean-summary-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/summary/
+          retention-days: 30
