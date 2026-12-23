@@ -1,0 +1,70 @@
+# Data license notices and provenance
+
+Repository-authored code is governed by LICENSE-CODE (the unchanged GNU GPL
+version 2 license text). That code license is not a blanket license for upstream
+corpus content. This file is an index of observed licensing evidence and archive
+labels, not a new license grant, legal clearance, or warranty of redistribution.
+
+The data retain their respective upstream terms, including copyright notices,
+attribution and other applicable conditions. Read the fixed source notices and
+individual files/entries; root notices may have exceptions (including HOL4 and
+HOL Light). For unclear, mixed, or unknown terms, obtain appropriate review
+before distribution or commercial use. No new permission is inferred from a
+dataset header, a missing license, or this index.
+
+The following counts come from the versioned data/stats.json, reconciled against
+all 1,243,902 archived rows. These are recorded labels, not per-record reviewed
+SPDX determinations. The separate P4 release includes only the 65,162 CC0
+Metamath targets; it does not license the entire collection as CC0.
+
+## Archive label inventory
+
+| Recorded label | Records |
+|---|---:|
+| Apache-2.0 | 257,729 |
+| BSD-2-Clause | 38,151 |
+| BSD-3-Clause | 62,570 |
+| BSD-3-Clause or LGPL (per entry) | 283,056 |
+| CC-BY-4.0 | 27,588 |
+| CC0-1.0 | 65,182 |
+| CECILL-1.0 | 20,349 |
+| CECILL-2.0 | 338 |
+| CECILL-2.1 | 6,072 |
+| CECILL-B | 4,164 |
+| CECILL-C | 8,178 |
+| CeCILL-B | 16,054 |
+| GPL and/or CC-BY-SA (copyleft; review before use) | 76,840 |
+| GPL-2.0-only | 6,734 |
+| GPL-3.0-only | 3,151 |
+| GPL-3.0-or-later | 2,973 |
+| LGPL-2.1-only | 31,253 |
+| LGPL-2.1-or-later | 5,524 |
+| LGPL-3.0-only | 11,080 |
+| LGPL-3.0-or-later | 1,966 |
+| MIT | 36,296 |
+| MPL-2.0 | 9,175 |
+| UniMath | 10,527 |
+| unknown | 258,952 |
+
+The historical labels CeCILL-B and CECILL-B differ only in spelling here; both
+refer to the SPDX identifier CECILL-B. They remain separate counts to preserve
+the archive. UniMath and mixed descriptions require their own source review.
+The 258,952 unknown rows (Lean-GitHub, Lean-Workbook and LeanDojo) are not
+automatically authorized. See SOURCES.md for source-level detail.
+
+## Evidence
+
+- licenses/upstream/manifest.json records exact upstream revision, file path,
+  Git blob SHA and evidence type. The archived files preserve the retrieved
+  original notices; MathComp's opam file is package metadata, not license text.
+- configs/provenance_evidence.json and data/provenance/summary.json contain
+  earlier source-level audits, including unresolved sources.
+- data/provenance/hol-source-verified.json binds HOL mirror inputs to source
+  commits and archived records, but does not certify each file's license.
+- data/stats.json and data/hf/dataset_info.json identify the full GitHub archive;
+  data/p4/hf-release.json identifies the separate CC0 Hub release.
+- The standard license texts/identifiers can be consulted at
+  https://spdx.org/licenses/ (including BSD-2-Clause, BSD-3-Clause, CECILL-B,
+  CECILL-C, MPL-2.0 and the applicable GPL/LGPL variants).
+
+This index does not replace original upstream notices or their obligations.

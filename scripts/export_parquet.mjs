@@ -7,10 +7,13 @@ import { ParquetWriter } from 'hyparquet-writer'
 import { fileWriter } from 'hyparquet-writer/src/node.js'
 import { asyncBufferFromFile, parquetMetadataAsync, parquetReadObjects } from 'hyparquet'
 
-const [input, output, ...only] = process.argv.slice(2)
+const [input, output, ...args] = process.argv.slice(2)
+const includeDeps = args.includes("--include-deps")
+const only = args.filter(a => a !== "--include-deps")
 if (!input || !output) throw Error('Usage: node export.mjs processed_dir output_dir [source ...]')
 const fs = await import('node:fs/promises')
 const columns = ['id','prover','dataset','theorem_name','statement','statement_nl','proof','imports','source','license','assertion_type','proof_len','num_steps','field']
+if (includeDeps) columns.push("deps", "deps_status")
 const ints = new Set(['proof_len','num_steps'])
 const schema = [{ name:'schema', num_children:columns.length }, ...columns.map(name => ints.has(name) ?
   {name, type:'INT64', repetition_type:'OPTIONAL'} :
@@ -51,7 +54,7 @@ function normalize(r) {
   return columns.map(key=>{
     const value = r[key]
     if (value === null || value === undefined) return null
-    if (key === 'source' || key === 'imports') return typeof value === 'string' ? value : JSON.stringify(value)
+    if (key === 'source' || key === 'imports' || key === 'deps') return typeof value === 'string' ? value : JSON.stringify(value)
     if (ints.has(key)) { if (!Number.isSafeInteger(value)) throw Error(key+' invalid integer'); return value }
     if (typeof value !== 'string') throw Error(key+' is not string')
     return value
@@ -115,5 +118,6 @@ const digest=allHash.digest('hex')
 await readCheck(join(output,'all.parquet'),total,digest)
 info.total_num_rows=info.combined.num_examples=total
 info.combined.content_sha256=digest
+if (includeDeps) info.deps_encoding = 'JSON array of source labels; null = unknown; deps_status is evidence'
 writeFileSync(join(output,'dataset_info.json'),JSON.stringify(info,null,2)+'\n')
 console.log('verified entire combined file',total,statSync(join(output,'all.parquet')).size)

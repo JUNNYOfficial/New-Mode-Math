@@ -1,0 +1,36 @@
+{
+  "graph_summary_sha256": "85f2f57db8bce0fc0bee21f6f93e9e1135a6c49d8bbe9dd5fdaef259e5a7e806",
+  "note": "Direct assertion labels, local to each database. Axioms/theorems included; hypotheses excluded. Empty deps does not imply proof independence. Keep evaluation sidecars separate; not new evaluation data.",
+  "p4_summary_sha256": "1cfc10046762a5d95e31dd08047d00d178802ae0c18801fd4bcc1e39bebb4b51",
+  "partitions": {
+    "test": {
+      "content_sha256": "190cfffa7af66c35b286a86e7d1daee5a3032b0a3f2d2a4b560cf305cc15575f",
+      "direct_assertions": 143507,
+      "empty_deps": 0,
+      "file": "test-deps.jsonl.gz",
+      "rows": 3259,
+      "sha256": "bb1aea2d1c76d09a8ae75ee57f272758ca8bc73ca0a97c78e41ecf05d4a39060"
+    },
+    "train": {
+      "content_sha256": "5c208234d1f32af3e3d073e78683716b6602640acc0170aecb5674a3e881fedc",
+      "direct_assertions": 1648864,
+      "empty_deps": 22,
+      "file": "train-deps.jsonl.gz",
+      "rows": 58644,
+      "sha256": "3cb5872b73ae21e0ae9b91afa6874524dc424fe78798c853e7a6144d1962ee4b"
+    },
+    "validation": {
+      "content_sha256": "4d26759c1a36f9549b85bdf28a3644fdb1c82058f6baaac5ff9b33ce012a37a2",
+      "direct_assertions": 131731,
+      "empty_deps": 0,
+      "file": "validation-deps.jsonl.gz",
+      "rows": 3259,
+      "sha256": "a18f29cf11f90fdc8ed1bf27bf8acca643441f78640b9789a000ff7bb87c83f5"
+    }
+  },
+  "policy": "p4_direct_assertion_sidecar_v1",
+  "source_blob_sha": {
+    "isetmm": "fceeb211a75edb48ff06f99142199c95d1416d48",
+    "setmm": "d4bf8b77920d4e9fce09ef3d618317fb0361cf29"
+  }
+}

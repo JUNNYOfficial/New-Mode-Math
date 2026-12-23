@@ -25,6 +25,7 @@ def block(root):
              "", f"[Statistics]({CODE}/blob/main/data/stats.json) · "
              f"[Parquet inventory]({CODE}/blob/main/data/hf/dataset_info.json) · "
              f"[Source and license notes]({CODE}/blob/main/SOURCES.md) · "
+             f"[Code license]({CODE}/blob/main/LICENSE-CODE) · [Data license index]({CODE}/blob/main/LICENSE-DATA) · "
              f"[Provenance audit]({CODE}/blob/main/data/provenance/summary.json)", "",
              "| Source | Prover | Records | Declared license labels (counts) |",
              "|---|---|---:|---|"]
@@ -34,7 +35,7 @@ def block(root):
         labels = "; ".join(f"{k} ({v:,})" for k, v in sorted(d["license"].items()))
         lines.append(f"| {name} | {d['prover']} | {d['records']:,} | {labels} |")
     sample = json.loads((root / "provenance/hol4-example.json").read_text())
-    lines += ["", "License labels are not independent legal clearance; unknown or mixed labels require review.",
+    lines += ["", "The code license is GPL v2; data retain upstream terms. License labels are not independent legal clearance; unknown or mixed labels require source review. See the pinned upstream notices linked in the data license index.",
               "", "Complete actual GitHub archive record (HOL4; source extraction, not native proof replay):",
               "", "```json", json.dumps(sample, ensure_ascii=False, indent=2), "```",
               f"[Record provenance]({CODE}/blob/main/data/provenance/hol4-example.json). Optional fields absent in the original row are not fabricated.",
@@ -48,7 +49,7 @@ def block(root):
     row = next(q.rows(root / "p4/train-000.jsonl.gz"))
     lines += [json.dumps(row, ensure_ascii=False, indent=2), "```", "",
               "Use the [schema](" + CODE + "/blob/main/schema/theorem.schema.json) for the archive; "
-              "not all fields exist in every row. Textual similarity is a review signal, not mathematical equivalence.",
+              "not all fields exist in every row. Optional deps are direct premise labels with a separate evidence status; historical files may omit them. New cleaning keeps distinct formal statements, proofs and natural-language variants. The standalone similarity review uses Jaccard >= 0.95 by default, writes candidates only, and never deletes a record based on statement similarity. Historical P1/P4 quality views retain their original thresholds and are not universal deduplication rules.",
               END]
     return "\n".join(lines)
 

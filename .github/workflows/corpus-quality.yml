@@ -9,6 +9,11 @@ on:
       - 'data/quality/**'
       - 'data/provenance/**'
       - 'data/stats.json'
+      - 'LICENSE-CODE'
+      - 'LICENSE-DATA'
+      - 'licenses/**'
+      - 'schema/**'
+      - 'data/deps/**'
       - 'data/hf/dataset_info.json'
       - 'data/verification/**'
       - 'data/hf-quality/**'
@@ -29,6 +34,11 @@ on:
       - 'data/quality/**'
       - 'data/provenance/**'
       - 'data/stats.json'
+      - 'LICENSE-CODE'
+      - 'LICENSE-DATA'
+      - 'licenses/**'
+      - 'schema/**'
+      - 'data/deps/**'
       - 'data/hf/dataset_info.json'
       - 'data/verification/**'
       - 'data/hf-quality/**'
@@ -80,3 +90,7 @@ jobs:
             --p4 data/p4 --graph data/graph --out data/p5
       - name: Check archive stats and Parquet inventory binding
         run: python -m src.audit_release_metadata
+      - name: Check data licensing inventory and retained notices
+        run: python -m src.audit_licenses
+      - name: Reproduce partition-scoped P4 premise index
+        run: python -m src.premise_deps --partition train --partition validation --partition test --out /tmp/p4-premise-deps --check-receipt data/deps/summary.json

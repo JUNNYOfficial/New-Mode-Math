@@ -1,6 +1,6 @@
 # 数据来源与许可（SOURCES）
 
-本目录（`data/processed/`）中的清洗后数据来源于以下开源数据集。每条记录均带有 `license` 字段标明来源许可证。所有来源均为可再分发的开源许可证。
+本目录（`data/processed/`）中的清洗后数据来源于以下开源数据集。每条记录均带有 `license` 字段标明来源许可证。记录中的许可标签与上游声明并不等同于逐文件授权结论；未知、混合及例外来源必须独立核对。见 [LICENSE-DATA](LICENSE-DATA) 和 [固定版本上游证据](licenses/upstream/manifest.json)。
 
 ## 清洗后数据
 
@@ -17,9 +17,9 @@
 | mathlib | 70,448 | Apache-2.0 | <https://github.com/leanprover-community/mathlib> | Lean 3 数学库（mathlib4 的前身），从 `src/` 下 `.lean` 抽取 `theorem/lemma/example`（statement + proof）。 |
 | naturalproofs | 27,588 | CC-BY-4.0 | <https://doi.org/10.5281/zenodo.4632538> | 自然语言定理语料（ProofWiki + Stacks + 教科书），无形式化系统（prover=other），statement/proof 均为自然语言。 |
 | mizar-mml | 76,840 | GPL 和/或 CC-BY-SA（copyleft） | <https://mizar.uwb.edu.pl/system/> | Mizar 数学库（MML），从 `.miz` 抽取 `theorem`（statement + `proof…end`）。**copyleft 许可，使用前需复核**。 |
-| lean-workbook | 140,214 | Apache-2.0 | <https://huggingface.co/datasets/InternLM/Lean-Workbook> | Lean 4 问题集：自然语言表述 + `formal_statement` + 可选 tactic 证明（多数为 statement-only，`:= by sorry`）。字段来自 tags/NL 关键词。 |
-| lean-github | 21,009 | Apache-2.0 | <https://huggingface.co/datasets/InternLM/Lean-GitHub> | 147 个开源 Lean 4 仓库的定理+证明，按 (repo,file,theorem) 把 tactic 步骤聚合为 theorem 级（statement=初始 goal，proof=有序 tactics）。 |
-| leandojo | 97,729 | MIT(code)/Apache-2.0(data) | <https://zenodo.org/records/10114157> | LeanDojo benchmark（Lean3 mathlib）的 `corpus.jsonl`：98.7k 定理签名（statement-only，无 tactic trace），含标准 random/novel_premises 划分。 |
+| lean-workbook | 140,214 | unknown（归档标签；待核对上游授权） | <https://huggingface.co/datasets/InternLM/Lean-Workbook> | Lean 4 问题集：自然语言表述 + `formal_statement` + 可选 tactic 证明（多数为 statement-only，`:= by sorry`）。字段来自 tags/NL 关键词。 |
+| lean-github | 21,009 | unknown（按原仓库、文件核对） | <https://huggingface.co/datasets/InternLM/Lean-GitHub> | 147 个开源 Lean 4 仓库的定理+证明，按 (repo,file,theorem) 把 tactic 步骤聚合为 theorem 级（statement=初始 goal，proof=有序 tactics）。 |
+| leandojo | 97,729 | unknown（代码许可证不等于提取数据许可） | <https://zenodo.org/records/10114157> | LeanDojo benchmark（Lean3 mathlib）的 `corpus.jsonl`：98.7k 定理签名（statement-only，无 tactic trace），含标准 random/novel_premises 划分。 |
 | hol-light | 35,647 | BSD-2-Clause | <https://huggingface.co/datasets/phanerozoic/HOL-Light> | HOL Light 标准库的 statement + proof 抽取（parquet mirror），`type` 归一化为 theorem/definition/axiom。 |
 | hol4 | 59,568 | BSD-3-Clause | <https://huggingface.co/datasets/phanerozoic/HOL4> | HOL4 标准库的 statement + proof 抽取（parquet mirror），`type` 归一化为 theorem/definition/axiom。 |
 
@@ -36,17 +36,18 @@
 | `id` | 稳定唯一 id |
 | `prover` | 形式系统（lean4 / lean3 / metamath / coq / hol-light / hol4 …） |
 | `dataset` | 来源数据集名 |
-| `statement` | 形式化命题（已归一化为单行） |
+| `statement` | 形式化命题（新版保留适配器输出；历史 HOL 归档曾折叠空白） |
 | `proof` | 证明（Metamath 为 label 序列；Lean 为证明脚本；ProofNet 为自然语言证明） |
 | `statement_nl` | 自然语言表述（若有） |
 | `proof_len` / `num_steps` | 证明长度 / 步数统计 |
 | `field` | 数学领域标签（algebra / analysis / topology / set_theory / logic / number_theory …） |
 | `license` | 来源许可证 |
 | `source` | 溯源信息（文件路径等） |
+| `deps` / `deps_status` | 可选定理级直接前提标签及证据来源，不等同于 imports |
 
 ## 复现方式
 
-版本已固定（见 `configs/datasets.json` 的 `commit` / `release` / `revision` 字段），重跑可得到确定性结果。
+已知固定版本见 `configs/datasets.json`；部分来源仍缺完整历史快照或依赖环境，不能保证全量原样复现。
 
 > 或直接运行 `python3 -m src reproduce` 一键完成「下载 → 清洗 → 压缩 → stats → export-hf → split」全部步骤（`raw_path` 已记录在 registry 中）。
 
@@ -78,7 +79,7 @@ python3 -m src stats && python3 -m src export-hf && python3 -m src split
 
 ## 许可与合规说明
 
-- 本仓库代码遵循根目录 `LICENSE`（GPL-2.0）；`data/processed/` 下的数据遵循各自上游许可证，与代码许可证相互独立。
+- 本仓库代码遵循[LICENSE-CODE](LICENSE-CODE)（原 GPL v2 全文）；`data/processed/` 下的数据遵循各自上游许可证，与代码许可证相互独立。
 - 因许可证不兼容或存在使用限制而**排除/标记**的数据集（详见 `configs/datasets.json`）：
   - `coqgym`：**excluded**（捆绑 123 个第三方 Coq 项目，许可证不兼容，arxiv 2403.12627 §3）。
   - `proverbench`：**flagged**（DeepSeek Model License 有使用场景限制，使用前需人工复核）。

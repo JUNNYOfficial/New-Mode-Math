@@ -6,6 +6,10 @@
   "type": "object",
   "required": ["id", "prover", "statement", "dataset"],
   "additionalProperties": true,
+  "allOf": [
+    {"if": {"required": ["deps"], "properties": {"deps": {"type": "array"}}}, "then": {"required": ["deps_status"]}},
+    {"if": {"required": ["deps_status"]}, "then": {"required": ["deps"], "properties": {"deps": {"type": "array"}}}}
+  ],
   "properties": {
     "id": {
       "type": "string",
@@ -49,6 +53,16 @@
       "items": {
         "type": "string"
       }
+    },
+    "deps": {
+      "type": ["array", "null"],
+      "items": {"type": "string", "minLength": 1},
+      "description": "Direct theorem/assertion labels in the source context. Null or absent means unknown; [] means the evidence reported no direct assertion labels, not proof independence."
+    },
+    "deps_status": {
+      "type": "string",
+      "enum": ["upstream_declared", "native_verified_graph"],
+      "description": "Evidence for deps: source-declared labels or direct assertions from a native-verified Metamath proof graph. Neither is a global cross-prover identifier."
     },
     "source": {
       "type": "object",

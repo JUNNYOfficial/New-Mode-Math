@@ -51,6 +51,7 @@ class HolAdapter(Adapter):
         self.dataset = dataset_entry["name"]
         provers = dataset_entry.get("provers") or ["other"]
         self.prover = dataset_entry.get("prover") or provers[0]
+        self.include_deps = dataset_entry.get("include_deps", True)
 
     def iter_records(self, source: Path) -> Iterator[dict]:
         import pyarrow.parquet as pq
@@ -58,13 +59,13 @@ class HolAdapter(Adapter):
         source = Path(source)
         paths = sorted(source.glob("*.parquet")) if source.is_dir() else [source]
         for path in paths:
-            df = pq.read_table(str(path)).to_pandas()
-            for row in df.to_dict("records"):
-                yield self._map(row)
+            for batch in pq.ParquetFile(path).iter_batches(batch_size=1024):
+                for row in batch.to_pylist():
+                    yield self._map(row)
 
     def _map(self, row: dict) -> dict:
         proof = (row.get("proof") or "").strip()
-        return {
+        result = {
             "prover": self.prover,
             "dataset": self.dataset,
             "theorem_name": row.get("symbolic_name") or "",
@@ -79,3 +80,13 @@ class HolAdapter(Adapter):
                 "commit": row.get("commit") or "",
             },
         }
+        # Missing is unknown; an explicitly empty list is source-declared empty.
+        if self.include_deps and row.get("deps") is not None:
+            deps = row["deps"]
+            if hasattr(deps, "tolist"):
+                deps = deps.tolist()
+            if not isinstance(deps, (list, tuple)) or any(not isinstance(x, str) or not x.strip() for x in deps):
+                raise ValueError("invalid upstream HOL dependency labels")
+            result["deps"] = list(deps)
+            result["deps_status"] = "upstream_declared"
+        return result

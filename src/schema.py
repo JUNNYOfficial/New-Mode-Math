@@ -52,6 +52,15 @@ def validate_record(record: dict) -> list[str]:
     if imports is not None and not isinstance(imports, list):
         errors.append("field 'imports' must be a list")
 
+    deps, evidence = record.get("deps"), record.get("deps_status")
+    if deps is not None:
+        if not isinstance(deps, list) or any(not isinstance(v, str) or not v.strip() for v in deps):
+            errors.append("field 'deps' must be a list of non-empty labels or null")
+        if evidence not in ("upstream_declared", "native_verified_graph"):
+            errors.append("deps array requires a valid deps_status")
+    elif "deps_status" in record:
+        errors.append("deps_status requires a deps array")
+
     source = record.get("source")
     if source is not None and not isinstance(source, dict):
         errors.append("field 'source' must be an object")

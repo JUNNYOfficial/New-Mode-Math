@@ -34,7 +34,7 @@ def field_signatures(row):
 
 
 def replay_rows(raw_rows, entry, observe=None):
-    adapter = HolAdapter(entry)
+    adapter = HolAdapter(dict(entry, include_deps=False))
     seen = set()
     kept = collections.Counter()
     counts = collections.Counter()

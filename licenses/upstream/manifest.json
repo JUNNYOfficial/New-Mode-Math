@@ -1,0 +1,68 @@
+{
+  "files": [
+    {
+      "evidence_type": "upstream_license_or_notice",
+      "local_path": "licenses/upstream/hol4-COPYRIGHT",
+      "path": "COPYRIGHT",
+      "ref": "ab6450c497d986a09043c9e930c36841ba93fbdb",
+      "repo": "HOL-Theorem-Prover/HOL",
+      "sha": "478bf200d5736f7c36431f3f9687b49fe0851d8d",
+      "url": "https://github.com/HOL-Theorem-Prover/HOL/blob/ab6450c497d986a09043c9e930c36841ba93fbdb/COPYRIGHT"
+    },
+    {
+      "evidence_type": "upstream_license_or_notice",
+      "local_path": "licenses/upstream/hol-light-LICENSE",
+      "path": "LICENSE",
+      "ref": "87433ef35d8404ef3e336b8bdef8eddd09c768ff",
+      "repo": "jrh13/hol-light",
+      "sha": "a6bdfdd6cca58694e08e7c948170e32c98a377f3",
+      "url": "https://github.com/jrh13/hol-light/blob/87433ef35d8404ef3e336b8bdef8eddd09c768ff/LICENSE"
+    },
+    {
+      "evidence_type": "upstream_license_or_notice",
+      "local_path": "licenses/upstream/mathlib4-LICENSE",
+      "path": "LICENSE",
+      "ref": "e6a7f414813163f9588500eb7eb4fa0bce139429",
+      "repo": "leanprover-community/mathlib4",
+      "sha": "8dada3edaf50dbc082c9a125058f25def75e625a",
+      "url": "https://github.com/leanprover-community/mathlib4/blob/e6a7f414813163f9588500eb7eb4fa0bce139429/LICENSE"
+    },
+    {
+      "evidence_type": "upstream_license_or_notice",
+      "local_path": "licenses/upstream/proofnet-LICENSE",
+      "path": "LICENSE",
+      "ref": "509ad79710ed4f46ff5c282ed5640c1aa9ac3f30",
+      "repo": "zhangir-azerbayev/ProofNet",
+      "sha": "c3efcfa9a2d3b0285041dd23a34a02191552a839",
+      "url": "https://github.com/zhangir-azerbayev/ProofNet/blob/509ad79710ed4f46ff5c282ed5640c1aa9ac3f30/LICENSE"
+    },
+    {
+      "evidence_type": "upstream_license_or_notice",
+      "local_path": "licenses/upstream/setmm-LICENSE",
+      "path": "LICENSE",
+      "ref": "e2dd60be005e44d7f2cd549e22eaf711c4c32b04",
+      "repo": "metamath/set.mm",
+      "sha": "72d05a4dd1d16f55a26915f0df234eb5151afc0a",
+      "url": "https://github.com/metamath/set.mm/blob/e2dd60be005e44d7f2cd549e22eaf711c4c32b04/LICENSE"
+    },
+    {
+      "evidence_type": "upstream_license_or_notice",
+      "local_path": "licenses/upstream/minif2f-lean-LICENSE",
+      "path": "lean/LICENSE",
+      "ref": "4e433ff5cadff23f9911a2bb5bbab2d351ce5554",
+      "repo": "openai/miniF2F",
+      "sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "url": "https://github.com/openai/miniF2F/blob/4e433ff5cadff23f9911a2bb5bbab2d351ce5554/lean/LICENSE"
+    },
+    {
+      "evidence_type": "package_license_metadata",
+      "local_path": "licenses/upstream/mathcomp-opam-metadata.txt",
+      "path": "coq-mathcomp-ssreflect.opam",
+      "ref": "c9ddb279ea2bc4f15f6dc968c0a2ae2a3dd65e38",
+      "repo": "math-comp/math-comp",
+      "sha": "e50904912be74092df069c08aae0b53ccef15ed6",
+      "url": "https://github.com/math-comp/math-comp/blob/c9ddb279ea2bc4f15f6dc968c0a2ae2a3dd65e38/coq-mathcomp-ssreflect.opam"
+    }
+  ],
+  "scope": "Pinned upstream root/subdirectory notices or package metadata, not per-file clearance. Missing notices are not evidence of no license."
+}

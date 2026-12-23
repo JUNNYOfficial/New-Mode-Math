@@ -59,7 +59,9 @@ ds = load_dataset("json", data_files={
 
 运行 `python3 -m src.audit_splits` 校验分区覆盖、ID 唯一性、定理分组和直接 Benchmark 重叠。详见 [P0 审计](data/splits/meta.json)。仅检查规范化文本及去 Lean 声明名后的重叠，不保证语义等价、变量重命名或跨系统翻译的污染已经清除。清洗时可用 `--drop-trivial` 剔除单一步骤的平凡证明。
 
-> 注意：本仓库**代码**遵循仓库根目录 `LICENSE`（GPL-2.0）；`data/processed/` 下的**数据**分别遵循其上游许可证。请按记录和来源核对，尤其是 AFP 的逐条目许可和 Coq 的混合许可。当前统计中 lean-github、lean-workbook、leandojo 标为 `unknown`，不能据此推定已获授权。详见 [许可分布](data/stats.json)。
+> 注意：本仓库**代码**遵循[LICENSE-CODE](LICENSE-CODE)（原 GPL v2 全文）；`data/processed/` 下的**数据**分别遵循其上游许可证。请按记录和来源核对，尤其是 AFP 的逐条目许可和 Coq 的混合许可。当前统计中 lean-github、lean-workbook、leandojo 标为 `unknown`，不能据此推定已获授权。详见 [LICENSE-DATA](LICENSE-DATA)、[许可分布](data/stats.json) 和 [固定版本上游证据](licenses/upstream/manifest.json)。代码许可不覆盖第三方数据，不作统一授权或企业法务清关保证。
+
+归档许可标签包括 BSD-2-Clause（38,151）、BSD-3-Clause（62,570）、CECILL-B / CeCILL-B（20,218）、MPL-2.0（9,175），以及 Apache-2.0、MIT、CC0-1.0、CC-BY-4.0 和多种 GPL/LGPL、CECILL 版本。以上为归档标签计数，不是逐条法律核验。
 
 ### P1：质量分级与近似重叠审计
 
@@ -257,6 +259,24 @@ P5 自动审计纳入 CI，变更输入时要求重建，不覆盖 P0/P4 或 Hug
   相似性不是语义等价。历史 P1 的 clean / near_dedup / verified 是可选质量视图，不应作为 autoformalization 唯一语料；优先使用保留训练内不同表述的 all_formal 或 P0 归档中的训练分区（仍须核查许可、证明和评测污染）。
   历史 P1/P4 匹配阈值与数据不重写。
 
+### 定理级前提（premise retrieval）
+
+新增可选 `deps` 字段（源库内直接断言标签）和 `deps_status`（证据类型）。
+新版 HOL 适配器保留上游 deps，标记为 `upstream_declared`，不是原生认证依赖。
+缺失/null 表示未知；空列表仅表示对应证据没有报告直接前提标签。
+已发布的历史 JSONL/Parquet 不覆写，历史 HOL 重放仍保留旧字段集合。
+
+基于已原生验证的 Metamath 图生成 P4 分区独立索引（默认不混合训练和评测）。[生成回执](data/deps/summary.json) 包含全部 65,162 条目标和 1,924,102 条直接断言引用记录：
+
+```bash
+python -m src.premise_deps --partition train --out /tmp/p4-train-deps
+```
+
+用 `id` 连接原记录；`dataset` 区分 set.mm / iset.mm 的标签作用域。
+包含直接引用的定理和公理，不包含局部假设；不可把空 deps 当成独立证明。
+PyArrow 新导出包含可空 deps JSON 字符串及状态；Node 导出可加 `--include-deps`，
+未加保持历史 Parquet 列布局。避免将 evaluation sidecar 混入训练。
+
 ## 统一 schema
 
 每条记录的核心字段（完整定义见 `schema/theorem.schema.json`）：
@@ -269,7 +289,8 @@ P5 自动审计纳入 CI，变更输入时要求重建，不覆盖 P0/P4 或 Hug
 | `statement` | 形式化命题（目标/类型） |
 | `proof` | 证明脚本 / 证明项；公理或仅命题的基准为 `null` |
 | `statement_nl` | 可选的自然语言表述 |
-| `imports` / `source` / `license` / `assertion_type` | 依赖、溯源、许可证、分类 |
+| `imports` / `source` / `license` / `assertion_type` | 文件级引入、溯源、许可证、分类 |
+| `deps` / `deps_status` | 可选定理级直接前提标签及证据来源（见下文） |
 | `raw` | 可选，保留原始记录以便回溯 |
 
 ## 用法

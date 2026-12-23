@@ -46,6 +46,8 @@ CANONICAL = [
     ("proof_len", pa.int64()),
     ("num_steps", pa.int64()),
     ("field", pa.string()),
+    ("deps", pa.string()),
+    ("deps_status", pa.string()),
 ]
 
 
@@ -55,6 +57,8 @@ def _normalize(record: dict) -> dict:
         record["source"] = json.dumps(record["source"], ensure_ascii=False)
     if isinstance(record.get("imports"), list):
         record["imports"] = json.dumps(record["imports"], ensure_ascii=False)
+    if isinstance(record.get("deps"), list):
+        record["deps"] = json.dumps(record["deps"], ensure_ascii=False)
     return record
 
 
