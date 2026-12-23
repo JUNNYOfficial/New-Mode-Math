@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -207,8 +208,18 @@ def audit(splits, verification, extra, registry, p4, graph, out):
     with TemporaryDirectory() as temp:
         dest = Path(temp) / "rebuild"
         build(splits, verification, extra, registry, p4, graph, dest)
-        for name in ("coverage.json", "evaluation.json", "evaluation-index.jsonl.gz"):
-            require(q.digest(dest / name) == q.digest(out / name), "P5 artifact mismatch: " + name)
+        require(q.digest(dest / "coverage.json") == q.digest(out / "coverage.json"),
+                "P5 coverage mismatch")
+        expected = json.loads((dest / "evaluation.json").read_text())
+        actual = json.loads((out / "evaluation.json").read_text())
+        name = "evaluation-index.jsonl.gz"
+        require(actual.pop("index_sha256") == q.digest(out / name), "P5 published index hash")
+        expected.pop("index_sha256")
+        require(expected == actual, "P5 evaluation summary mismatch")
+        # zlib versions may encode the same JSONL differently. Verify the
+        # shipped gzip SHA separately, then compare exact decompressed bytes.
+        with gzip.open(dest / name, "rb") as a, gzip.open(out / name, "rb") as b:
+            require(a.read() == b.read(), "P5 index content mismatch")
     receipt = json.loads((out / "native-replay.json").read_text())
     report = json.loads((out / "coverage.json").read_text())
     require(receipt["split_sha256"] == {k: v["sha256"] for k, v in report["shards"].items()},
