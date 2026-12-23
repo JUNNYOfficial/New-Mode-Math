@@ -1,0 +1,17 @@
+{
+  "branch": "p4",
+  "commit": "e21bca28e57701a35a8a1feb6fd8ec4258829c47",
+  "dataset_counts": {
+    "test": 3259,
+    "train": 58644,
+    "validation": 3259
+  },
+  "main_unchanged": true,
+  "repo": "AperLumen/theorem-proving-corpus",
+  "url": "https://huggingface.co/datasets/AperLumen/theorem-proving-corpus/tree/p4/p4",
+  "verified_files": 12,
+  "workflow_run": "https://github.com/JUNNYOfficial/New-Mode-Math/actions/runs/51380311645",
+  "github_release_commit": "f1ecddf09956699fa190685726f6be4d42b6ebc3",
+  "format": "parquet",
+  "verification": "Parquet content readback; pre-upload and downloaded datasets load; SHA-256 for all files; original HF main unchanged"
+}

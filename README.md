@@ -191,7 +191,7 @@ P3 不重写 P0 分区、P1 索引或 P2 原生验证结果。HF 数据包为 Gi
 
 [独立审计](data/p4/audit.json) 检查了 1,126,162 条定理→定理依赖边、全部原始 1,243,902 条记录的绑定、精确 token 分组、36 条原库上下文及输出哈希。跨向后续分区依赖边为 0、跨分区精确 token 分组为 0；LSH 近似检测不保证数学语义隔离。新评测非随机 IID，并不是官方 Benchmark。P4 的 20 条近似匹配仅为原库上下文，不发布为目标样本。
 
-[完整检查报告](data/p4/round-check.json) 记录 P0、P1、P2、P3、P4 审计结果以及本地 37 项测试通过、1 项 PyArrow 测试跳过。Hugging Face 发布仅使用原库 CC0 子集：`AperLumen/theorem-proving-corpus` 的独立 `p4` 分支及 `p4/` 目录，不覆盖原 main 文件或配置。工作流使用仓库 Secret `HF_TOKEN`，GitHub 保留 JSONL；外部发布会逐行转换为 Parquet 并完整回读校验内容（避免超长 JSON 证明的 Arrow 解析容量限制），实际通过 datasets 加载后才上传。上传后下载逐文件 SHA-256 核对，并再次加载远端记录。不能将发布工作流存在视为上传已成功，须以工作流输出 `HF_P4_RELEASE_VERIFIED` 为准。
+[完整检查报告](data/p4/round-check.json) 记录 P0、P1、P2、P3、P4 审计结果以及本地 37 项测试通过、1 项 PyArrow 测试跳过。Hugging Face 发布仅使用原库 CC0 子集：`AperLumen/theorem-proving-corpus` 的独立 `p4` 分支及 `p4/` 目录，不覆盖原 main 文件或配置。工作流使用仓库 Secret `HF_TOKEN`，GitHub 保留 JSONL；外部发布会逐行转换为 Parquet 并完整回读校验内容（避免超长 JSON 证明的 Arrow 解析容量限制），实际通过 datasets 加载后才上传。上传后下载逐文件 SHA-256 核对，并再次加载远端记录。**发布成功**：[AperLumen/theorem-proving-corpus（p4 分支）](https://huggingface.co/datasets/AperLumen/theorem-proving-corpus/tree/p4/p4)，Hub commit `e21bca28e57701a35a8a1feb6fd8ec4258829c47`。[发布回执](data/p4/hf-release.json) 记录 12 个文件的远端校验、58,644/3,259/3,259 加载计数以及 main 未改动；[发布工作流](https://github.com/JUNNYOfficial/New-Mode-Math/actions/runs/51380311645) 已成功。
 
 ```bash
 python3 -m src.dependency_split --splits data/splits --graph data/graph --setmm /path/to/set.mm --isetmm /path/to/iset.mm --out data/p4-local --helper /tmp/corpus_lsh
