@@ -1,7 +1,8 @@
 """Replay the historical HOL adapter/dedup/filter against a pinned mirror snapshot.
 
-A current mirror snapshot is only accepted as a reproducible historical candidate
-if every archived row matches, including source metadata and exact proof.
+A pinned snapshot is accepted only if every archived row matches after applying
+the documented historical statement whitespace normalization; exact verbatim
+comparison is also reported independently.
 """
 from __future__ import annotations
 import argparse
@@ -105,7 +106,14 @@ def audit(splits, out):
         observed_ids = set()
         differences = collections.Counter()
         field_examples = {}
+        archived_replay = collections.Counter()
         def observe(row):
+            # The original historical cleaner folded whitespace in statements
+            # before enrichment. Reproduce this transformation explicitly for
+            # HOL only, not for future v2 cleaning.
+            legacy = dict(row, statement=stages._norm(row["statement"]))
+            legacy = next(stages.enrich(iter([legacy]), {}))
+            archived_replay[canonical(legacy)] += 1
             id_ = row["id"]
             if id_ in observed_ids:
                 raise ValueError("duplicate replay ID")
@@ -124,16 +132,20 @@ def audit(splits, out):
                       "archive_rows_missing": sum((expected[d] - actual).values()),
                       "unexpected_replay_rows": sum((actual - expected[d]).values()),
                       "exact_archive_match": actual == expected[d],
+                      "historical_statement_normalization": "collapse whitespace to single space and strip",
+                      "historical_archive_match": archived_replay == expected[d],
+                      "historical_archive_rows_missing": sum((expected[d] - archived_replay).values()),
+                      "historical_unexpected_replay_rows": sum((archived_replay - expected[d]).values()),
                       "missing_ids": len(expected_fields[d].keys() - observed_ids),
                       "unexpected_ids": len(observed_ids - expected_fields[d].keys()),
                       "field_differences_on_matching_ids": dict(differences),
                       "example_id_by_differing_field": field_examples}
-    result = {"policy": "historical_hol_legacy_v1_replay", "datasets": reports,
-              "note": "Candidate mirror commits pinned before download. Exact row multiset match demonstrates reproduction, not proof of original download date or native proof compilation."}
+    result = {"policy": "historical_hol_archive_replay_v2", "datasets": reports,
+              "note": "Candidate mirror commits pinned before download. Raw adapter output and historical whitespace-normalized archive replay are compared independently. A full archive match demonstrates reproduction, not proof of original download date, semantic equivalence or native proof compilation."}
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print("HOL_SOURCE_REPLAY " + json.dumps(result, sort_keys=True), flush=True)
-    if not all(r["exact_archive_match"] for r in reports.values()):
+    if not all(r["historical_archive_match"] for r in reports.values()):
         raise RuntimeError("mirror replay does not exactly reproduce archive; do not claim historical version")
 
 

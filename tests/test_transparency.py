@@ -35,3 +35,27 @@ class TransparencyTests(unittest.TestCase):
         self.assertEqual(stats["dedup_nonblank_proof"], 1)
         self.assertEqual(stats["empty_statement_nonblank_proof"], 1)
         self.assertEqual(stats["no_proof"], 1)
+
+    def test_operator_order_and_proof_variants_preserved(self):
+        import gzip
+        import json
+        import tempfile
+        from pathlib import Path
+        from src.near_dedup import dedup_near
+        rows = [
+            {"id": "a", "prover": "lean4", "statement": "a + b = b + a", "proof": "by exact h"},
+            {"id": "b", "prover": "lean4", "statement": "a + b = b + a", "proof": "by omega"},
+            {"id": "c", "prover": "lean4", "statement": "b + a = a + b", "proof": "by omega"},
+            {"id": "d", "prover": "lean4", "statement": "a + b ≠ b + a", "proof": "by omega"},
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "in.jsonl"
+            target = Path(tmp) / "out.jsonl"
+            source.write_text("\n".join(map(json.dumps, rows)))
+            report = dedup_near([source], target)
+            self.assertEqual(report["dropped"], 0)
+            self.assertEqual([json.loads(x) for x in target.read_text().splitlines()], rows)
+            with gzip.open(report["matches"], "rt") as f:
+                pairs = {(r["left_id"], r["right_id"]) for r in map(json.loads, f)}
+            self.assertIn(("a", "b"), pairs)
+            self.assertNotIn(("a", "d"), pairs)

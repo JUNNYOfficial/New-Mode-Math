@@ -139,3 +139,11 @@ DynamicDatabase().trace_repository(
 完整记录多重集合比对未通过：HOL4 有 56,536 条、HOL Light 有 22,415 条未找到完全相同的归档记录。
 因此不将候选镜像 SHA 写成已经认证的历史下载版本；需进一步检查匹配 ID 的逐字段差异。
 脚本已固定上述候选版本并输出字段差异计数。镜像文件 SHA-256 见回执。
+
+
+### 第二轮逐字段诊断
+
+[逐字段回执](data/provenance/hol-source-diagnostic.json)：HOL4 和 HOL Light 的归档 ID 全部一一对应，
+缺失及额外 ID 均为 0；唯一不同字段为 statement（分别 56,536 和 22,415 条），proof/source 等字段均匹配。
+历史 `normalize` 实现曾折叠 statement 的空白。本轮新增历史归档模式的显式归一化回放，
+同时保留原始适配器输出的逐字段比对；必须通过完整记录哈希才视为可复现。

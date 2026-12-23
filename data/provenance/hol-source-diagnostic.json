@@ -1,0 +1,73 @@
+{
+  "datasets": {
+    "hol-light": {
+      "archive_rows_missing": 22415,
+      "archived_rows": 35647,
+      "archived_source_commits": {
+        "87433ef35d8404ef3e336b8bdef8eddd09c768ff": 35647
+      },
+      "counts": {
+        "dedup_no_proof": 3,
+        "dedup_nonblank_proof": 12,
+        "kept": 35647,
+        "no_proof": 2773,
+        "raw": 38435,
+        "raw_nonblank_proof": 35659
+      },
+      "exact_archive_match": false,
+      "example_id_by_differing_field": {
+        "statement": "hol-light-hol-light-93a0eeddc232"
+      },
+      "field_differences_on_matching_ids": {
+        "statement": 22415
+      },
+      "files": [
+        {
+          "file": "data/train-00000-of-00001.parquet",
+          "sha256": "897e3bb518a0d26c88e738ef75c06ccc4dd4c5b1a3c34e79b684d60ccf69428d"
+        }
+      ],
+      "mirror": "phanerozoic/HOL-Light",
+      "mirror_revision": "0130160f71456413fd6caf320055721cafbd6682",
+      "missing_ids": 0,
+      "unexpected_ids": 0,
+      "unexpected_replay_rows": 22415
+    },
+    "hol4": {
+      "archive_rows_missing": 56536,
+      "archived_rows": 59568,
+      "archived_source_commits": {
+        "ab6450c497d986a09043c9e930c36841ba93fbdb": 59568
+      },
+      "counts": {
+        "dedup_no_proof": 35,
+        "dedup_nonblank_proof": 94,
+        "kept": 59568,
+        "no_proof": 13446,
+        "raw": 73143,
+        "raw_nonblank_proof": 59662
+      },
+      "exact_archive_match": false,
+      "example_id_by_differing_field": {
+        "statement": "hol4-hol4-cd23e56bade5"
+      },
+      "field_differences_on_matching_ids": {
+        "statement": 56536
+      },
+      "files": [
+        {
+          "file": "data/train-00000-of-00001.parquet",
+          "sha256": "9238d3325d820d884a9b95e3a1df7ba6b358289774ef73135651d72a1feed69e"
+        }
+      ],
+      "mirror": "phanerozoic/HOL4",
+      "mirror_revision": "14c9a6bfe42ce57fdb7190ce41e7c171925b1780",
+      "missing_ids": 0,
+      "unexpected_ids": 0,
+      "unexpected_replay_rows": 56536
+    }
+  },
+  "note": "Candidate mirror commits pinned before download. Exact row multiset match demonstrates reproduction, not proof of original download date or native proof compilation.",
+  "policy": "historical_hol_legacy_v1_replay",
+  "workflow_run": "https://github.com/JUNNYOfficial/New-Mode-Math/actions/runs/51385772745"
+}
