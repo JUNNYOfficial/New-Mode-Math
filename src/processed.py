@@ -9,7 +9,7 @@ def collect(processed: Path) -> dict[str, list[Path]]:
     sources = {}
     shards = {}
     for path in sorted(processed.glob("*.jsonl*")):
-        match = re.fullmatch(r"(.+)\.jsonl(?:\.gz|\.part([0-9]{4,}))?", path.name)
+        match = re.fullmatch(r"(.+)\.jsonl(?:\.part([0-9]{4,}))?(?:\.gz)?", path.name)
         if not match or not path.is_file():
             continue
         name, part = match.groups()

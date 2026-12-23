@@ -7,7 +7,17 @@
       "records": 283056,
       "with_proof": 283056,
       "field": {
-        "other": 283056
+        "other": 253859,
+        "logic": 5683,
+        "analysis": 5640,
+        "algebra": 5571,
+        "graph_theory": 3328,
+        "linear_algebra": 3067,
+        "automata_theory": 2770,
+        "geometry": 1736,
+        "topology": 953,
+        "probability": 431,
+        "number_theory": 18
       },
       "license": {
         "BSD-3-Clause or LGPL (per entry)": 283056

@@ -1,13 +1,14 @@
 {
+  "group_by": "prover_statement_v1",
   "ratios": {
     "train": 90,
     "valid": 5,
     "test": 5
   },
   "counts": {
-    "train": 628714,
-    "valid": 34848,
-    "test": 34702
+    "train": 1119656,
+    "valid": 62207,
+    "test": 62039
   },
-  "total": 698264
+  "total": 1243902
 }

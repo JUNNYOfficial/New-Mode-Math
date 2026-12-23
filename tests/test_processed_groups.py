@@ -29,11 +29,25 @@ class ProcessedTests(unittest.TestCase):
         groups = [list(iter_lines([p])) for p in dest.glob("*.gz")]
         self.assertEqual(sorted(map(len, groups)), [0, 0, 101])
 
+    def test_train_shards(self):
+        dest = self.root / "splits"
+        with patch.multiple(split, PROCESSED=self.root, SPLITS=dest, TRAIN_ROWS=40), \
+                patch.object(split, "_bucket", return_value=0):
+            split.main()
+        sizes = [len(list(iter_lines([p]))) for p in sorted(dest.glob("train-*.gz"))]
+        self.assertEqual(sizes, [40, 40, 20])
+
     def test_stats(self):
         out = self.root / "stats.json"
         with patch.multiple(stats, PROCESSED=self.root, OUT=out):
             stats.main()
         self.assertEqual(json.loads(out.read_text())["datasets"]["a"]["records"], 100)
+
+    def test_gzip_shards(self):
+        for index in range(2):
+            with gzip.open(self.root / f"b.jsonl.part{index:04d}.gz", "wt") as f:
+                f.write(str(index))
+        self.assertEqual(list(iter_lines(collect(self.root)["b"])), ["0", "1"])
 
     def test_gap(self):
         (self.root / "a.jsonl.part0000").unlink()

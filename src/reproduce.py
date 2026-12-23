@@ -36,6 +36,9 @@ def main(argv: list[str] | None = None) -> None:
         out = PROCESSED / f"{name}.jsonl"
         options = {"require_proof": not d.get("no_require_proof", False)}
         stats = pipeline.clean(d, raw, out, options=options)
+        if stats["output.records"] > 0:
+            for shard in PROCESSED.glob(f"{name}.jsonl.part[0-9][0-9][0-9][0-9].gz"):
+                shard.unlink()
         invalid = stats.get("validate.invalid", "n/a")
         print(f"  clean: records={stats['output.records']} invalid={invalid}")
 
