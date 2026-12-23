@@ -20,7 +20,7 @@ HuggingFace `datasets` 兼容的 parquet 导出：运行 `python3 -m src.export_
 
 训练/验证/测试切分：`python3 -m src split` 按证明器和合并空白后的定理语句分组，按组哈希做约 90/5/5 切分（跨来源、跨证明保持同组，升级后请重新生成三份切分），生成 `data/splits/{train,valid,test}.jsonl.gz`（确定性，可复现）。清洗时可用 `--drop-trivial` 剔除 `by simp`/`reflexivity`/`blast` 等单一步骤的平凡证明。
 
-> 注意：本仓库**代码**遵循仓库根目录 `LICENSE`（GPL-2.0）；`data/processed/` 下的**数据**分别遵循其上游许可证（Apache-2.0 / MIT / CC0-1.0），二者相互独立。
+> 注意：本仓库**代码**遵循仓库根目录 `LICENSE`（GPL-2.0）；`data/processed/` 下的**数据**分别遵循其上游许可证。请按记录和来源核对，尤其是 AFP 的逐条目许可和 Coq 的混合许可。当前统计中 lean-github、lean-workbook、leandojo 标为 `unknown`，不能据此推定已获授权。详见 [许可分布](data/stats.json)。
 
 ## 目录结构
 
@@ -69,7 +69,7 @@ HuggingFace `datasets` 兼容的 parquet 导出：运行 `python3 -m src.export_
 # 查看已注册数据集
 python -m src list-datasets
 
-# 清洗一个 JSONL 数据集（默认阶段顺序：normalize -> dedup -> filter -> validate）
+# 清洗一个 JSONL 数据集（默认阶段顺序：normalize -> enrich -> dedup -> filter -> validate）
 python -m src clean --dataset minif2f --raw data/raw/minif2f.jsonl --out data/processed/minif2f.jsonl
 
 # 仅命题、无证明的基准需要关闭 require-proof
@@ -85,7 +85,7 @@ python -m src validate-file --file data/processed/minif2f.jsonl
 
 常用选项（`clean`）：
 
-- `--stages`：阶段顺序，默认 `normalize,dedup,filter,validate`
+- `--stages`：阶段顺序，默认 `normalize,enrich,dedup,filter,validate`
 - `--require-proof / --no-require-proof`：是否丢弃无证明记录（默认要求有证明）
 - `--min-statement-len N`、`--allowed-provers lean4,coq`、`--ascii-only`
 - `--dedup-key prover,statement,proof`：精确去重键（默认 `prover,statement,proof`）
@@ -111,3 +111,9 @@ python -m unittest discover -s tests -t .
 - 补充适配器：LeanDojo / CoqGym / PISA / HOL Light（TFRecord）等。
 - Metamath 压缩证明（RPN）解压、近似去重（归一化后 hash / 嵌入聚类）、基于真实编译器（`lean` / `coqc` 等）的语法编译校验。
 - 输出 HuggingFace `datasets` 兼容格式与分片。
+
+## 格式、分类与编译检查
+
+清洗阶段保留适配器输出的 `statement` 原文。去重、ID 和切分仍会折叠空白，字符串内部空白有意义时可能误合并。AFP 按条目目录和理论文件名中的关键词推断领域，未匹配时保留 `other`。需要重新清洗并运行 `python3 -m src.stats` 才能更新历史统计。Parquet 导出按批同时写入单来源和合并文件，默认每批最多 4096 条，累计达到 800 万字符也会触发写入。
+
+在已配置依赖和 Lean 版本的项目目录运行 `python3 -m src.verify Example.lean --timeout 30`。仅对可信完整文件运行，外部语料请在隔离环境中执行。每个文件输出一行 JSON，任一文件未通过则退出码为 1。警告视为错误。占位符、axiom 和声明检测采用文本匹配，注释也可能触发。compiled 仅表示文件编译成功，未检查所有依赖公理，也不表示已逐条验证 JSONL 证明。

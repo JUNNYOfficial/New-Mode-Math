@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from .processed import collect, iter_lines
 
@@ -48,21 +49,6 @@ CANONICAL = [
 ]
 
 
-def _normalize_table(table: pa.Table) -> pa.Table:
-    arrays: list[pa.Array] = []
-    names: list[str] = []
-    for name, typ in CANONICAL:
-        if name in table.column_names:
-            arr = table[name]
-            if arr.type != typ:
-                arr = arr.cast(typ)
-        else:
-            arr = pa.nulls(table.num_rows, type=typ)
-        arrays.append(arr)
-        names.append(name)
-    return pa.Table.from_arrays(arrays, names=names)
-
-
 def _normalize(record: dict) -> dict:
     record = dict(record)
     if isinstance(record.get("source"), (dict, list)):
@@ -72,39 +58,60 @@ def _normalize(record: dict) -> dict:
     return record
 
 
-def export(processed: Path = PROCESSED_DIR, out: Path = HF_DIR) -> dict[str, int]:
+def _batches(paths, batch_size):
+    rows = []
+    size = 0
+    for line in iter_lines(paths):
+        rows.append(_normalize(json.loads(line)))
+        size += len(line)
+        if len(rows) >= batch_size or size >= 8_000_000:
+            yield pa.Table.from_pylist(rows, schema=pa.schema(CANONICAL))
+            rows = []
+            size = 0
+    if rows:
+        yield pa.Table.from_pylist(rows, schema=pa.schema(CANONICAL))
+
+
+def export(processed: Path = PROCESSED_DIR, out: Path = HF_DIR,
+           batch_size: int = 4096) -> dict[str, int]:
+    sources = collect(processed)
+    if not sources or "all" in sources or batch_size < 1:
+        raise ValueError("Need input datasets, no reserved name 'all', and positive batch_size")
     out.mkdir(parents=True, exist_ok=True)
-    tables: dict[str, pa.Table] = {}
-
-    for name, paths in sorted(collect(processed).items()):
-        records = [_normalize(json.loads(line)) for line in iter_lines(paths)]
-        table = _normalize_table(pa.Table.from_pylist(records))
-        pq.write_table(table, str(out / f"{name}.parquet"))
-        tables[name] = table
-
-    combined = pa.concat_tables(list(tables.values()))
-    pq.write_table(combined, str(out / "all.parquet"))
+    counts = {}
+    schema = pa.schema(CANONICAL)
+    with TemporaryDirectory(dir=out) as tmp:
+        root = Path(tmp)
+        with pq.ParquetWriter(root / "all.parquet", schema) as combined:
+            for name, paths in sorted(sources.items()):
+                counts[name] = 0
+                with pq.ParquetWriter(root / f"{name}.parquet", schema) as writer:
+                    for table in _batches(paths, batch_size):
+                        writer.write_table(table)
+                        combined.write_table(table)
+                        counts[name] += table.num_rows
+        for path in root.iterdir():
+            path.replace(out / path.name)
+    total = sum(counts.values())
 
     info = {
         "description": DESCRIPTION,
         "license": "mixed (see per-record 'license' field and SOURCES.md)",
-        "total_num_rows": int(combined.num_rows),
+        "total_num_rows": total,
         "splits": {
-            name: {"file_name": f"{name}.parquet", "num_examples": int(t.num_rows)}
-            for name, t in tables.items()
+            name: {"file_name": f"{name}.parquet", "num_examples": count}
+            for name, count in counts.items()
         },
         "combined": {
             "file_name": "all.parquet",
-            "num_examples": int(combined.num_rows),
+            "num_examples": total,
         },
     }
     (out / "dataset_info.json").write_text(
         json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8"
     )
 
-    result = {name: int(t.num_rows) for name, t in tables.items()}
-    result["all"] = int(combined.num_rows)
-    return result
+    return {**counts, "all": total}
 
 
 def main(argv: list[str] | None = None) -> None:

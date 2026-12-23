@@ -58,9 +58,9 @@ def _is_trivial(proof: str | None) -> bool:
 def normalize(records: Iterator[dict], stats: dict, options: dict | None = None) -> Iterator[dict]:
     for record in records:
         out = dict(record)
-        for key in ("statement", "statement_nl"):
-            if isinstance(out.get(key), str):
-                out[key] = re.sub(r"\s+", " ", out[key]).strip()
+        # Formal statements can contain layout-sensitive syntax and literals.
+        if isinstance(out.get("statement_nl"), str):
+            out["statement_nl"] = _norm(out["statement_nl"])
         for key in ("proof", "theorem_name"):
             if isinstance(out.get(key), str):
                 out[key] = out[key].strip()

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 # mathlib4 top-level directory -> canonical domain tag (fallback: lowercased dir).
@@ -662,7 +663,39 @@ def _leanwb_field(record) -> str:
     return "other"
 
 
+AFP_FIELDS = {
+    "number_theory": ("number theory", "prime numbers", "primality", "riemann zeta"),
+    "linear_algebra": ("linear algebra", "matrices", "matrix", "vector spaces"),
+    "graph_theory": ("graph theory", "graphs", "digraph", "graph"),
+    "probability": ("probability", "martingale", "markov chains"),
+    "analysis": ("analysis", "integration", "calculus", "differential equations"),
+    "geometry": ("geometry", "euclidean geometry"),
+    "topology": ("topology", "topological spaces"),
+    "algebra": ("group theory", "algebra", "polynomials", "rings"),
+    "logic": ("logic", "lambda calculus", "modal logic"),
+    "automata_theory": ("automata", "turing machines"),
+}
+
+
+def _afp_field(record: dict) -> str:
+    source = record.get("source") or {}
+    path = Path(source.get("file") or "") if isinstance(source, dict) else Path()
+    # Prefer the AFP entry over generic helper theory names.
+    parts = path.parts
+    entry = path.parent.name
+    if "thys" in parts and parts.index("thys") + 2 < len(parts):
+        entry = parts[parts.index("thys") + 1]
+    for label in (entry, path.stem):
+        words = " " + re.sub("[^a-z0-9]+", " ", label.lower()) + " "
+        for field, markers in AFP_FIELDS.items():
+            if any(f" {marker} " in words for marker in markers):
+                return field
+    return "other"
+
+
 def classify_field(record: dict) -> str:
+    if record.get("dataset") == "afp":
+        return _afp_field(record)
     dataset = record.get("dataset")
     prover = record.get("prover")
 

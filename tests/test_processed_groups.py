@@ -54,7 +54,7 @@ class ProcessedTests(unittest.TestCase):
     def test_parquet(self):
         from src import export_hf
         out = self.root / "hf"
-        export_hf.export(self.root, out)
+        export_hf.export(self.root, out, batch_size=7)
         for name in ("a", "all"):
             table = export_hf.pq.read_table(out / f"{name}.parquet")
             self.assertEqual(table["id"].to_pylist(), list(map(str, range(100))))
