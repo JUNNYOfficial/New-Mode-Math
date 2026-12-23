@@ -17,6 +17,39 @@ REPO="AperLumen/theorem-proving-corpus"
 BRANCH="p4"
 FOLDER="p4"
 
+def convert_shard(source, target):
+    # Python's line-by-line decoder avoids the Arrow JSON document capacity
+    # limit without dropping, truncating or splitting long proof strings.
+    import hashlib
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+    schema=pa.schema([
+        ("id",pa.string()),("dataset",pa.string()),("prover",pa.string()),
+        ("theorem_name",pa.string()),("statement",pa.string()),("proof",pa.string()),
+        ("license",pa.string()),("source",pa.struct([("file",pa.string())])),
+        ("field",pa.string()),("num_steps",pa.int64()),("p4_partition",pa.string()),
+        ("verification",pa.string()),
+    ])
+    def update(h,row):
+        h.update((json.dumps(row,sort_keys=True,ensure_ascii=False,separators=(",",":"))+"\n").encode())
+    expected=hashlib.sha256(); count=0; batch=[]; bytes_=0
+    with pq.ParquetWriter(target,schema,compression="zstd") as writer:
+        for row in q.rows(source):
+            if set(row)!=set(schema.names) or set(row["source"])!={"file"}:
+                raise ValueError("unexpected P4 row schema")
+            update(expected,row);count+=1;batch.append(row)
+            bytes_+=len(row["statement"].encode())+len(row["proof"].encode())
+            if len(batch)>=1024 or bytes_>=12_000_000:
+                writer.write_table(pa.Table.from_pylist(batch,schema=schema));batch=[];bytes_=0
+        if batch:writer.write_table(pa.Table.from_pylist(batch,schema=schema))
+    actual=hashlib.sha256(); read=0
+    parquet=pq.ParquetFile(target)
+    for batch in parquet.iter_batches(batch_size=512):
+        for row in batch.to_pylist():update(actual,row);read+=1
+    if read!=count or actual.hexdigest()!=expected.hexdigest():
+        raise ValueError("Parquet conversion changed source rows")
+    return {"rows":count,"source_sha256":q.digest(source),"parquet_sha256":q.digest(target),"content_sha256":expected.hexdigest()}
+
 def prepare(p4, dest):
     summary=json.loads((p4/"summary.json").read_text())
     audit=json.loads((p4/"audit.json").read_text())
@@ -24,7 +57,7 @@ def prepare(p4, dest):
         or audit["train_or_validation_to_later_partition_edges"] or audit["cross_partition_exact_token_groups"]
         or not audit["all_ids_accounted"] or not audit["source_context_checked_against_raw"]):
         raise ValueError("P4 release audit is missing or unsuccessful")
-    files={}
+    files={}; manifest={}
     for part,entries in summary["files"].items():
         files[part]=[]
         for e in entries:
@@ -32,15 +65,25 @@ def prepare(p4, dest):
             if Path(name).name!=name or not name.startswith(part+"-") or not name.endswith(".jsonl.gz"):
                 raise ValueError("unsafe release file")
             if q.digest(p4/name)!=e["sha256"]:raise ValueError("release shard hash mismatch")
-            shutil.copyfile(p4/name,dest/name)
-            files[part].append(str(dest/name))
+            target=dest/name.replace(".jsonl.gz",".parquet")
+            info=convert_shard(p4/name,target)
+            manifest[target.name]=dict(info,source=name,split=part)
+            files[part].append(str(target))
+    for part in files:
+        if sum(v["rows"] for v in manifest.values() if v["split"]==part)!=summary["published_counts"][part]:
+            raise ValueError("Parquet split count mismatch")
     for name in ("README.md","summary.json","audit.json"):
         shutil.copyfile(p4/name,dest/name)
+    # README differs only in loading example: GitHub retains original JSONL,
+    # remote P4 contains checked Parquet, not duplicated source JSONL.
+    card=dest/"README.md"
+    card.write_text(card.read_text().replace('load_dataset("json", data_files=', 'load_dataset("parquet", data_files=').replace("*.jsonl.gz","*.parquet"))
+    (dest/"release-manifest.json").write_text(json.dumps({"version":"p4.0.0","format":"parquet","files":manifest},indent=2,sort_keys=True)+"\n")
     return summary,files
 
 def load_check(files,expected):
     from datasets import load_dataset
-    ds=load_dataset("json",data_files=files)
+    ds=load_dataset("parquet",data_files=files)
     counts={k:len(v) for k,v in ds.items()}
     if counts!=expected:raise ValueError(f"datasets load counts mismatch: {counts}")
     for part,split in ds.items():
