@@ -37,7 +37,9 @@ class JsonlAdapter(Adapter):
                     if not line:
                         continue
                     raw = json.loads(line)
-                    yield self._map(raw)
+                    record = self._map(raw)
+                    record.setdefault("source", {"file": str(path)})
+                    yield record
 
     def _map(self, raw: dict) -> dict:
         record: dict = {

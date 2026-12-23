@@ -74,7 +74,7 @@ async function readCheck(path,expected,hashValue) {
   if(start!==expected || hash.digest('hex')!==hashValue) throw Error(path+' data mismatch')
 }
 let all=writer(join(output,'all.parquet')),allHash=createHash('sha256'),total=0
-const info={description:'Unified formal mathematics corpus',license:"mixed (see per-record license and SOURCES.md)",total_num_rows:0,splits:{},combined:{file_name:'all.parquet',num_examples:0,local_only:true},format:'parquet',compression:'GZIP'}
+const info={corpus_kind:'full_archive',training_partitions:'data/splits/meta.json',usage_note:'Full archive includes benchmark/quarantine; use data/splits/train-*.jsonl.gz for training.',description:'Unified formal mathematics corpus',license:"mixed (see per-record license and SOURCES.md)",total_num_rows:0,splits:{},combined:{file_name:'all.parquet',num_examples:0,local_only:true},format:'parquet',compression:'GZIP'}
 for(const [name,files] of sources){
   let part=0, current, filePath, partRows=0, numRows=0, partHash, sourceHash=createHash('sha256'), parts=[]
   function openPart(){filePath=join(output,name+'-'+String(part).padStart(3,'0')+'.parquet'); current=writer(filePath);partRows=0;partHash=createHash('sha256')}

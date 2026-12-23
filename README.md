@@ -14,7 +14,7 @@ Lean / Coq / Isabelle / Metamath / HOL 的、可复现的**清洗后训练语料
 
 清洗后的数据以 gzip 压缩的 JSONL 形式放在 `data/processed/*.jsonl.gz` 和 `data/processed/*.jsonl.partNNNN.gz`（原始 `.jsonl` 未纳入版本库，可用管线一键复现）。**每条记录都带 `license` 字段**标明其来源许可证；各数据集的具体来源、许可证与清洗方式详见 [SOURCES.md](SOURCES.md)。
 
-HuggingFace `datasets` 兼容的 Parquet 已发布到 `data/hf/`，共 16 个来源、1,243,902 条记录。较大的来源分片存储，使用 [dataset_info.json](data/hf/dataset_info.json) 中的文件清单加载，可避免读取重复数据：
+全量归档（包含 Benchmark 和隔离记录）的 HuggingFace `datasets` 兼容 Parquet 已发布到 `data/hf/`，共 16 个来源、1,243,902 条记录。较大的来源分片存储，使用 [dataset_info.json](data/hf/dataset_info.json) 中的文件清单加载，可避免读取重复数据：
 
 ```python
 import json
@@ -28,14 +28,36 @@ files = [
     for entry in info["splits"].values()
     for name in (entry.get("file_names") or [entry["file_name"]])
 ]
-ds = load_dataset("parquet", data_files=files, split="train")
+corpus = load_dataset("parquet", data_files=files, split="train")  # HF 默认分区名；全量归档
 ```
 
 运行 `python3 -m src.export_hf` 可在本地重新导出各来源及合并的 `all.parquet`（合并文件超过 GitHub 单文件限制，未纳入版本库）。在无法安装 PyArrow 时，也可使用 `npm install --prefix scripts` 后运行 `node scripts/export_parquet.mjs data/processed data/hf-local`。该导出器按批写入 GZIP Parquet，并全量回读校验内容哈希。
 
 各数据集的记录数、领域分布、许可证分布、证明长度统计见 `data/stats.json`（运行 `python3 -m src.stats` 重新生成）。
 
-训练/验证/测试切分：`python3 -m src split` 按证明器和合并空白后的定理语句分组，按组哈希做约 90/5/5 切分（跨来源、跨证明保持同组，升级后请重新生成三份切分），生成 `data/splits/{train-NNN,valid,test}.jsonl.gz`（确定性，可复现）。训练集每片最多 100,000 条，仓库发布时会进一步拆分较大的文件，按文件名排序读取 `data/splits/train-*.jsonl.gz`。重新切分会替换旧切分文件。清洗时可用 `--drop-trivial` 剔除 `by simp`/`reflexivity`/`blast` 等单一步骤的平凡证明。
+训练/验证/测试切分：`python3 -m src split` 采用 benchmark_isolation_v2 策略。MiniF2F 和 ProofNet 保留固定上游版本的 valid/test 分区；与其规范化语句直接匹配的记录，以及旧 Lean 提取中疑似含其他声明的证明，全部移入隔离集。其余记录按证明器和合并空白后的定理语句分组，做约 90/5/5 切分。全量归档不适合直接作为训练集。
+
+| 文件 | 记录数 |
+|---|---:|
+| `data/splits/train-*.jsonl.gz` | 1,075,365 |
+| `data/splits/valid.jsonl.gz` | 59,774 |
+| `data/splits/test.jsonl.gz` | 59,651 |
+| `data/splits/benchmark_valid.jsonl.gz` | 428 |
+| `data/splits/benchmark_test.jsonl.gz` | 430 |
+| `data/splits/quarantine-*.jsonl.gz` | 48,254 |
+
+真正用于训练的加载方式：
+
+```python
+from datasets import load_dataset
+ds = load_dataset("json", data_files={
+    "train": "data/splits/train-*.jsonl.gz",
+    "validation": "data/splits/valid.jsonl.gz",
+    "test": "data/splits/test.jsonl.gz",
+})
+```
+
+运行 `python3 -m src.audit_splits` 校验分区覆盖、ID 唯一性、定理分组和直接 Benchmark 重叠。详见 [P0 审计](data/splits/meta.json)。仅检查规范化文本及去 Lean 声明名后的重叠，不保证语义等价、变量重命名或跨系统翻译的污染已经清除。清洗时可用 `--drop-trivial` 剔除单一步骤的平凡证明。
 
 > 注意：本仓库**代码**遵循仓库根目录 `LICENSE`（GPL-2.0）；`data/processed/` 下的**数据**分别遵循其上游许可证。请按记录和来源核对，尤其是 AFP 的逐条目许可和 Coq 的混合许可。当前统计中 lean-github、lean-workbook、leandojo 标为 `unknown`，不能据此推定已获授权。详见 [许可分布](data/stats.json)。
 
@@ -141,3 +163,10 @@ python -m unittest discover -s tests -t .
 最新 [验证报告](data/verification/summary.json) 对所有记录进行了状态统计。Metamath 使用原始固定版本作为上下文，把清洗后的实际证明序列写回对应定理后运行官方 `VERIFY PROOF *`。set.mm 48,587 条、iset.mm 16,595 条全部通过。编译发现的一条失效引用（`setmm-metamath-acycgr1v`）已经从固定版本修复，并同步到 JSONL、验证集和 Parquet。Lean 4.12 核心环境中另有 48 条简单证明通过。未提供证明、自然语言证明、环境/上下文缺失的记录仍保留未验证状态。
 
 参见 [验证方法及重跑命令](data/verification/README.md)。不要把未编译的记录用于已验证子集。
+
+
+## Lean 声明提取边界
+
+新版词法提取器（`src/adapters/lean.py`）保留嵌套注释和字符串的边界、区分顶层命令与缩进内证明、处理 Lean 3 的 begin/end 块，并记录 imports 及来源行号。该提取器仍需要原项目中的 elaboration 校验。历史语料没有重新下载原始 Lean 仓库，本次仅对旧记录的疑似边界问题进行隔离，保留原始证明供后续核对，不将其标为已证明无效。
+
+ProofNet 的旧记录缺少来源文件，使用固定上游版本的 [官方 ID 分区清单](configs/proofnet_splits.json) 还原；新 JSONL 提取保留来源文件。当前归档包含 ProofNet 官方 371 题中的 369 题；另外两道无自然语言证明的题目随分区清单的 `missing_from_cleaned_corpus` 提供，仅作为评测补充，不计入全量归档或训练集。污染检查也包括这两题。

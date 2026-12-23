@@ -1,4 +1,5 @@
 {
+  "policy": "benchmark_isolation_v2",
   "group_by": "prover_statement_v1",
   "ratios": {
     "train": 90,
@@ -6,9 +7,128 @@
     "test": 5
   },
   "counts": {
-    "train": 1119656,
-    "valid": 62207,
-    "test": 62039
+    "train": 1075365,
+    "valid": 59774,
+    "test": 59651,
+    "benchmark_valid": 428,
+    "benchmark_test": 430,
+    "quarantine": 48254
   },
-  "total": 1243902
+  "total": 1243902,
+  "training_corpus_total": 1194790,
+  "quarantine_reasons": {
+    "benchmark_text_overlap": 7,
+    "suspected_lean_declaration_boundary": 48247
+  },
+  "datasets": {
+    "afp": {
+      "train": 254766,
+      "valid": 14097,
+      "test": 14193
+    },
+    "coq-facts-props-proofs": {
+      "train": 149459,
+      "test": 8286,
+      "valid": 8233
+    },
+    "hol-light": {
+      "train": 32088,
+      "test": 1764,
+      "valid": 1795
+    },
+    "hol4": {
+      "train": 53652,
+      "valid": 2947,
+      "test": 2969
+    },
+    "isetmm": {
+      "train": 14958,
+      "valid": 820,
+      "test": 817
+    },
+    "lean-github": {
+      "train": 18905,
+      "valid": 1043,
+      "test": 1061
+    },
+    "lean-workbook": {
+      "train": 126119,
+      "test": 7029,
+      "valid": 7059,
+      "quarantine": 7
+    },
+    "leandojo": {
+      "train": 88061,
+      "valid": 4776,
+      "test": 4885,
+      "quarantine": 7
+    },
+    "mathcomp": {
+      "train": 14424,
+      "test": 827,
+      "valid": 803
+    },
+    "mathlib": {
+      "quarantine": 16054,
+      "train": 48950,
+      "valid": 2694,
+      "test": 2750
+    },
+    "mathlib4": {
+      "train": 136273,
+      "valid": 7759,
+      "quarantine": 32186,
+      "test": 7513
+    },
+    "minif2f": {
+      "benchmark_test": 245,
+      "benchmark_valid": 244
+    },
+    "mizar-mml": {
+      "test": 3794,
+      "train": 69191,
+      "valid": 3855
+    },
+    "naturalproofs": {
+      "train": 24842,
+      "test": 1361,
+      "valid": 1385
+    },
+    "proofnet": {
+      "benchmark_test": 185,
+      "benchmark_valid": 184
+    },
+    "setmm": {
+      "train": 43677,
+      "valid": 2508,
+      "test": 2402
+    }
+  },
+  "overlap_method": "exact normalized statement and Lean declaration name removed; no semantic equivalence claim",
+  "audit": {
+    "unique_ids": 1243902,
+    "cross_train_valid_test_exact_group_overlap": 0,
+    "benchmark_text_overlap_in_train_valid_test": 0,
+    "all_rows_accounted_for": true,
+    "train_shard_content_sha256": "7e1b30f24bd8ebb549db2abb875b72d93b6a30c016a8e00087f96febaf32c3c9"
+  },
+  "benchmark_reference": {
+    "minif2f": {
+      "revision": "4e433ff5cadff23f9911a2bb5bbab2d351ce5554",
+      "official_valid": 244,
+      "official_test": 245,
+      "present": 489,
+      "source_blobs": {
+        "valid": "e14c6c5f576ec65d41277102979e6c09edfb8dfe",
+        "test": "2ba395d12f5b3b7434f100f03513a717a851b594"
+      }
+    },
+    "proofnet": {
+      "revision": "509ad79710ed4f46ff5c282ed5640c1aa9ac3f30",
+      "official_total": 371,
+      "present": 369,
+      "supplemental": 2,
+      "manifest": "configs/proofnet_splits.json"
+    }
+  }
 }

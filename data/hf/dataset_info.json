@@ -406,5 +406,8 @@
     "version": "0.18.12",
     "reader": "hyparquet 1.35.3",
     "validation": "All rows read back; canonical content_sha256 checked."
-  }
+  },
+  "corpus_kind": "full_archive",
+  "training_partitions": "data/splits/meta.json",
+  "usage_note": "Full source archive includes official benchmarks and quarantined examples. For training, load only data/splits/train-*.jsonl.gz."
 }

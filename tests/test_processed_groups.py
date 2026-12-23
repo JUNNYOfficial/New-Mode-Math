@@ -27,7 +27,7 @@ class ProcessedTests(unittest.TestCase):
         with patch.multiple(split, PROCESSED=self.root, SPLITS=dest):
             split.main()
         groups = [list(iter_lines([p])) for p in dest.glob("*.gz")]
-        self.assertEqual(sorted(map(len, groups)), [0, 0, 101])
+        self.assertEqual(sorted(map(len, groups)), [0, 0, 0, 0, 0, 101])
 
     def test_train_shards(self):
         dest = self.root / "splits"

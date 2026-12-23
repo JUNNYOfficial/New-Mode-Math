@@ -96,6 +96,9 @@ def export(processed: Path = PROCESSED_DIR, out: Path = HF_DIR,
 
     info = {
         "description": DESCRIPTION,
+        "corpus_kind": "full_archive",
+        "training_partitions": "data/splits/meta.json",
+        "usage_note": "Full archive includes benchmark/quarantine; use data/splits/train-*.jsonl.gz for training.",
         "license": "mixed (see per-record 'license' field and SOURCES.md)",
         "total_num_rows": total,
         "splits": {
