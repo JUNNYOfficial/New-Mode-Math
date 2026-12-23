@@ -1,0 +1,30 @@
+{
+  "scope": "native pilot only, not full archive",
+  "commit": "e6a7f414813163f9588500eb7eb4fa0bce139429",
+  "records": 11,
+  "source_records_sha256": "c095f63b1c9969223a3b53528faf64a2dbdc8bd4994dd077e126890784f361f1",
+  "source_receipt_sha256": "b881fd1407e806d718cb328eaed550cf04f743c9d79ce3c50db5587a6ee1feb1",
+  "parquet_sha256": "59a6340a6a51788382d1d55d3c9810eab2cee909903dee911b09c3a26e008cae",
+  "dataset_info_sha256": "6567284afcd266f691b704643fca5165e614e23e05af8cd812227dad3160a3d9",
+  "readback_verified": true,
+  "training_release": false,
+  "workflow_run": "https://github.com/JUNNYOfficial/New-Mode-Math/actions/runs/51461011140",
+  "repository_commit": "2bd594c143513808689ae926ed06be9ac2aab925",
+  "artifacts": [
+    {
+      "name": "mathlib4-native-trace-pilot",
+      "id": 17716416908,
+      "sha256": "e047d6c01012a83b3402f6107450fbc3813f962fffefdeb8cf7d3703621b8f32",
+      "expires_at": "2027-01-22T23:13:47Z",
+      "url": "https://github.com/JUNNYOfficial/New-Mode-Math/actions/runs/51461011140/artifacts/17716416908"
+    },
+    {
+      "name": "mathlib4-native-parquet-pilot",
+      "id": 17716142451,
+      "sha256": "4bab40f01dfa4123293570c54f50f5cfc33c2a16980d0b8188666c7548ab99ff",
+      "expires_at": "2027-01-22T23:13:50Z",
+      "url": "https://github.com/JUNNYOfficial/New-Mode-Math/actions/runs/51461011140/artifacts/17716142451"
+    }
+  ],
+  "reproducibility": "Native record SHA-256 matches the independently completed first pilot."
+}

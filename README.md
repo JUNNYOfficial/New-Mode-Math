@@ -334,7 +334,7 @@ python -m src clean --registry configs/lean-trace-datasets.json --dataset leando
 只取 `Mathlib/Data/Nat/Basic.lean` 所需缓存，原生 elaboration 成功后生成
 独立的 `events.jsonl`、`records.jsonl` 和 `receipt.json`，包含校验哈希及上游许可文本。
 本地 Core 4.12 smoke 与远端 Mathlib4 4.37 单模块追踪均已成功，[固定运行回执](data/provenance/mathlib4-native-pilot.json) 记录 11 条定理、195 个事件、45 个投影 tactic 与 74 个常量引用。全量提取、完整依赖图和许可证复核尚未完成。
-新增独立 Parquet pilot 导出及逐行回读校验，保持四个结构字段和原始源信息；不覆盖历史 Parquet。
+新增独立 Parquet pilot 导出及逐行回读校验，保持四个结构字段和原始源信息；[11 条真实记录的 Parquet 回执](data/provenance/mathlib4-native-parquet-pilot.json) 已核验，第二次独立提取的 records SHA-256 与首次一致。不覆盖历史 Parquet。
 试点的 statement 是已 elaborated 的类型而非旧 archive 原文；proof 为 null，
 原生事件在 proof_steps 中。它不能证明历史 archive 的具体证明脚本全部可重放。
 试点只作审计；不得混入训练集或自动发布 HF，P0 会隔离此类记录。
