@@ -248,7 +248,8 @@ P5 自动审计纳入 CI，变更输入时要求重建，不覆盖 P0/P4 或 Hug
   `data/raw/` 和未压缩 `data/processed/*.jsonl` 被忽略，不代表压缩归档或统计被忽略。
   GitHub 归档总量与 Hugging Face `main` 数据不能自动视为一致；[P4 回执](data/p4/hf-release.json) 仅对应独立 P4 分支。
 * [真实 HOL4 完整样例](data/provenance/hol4-example.json) 保留原有全部字段；`raw` 与 `statement_nl` 是可选字段，不能凭空补值。
-  [来源及版本说明](SOURCES.md) 区分上游源代码 commit 与 HF 镜像 revision。
+  [来源及版本说明](SOURCES.md) 区分上游源代码 commit 与 HF 镜像 revision；[HOL 镜像重放回执](data/provenance/hol-source-replay.json) 说明 94/12 条有证明重复及完整记录比对失败。
+  [HF 数据卡更新回执](data/provenance/hf-card-release.json) 确认外部主分支仅更新 README。
 * 新清洗默认 `verbatim_v2`，对适配器输出的 prover、statement、proof、statement_nl 原值做 JSON 编码哈希，不合并内部空白、不同证明或自然语言表述。
   已有 ID 和 P0–P5 版本不重写；`legacy_v1` 用于复现历史数据（历史策略有空白折叠风险）。
   适配器本身可能仍会规范化文本，不能称为原始文件字节级保留。

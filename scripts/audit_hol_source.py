@@ -15,6 +15,10 @@ from src.adapters.hol import HolAdapter
 from src.registry import get_dataset
 
 MIRRORS = {"hol4": "phanerozoic/HOL4", "hol-light": "phanerozoic/HOL-Light"}
+# These are observed candidate mirror commits from the first replay, not a
+# claim that they are the original historical downloads.
+CANDIDATE_REVISIONS = {"hol4": "14c9a6bfe42ce57fdb7190ce41e7c171925b1780",
+                       "hol-light": "0130160f71456413fd6caf320055721cafbd6682"}
 
 
 def canonical(row):
@@ -22,7 +26,13 @@ def canonical(row):
                                      separators=(",", ":")).encode()).hexdigest()
 
 
-def replay_rows(raw_rows, entry):
+def field_signatures(row):
+    return {k: hashlib.sha256(json.dumps(v, sort_keys=True, ensure_ascii=False,
+                                         separators=(",", ":")).encode()).hexdigest()
+            for k, v in row.items()}
+
+
+def replay_rows(raw_rows, entry, observe=None):
     adapter = HolAdapter(entry)
     seen = set()
     kept = collections.Counter()
@@ -49,6 +59,8 @@ def replay_rows(raw_rows, entry):
             counts["validation_warnings_kept"] += 1
         counts["kept"] += 1
         kept[canonical(row)] += 1
+        if observe:
+            observe(row)
     if counts["raw"] != sum(counts[k] for k in (
             "dedup_nonblank_proof", "dedup_no_proof", "empty_statement_nonblank_proof",
             "empty_statement_no_proof", "no_proof", "kept")):
@@ -64,15 +76,21 @@ def audit(splits, out):
     api = HfApi()
     expected = {d: collections.Counter() for d in MIRRORS}
     source_commits = {d: collections.Counter() for d in MIRRORS}
+    expected_fields = {d: {} for d in MIRRORS}
     for _, p in q.paths(splits):
         for row in q.rows(p):
             d = row["dataset"]
             if d in expected:
                 expected[d][canonical(row)] += 1
+                if row["id"] in expected_fields[d]:
+                    raise ValueError("duplicate archived ID")
+                expected_fields[d][row["id"]] = field_signatures(row)
                 source_commits[d][row["source"]["commit"]] += 1
     reports = {}
     for d, repo in MIRRORS.items():
-        revision = api.repo_info(repo, repo_type="dataset", revision="main").sha
+        revision = CANDIDATE_REVISIONS[d]
+        if api.repo_info(repo, repo_type="dataset", revision=revision).sha != revision:
+            raise ValueError("candidate revision mismatch")
         files = sorted(p for p in api.list_repo_files(repo, repo_type="dataset", revision=revision)
                        if p.endswith(".parquet"))
         if not files:
@@ -84,15 +102,34 @@ def audit(splits, out):
                 downloaded.append({"file": name, "sha256": q.digest(path)})
                 for batch in pq.ParquetFile(path).iter_batches(batch_size=1024):
                     yield from batch.to_pylist()
-        actual, counts = replay_rows(raw(), get_dataset(d))
+        observed_ids = set()
+        differences = collections.Counter()
+        field_examples = {}
+        def observe(row):
+            id_ = row["id"]
+            if id_ in observed_ids:
+                raise ValueError("duplicate replay ID")
+            observed_ids.add(id_)
+            if id_ not in expected_fields[d]:
+                return
+            a, b = expected_fields[d][id_], field_signatures(row)
+            for k in a.keys() | b.keys():
+                if a.get(k) != b.get(k):
+                    differences[k] += 1
+                    field_examples.setdefault(k, id_)
+        actual, counts = replay_rows(raw(), get_dataset(d), observe)
         reports[d] = {"mirror": repo, "mirror_revision": revision, "files": downloaded,
                       "archived_source_commits": dict(source_commits[d]), "counts": counts,
                       "archived_rows": sum(expected[d].values()),
                       "archive_rows_missing": sum((expected[d] - actual).values()),
                       "unexpected_replay_rows": sum((actual - expected[d]).values()),
-                      "exact_archive_match": actual == expected[d]}
+                      "exact_archive_match": actual == expected[d],
+                      "missing_ids": len(expected_fields[d].keys() - observed_ids),
+                      "unexpected_ids": len(observed_ids - expected_fields[d].keys()),
+                      "field_differences_on_matching_ids": dict(differences),
+                      "example_id_by_differing_field": field_examples}
     result = {"policy": "historical_hol_legacy_v1_replay", "datasets": reports,
-              "note": "Current mirror resolved to immutable commit before download. Exact row multiset match demonstrates reproduction, not proof of original download date or native proof compilation."}
+              "note": "Candidate mirror commits pinned before download. Exact row multiset match demonstrates reproduction, not proof of original download date or native proof compilation."}
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print("HOL_SOURCE_REPLAY " + json.dumps(result, sort_keys=True), flush=True)
