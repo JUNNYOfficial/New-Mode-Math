@@ -1,0 +1,305 @@
+{
+  "workflow_run": 51529810034,
+  "workflow_url": "https://github.com/JUNNYOfficial/New-Mode-Math/actions/runs/51529810034",
+  "pipeline_commit": "6e23d644b1e1a7fe3b97870f710ab7bb176e024f",
+  "prior_run_id": 51464476308,
+  "native_verified": false,
+  "historical_comparison_status": "unverified",
+  "datasets": {
+    "mizar-mml": {
+      "baseline_local_archive": {
+        "archive_sha256": "4e0b1ba9820530b624bb9e718374fd819a74654c4ceb7abea3bf71f5570cb917",
+        "rows": 76840,
+        "kind:theorem": 76840,
+        "anonymous": 31449,
+        "suspect_statement_boundary": 2197,
+        "suspect_proof_boundary": 0,
+        "placeholder_in_proof": 0,
+        "files": 1514,
+        "named_declaration_keys": 44547,
+        "identity_digest": "fcf32d341fce88450180c2b6e3cc9b2554d6515964369f0d59668cddf356224f"
+      },
+      "candidate": {
+        "rows": 51973,
+        "kind:theorem": 51973,
+        "anonymous": 21400,
+        "suspect_statement_boundary": 1454,
+        "suspect_proof_boundary": 0,
+        "placeholder_in_proof": 0,
+        "files": 1145,
+        "named_declaration_keys": 29995,
+        "identity_digest": "493a7293acbf3ee8eb384b8b0180cc7cb34b439f1a129e72e7d93a8eb02a73b8"
+      },
+      "historical_status": "unverified",
+      "historical_error": "missing or ambiguous archived Parquet: mizar-mml-000.parquet",
+      "corrected": {
+        "rows": 50494,
+        "kind:theorem": 50494,
+        "anonymous": 20405,
+        "suspect_statement_boundary": 0,
+        "suspect_proof_boundary": 0,
+        "placeholder_in_proof": 0,
+        "files": 1143,
+        "named_declaration_keys": 29709,
+        "identity_digest": "bfd241dc7fc5ce8ded14982bb9e7868f11b8950607ff8116f03cdea347957bdf"
+      },
+      "corrected_receipt": {
+        "dataset": "mizar-mml",
+        "baseline_rows": 76840,
+        "identity_policy": "verbatim_v2",
+        "downloads": [],
+        "status": "success",
+        "pipeline_commit": "6e23d644b1e1a7fe3b97870f710ab7bb176e024f",
+        "native_proof_compilation": false,
+        "phase": "complete",
+        "upstream": "https://github.com/MizarSystem/MML",
+        "revision": "047822c4d814630b28eec8ca6b455e9eb912d5ff",
+        "historical_pin_known": false,
+        "cleaning": {
+          "dataset": "mizar-mml",
+          "raw": "data/raw/mizar-mml",
+          "dedup.dropped": 206,
+          "filter.dropped": 1179,
+          "validate.ok": 50494,
+          "validate.invalid": 0,
+          "output.path": "mizar-mml.jsonl.gz",
+          "output.records": 50494
+        },
+        "rows": 50494,
+        "licenses": {
+          "GPL and/or CC-BY-SA (copyleft; review before use)": 50494
+        },
+        "field_non_null": {
+          "proof": 50494
+        },
+        "artifacts": {
+          "mizar-mml.parquet": {
+            "sha256": "89de7ed2bffb65394116d9bb568bb2b77db770dda92cc438a8e4fe70bff5c061",
+            "bytes": 13384340
+          },
+          "mizar-mml.jsonl.gz": {
+            "sha256": "07d908f9ac8edced0e153955c3ac7032aeffcd9230870bc872c8e509621e88d2",
+            "bytes": 11790047
+          }
+        },
+        "delta_rows": -26346
+      },
+      "same_revision_parser_comparison": {
+        "file_paths": {
+          "shared": 1143,
+          "old_only": 2,
+          "new_only": 0
+        },
+        "largest_file_count_changes": [
+          [
+            "data/raw/mizar-mml/mml/xcmplx_1.miz",
+            235,
+            113,
+            -122
+          ],
+          [
+            "data/raw/mizar-mml/abstr/modelc_3.abs",
+            77,
+            0,
+            -77
+          ],
+          [
+            "data/raw/mizar-mml/mml/compos_2.miz",
+            63,
+            14,
+            -49
+          ],
+          [
+            "data/raw/mizar-mml/mml/aofa_000.miz",
+            118,
+            91,
+            -27
+          ],
+          [
+            "data/raw/mizar-mml/mml/finseqop.miz",
+            89,
+            64,
+            -25
+          ],
+          [
+            "data/raw/mizar-mml/mml/xreal_1.miz",
+            237,
+            212,
+            -25
+          ],
+          [
+            "data/raw/mizar-mml/mml/scmfsa8c.miz",
+            85,
+            61,
+            -24
+          ],
+          [
+            "data/raw/mizar-mml/mml/funcop_1.miz",
+            89,
+            69,
+            -20
+          ],
+          [
+            "data/raw/mizar-mml/mml/scm_halt.miz",
+            68,
+            48,
+            -20
+          ],
+          [
+            "data/raw/mizar-mml/mml/scmfsa6a.miz",
+            25,
+            6,
+            -19
+          ],
+          [
+            "data/raw/mizar-mml/mml/bvfunc_1.miz",
+            60,
+            44,
+            -16
+          ],
+          [
+            "data/raw/mizar-mml/mml/gate_1.miz",
+            44,
+            28,
+            -16
+          ],
+          [
+            "data/raw/mizar-mml/mml/groeb_1.miz",
+            53,
+            37,
+            -16
+          ],
+          [
+            "data/raw/mizar-mml/mml/scmfsa8a.miz",
+            35,
+            19,
+            -16
+          ],
+          [
+            "data/raw/mizar-mml/mml/aofa_i00.miz",
+            67,
+            53,
+            -14
+          ],
+          [
+            "data/raw/mizar-mml/mml/relat_1.miz",
+            179,
+            165,
+            -14
+          ],
+          [
+            "data/raw/mizar-mml/mml/scmfsa_2.miz",
+            96,
+            82,
+            -14
+          ],
+          [
+            "data/raw/mizar-mml/mml/scmpds_7.miz",
+            53,
+            39,
+            -14
+          ],
+          [
+            "data/raw/mizar-mml/mml/sfmastr1.miz",
+            18,
+            4,
+            -14
+          ],
+          [
+            "data/raw/mizar-mml/mml/compos_1.miz",
+            57,
+            44,
+            -13
+          ]
+        ],
+        "named_declaration_multiset": {
+          "shared": 30088,
+          "old_only": 485,
+          "new_only": 1
+        },
+        "exact_file_statement_multiset": {
+          "shared": 49876,
+          "old_only": 2097,
+          "new_only": 618
+        },
+        "exact_file_statement_proof_multiset": {
+          "shared": 41054,
+          "old_only": 10919,
+          "new_only": 9440
+        }
+      }
+    },
+    "mathlib": {
+      "baseline_local_archive": {
+        "archive_sha256": "c86c2f13d30589127b160e118862d631db26c9021d37cf21557dafd0a9a60cbf",
+        "rows": 70448,
+        "kind:lemma": 59749,
+        "suspect_proof_boundary": 16054,
+        "kind:theorem": 10699,
+        "anonymous": 0,
+        "suspect_statement_boundary": 0,
+        "placeholder_in_proof": 0,
+        "files": 2768,
+        "named_declaration_keys": 68809,
+        "identity_digest": "73cb4f30b681e2e92cfb9f7b9d55c452d80dc2b18387be1666565cd99fba2e61"
+      },
+      "candidate": {
+        "rows": 97141,
+        "kind:lemma": 82744,
+        "kind:theorem": 14198,
+        "kind:example": 199,
+        "anonymous": 199,
+        "suspect_proof_boundary": 1,
+        "suspect_statement_boundary": 0,
+        "placeholder_in_proof": 0,
+        "files": 2894,
+        "named_declaration_keys": 94101,
+        "identity_digest": "18fb12b423c8622b149ebbe2cc6accdc66b5848c363c6088257617ea3d5bb171"
+      },
+      "historical_status": "unverified",
+      "historical_error": "missing or ambiguous archived Parquet: mathlib-000.parquet"
+    },
+    "mathlib4": {
+      "baseline_local_archive": {
+        "archive_sha256": "67948da62ff6b2bfdf2245f04a8b69c1354e0cb1bee053d38a2d425dd3986d9b",
+        "rows": 183731,
+        "kind:theorem": 127654,
+        "suspect_proof_boundary": 32186,
+        "kind:lemma": 56077,
+        "anonymous": 0,
+        "suspect_statement_boundary": 0,
+        "placeholder_in_proof": 0,
+        "files": 7611,
+        "named_declaration_keys": 179447,
+        "identity_digest": "2f2d540bfb3880ac363f0f6c2601d5de598cc8f40e1daab66c8c5b0a2029e3af"
+      },
+      "candidate": {
+        "rows": 192614,
+        "kind:theorem": 129834,
+        "kind:lemma": 62232,
+        "kind:example": 548,
+        "anonymous": 548,
+        "suspect_statement_boundary": 0,
+        "suspect_proof_boundary": 0,
+        "placeholder_in_proof": 0,
+        "files": 7683,
+        "named_declaration_keys": 187570,
+        "identity_digest": "a96c94ef055ac2a6b31c3ee29e150b67b142fc1565cedffc277c8885aef5c262"
+      },
+      "historical_status": "unverified",
+      "historical_error": "missing or ambiguous archived Parquet: mathlib4-000.parquet"
+    }
+  },
+  "publication_ready": false,
+  "historical_hf_revision": "240eb7bdd1b062dc501a7f39d03f83d6bd4d0e14",
+  "historical_downloads": [
+    {
+      "url": "https://huggingface.co/api/datasets/AperLumen/theorem-proving-corpus/revision/main",
+      "file": "hub.json",
+      "bytes": 3838,
+      "sha256": "ad15c4072f3d642e8e820d1f536e797f053db605e4bd0846a22ac52de788f80c"
+    }
+  ],
+  "candidate_total_if_mizar_replaced": 1254297,
+  "archive_unchanged": true
+}
