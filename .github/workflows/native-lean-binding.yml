@@ -1,0 +1,77 @@
+name: Native Lean4 archive command binding
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/native-lean-binding.yml'
+      - 'src/native_lean_binding.py'
+      - 'scripts/lean_native/Boundaries.lean'
+      - 'configs/mathlib4-native-binding.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: native-lean-binding
+  cancel-in-progress: false
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            configs
+            src
+            schema
+            scripts/lean_native
+            data/provenance
+            tests
+      - uses: actions/checkout@v4
+        with:
+          repository: leanprover-community/mathlib4
+          ref: e6a7f414813163f9588500eb7eb4fa0bce139429
+          path: _mathlib
+          persist-credentials: false
+      - name: Install fixed toolchain
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: _mathlib
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - name: Fetch pinned rebuilt archive
+        uses: actions/download-artifact@v4
+        with:
+          name: reclean-mathlib4-attempt-1
+          run-id: 51464476308
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/candidate
+      - name: Check binding logic and fetch selected dependency cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s tests -p test_native_lean_binding.py
+          python3 -c 'import json; print("\n".join(m["module"] for m in json.load(open("configs/mathlib4-native-binding.json"))["modules"]))' > "$RUNNER_TEMP/modules.txt"
+          mapfile -t modules < "$RUNNER_TEMP/modules.txt"
+          cd _mathlib
+          lake exe cache get "${modules[@]}"
+      - name: Match exact archive records to native commands and kernel constants
+        shell: bash
+        run: |
+          python3 -m src.native_lean_binding --project _mathlib \
+            --archive "$RUNNER_TEMP/candidate/mathlib4.jsonl.gz" \
+            --manifest configs/mathlib4-native-binding.json \
+            --out "$RUNNER_TEMP/native-binding"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-lean-binding-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/native-binding/
+          if-no-files-found: warn
+          retention-days: 30

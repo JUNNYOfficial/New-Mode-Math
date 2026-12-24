@@ -1,7 +1,6 @@
 # AI4Science 形式化定理证明数据集仓库
 
-面向 **AI for Science / 数学定理证明** 的数据集仓库，目标是建立一份跨
-Lean / Coq / Isabelle / Metamath / HOL 的、可复现的**清洗后训练语料**。
+面向 **AI for Science / 数学定理证明** 的多证明器统一语料归档与验证管线。Lean / Coq / Isabelle / Metamath / HOL 等来源具有统一格式，但原生验证覆盖不均；当前只有 Metamath 具备完整的候选逐条原生验证和已验证依赖图。未经筛选的归档不是训练就绪数据。
 
 整体路线分两阶段：
 
@@ -9,6 +8,23 @@ Lean / Coq / Isabelle / Metamath / HOL 的、可复现的**清洗后训练语料
 2. **二次清洗** —— 通过本仓库的管线把异构原始数据归一化到统一 schema，再经过去重 / 过滤 / 校验产出干净 JSONL。
 
 筛选原则：**凡捆绑第三方项目、且许可证与捆绑源码不兼容的数据集，一律排除（`excluded`）并换成具有可追溯许可信息的候选来源**（例如 CoqGym 因捆绑混合许可证的第三方项目被排除，改采 `coq-facts-props-proofs` 与 `mathcomp`）。
+
+## 当前验证覆盖与版本状态（重建回执）
+
+最新 [P1–P4 重建最终回执](data/provenance/rebuild-51531814313/final-status.json)（[GitHub Actions #51531814313](https://github.com/JUNNYOfficial/New-Mode-Math/actions/runs/51531814313)）记录 16 个来源、**1,254,297 条候选**。下方 1,243,902 条归档、旧分区及 P1–P5 表格是已保存的历史快照，不能与本次候选统计混用。重建工作流整体结论为 failure（Lean 3 原生构建缺少完整回执）；已完成的独立任务及远端回读证据仍有效。
+
+| 验证层级 | 实测覆盖 / 限制 |
+|---|---|
+| 候选逐条原生验证 | Metamath 65,182 条（48,587 set.mm + 16,595 iset.mm），约占全部候选 5.20%；其他证明器本轮未获得逐条认证 |
+| 候选 `verified` 训练视图 | 41,794 条，约占全部候选 3.33%；不同于全部原生验证记录 |
+| 候选 `clean` / `near_dedup` / `all_formal` | 523,068 / 522,684 / 895,547 条；清洗、形式证明存在与已编译是不同条件 |
+| Lean4 | 固定版本 mathlib4 原始项目 `lake build Mathlib` 成功，未请求 mathlib 缓存；不证明清洗后的记录边界或独立脚本可重放。历史 Lean core 48 条通过、6 模块 272 条 trace 试点，不计入新版逐条认证。 |
+| Lean3 | 固定源码构建未取得完整成功回执，不能声称通过 |
+| Coq / Isabelle / HOL / Mizar | 尚无本轮候选逐条认证；词法引用或源码镜像可得不等于已验证依赖图或原生编译 |
+
+**对外发布范围：** [独立 HF 重建分支](https://huggingface.co/datasets/AperLumen/theorem-proving-corpus/tree/rebuild-51531814313/rebuild-51531814313)，commit `4f0628c241be2095ad528dd8499dd933af101e2b`，实际回读 65,181 条 CC0 Metamath（58,663 train / 3,259 validation / 3,259 test）。HF main 未替换，全量混合许可候选未发布。
+
+Lean 原生对齐试点：[工作流](.github/workflows/native-lean-binding.yml) 使用固定源码、重建候选归档 SHA-256 与原生 elaboration 的声明字节边界，要求语句、证明及来源行严格匹配才输出独立证据，并提取 kernel 表达式直接常量引用。未匹配、无 tactic 事件或歧义记录不升级验证状态。直接常量不是完整传递依赖或公理审计，原项目 elaboration 也不同于抽取后独立重放。本试点尚无成功回执，不能以计划覆盖代替实测覆盖。
 
 ## 数据与来源
 
@@ -19,7 +35,7 @@ Lean / Coq / Isabelle / Metamath / HOL 的、可复现的**清洗后训练语料
 
 清洗后的数据以 gzip 压缩的 JSONL 形式放在 `data/processed/*.jsonl.gz` 和 `data/processed/*.jsonl.partNNNN.gz`（原始 `.jsonl` 未纳入版本库，可用管线一键复现）。**每条记录都带 `license` 字段**标明其来源许可证；各数据集的具体来源、许可证与清洗方式详见 [SOURCES.md](SOURCES.md)。
 
-全量归档（包含 Benchmark 和隔离记录）的 HuggingFace `datasets` 兼容 Parquet 已发布到 `data/hf/`，共 16 个来源、1,243,902 条记录。较大的来源分片存储，使用 [dataset_info.json](data/hf/dataset_info.json) 中的文件清单加载，可避免读取重复数据：
+历史全量归档（包含 Benchmark 和隔离记录）的 HuggingFace `datasets` 兼容 Parquet 已发布到 `data/hf/`，共 16 个来源、1,243,902 条记录。较大的来源分片存储，使用 [dataset_info.json](data/hf/dataset_info.json) 中的文件清单加载，可避免读取重复数据：
 
 ```python
 import json
@@ -68,7 +84,7 @@ ds = load_dataset("json", data_files={
 
 归档许可标签包括 BSD-2-Clause（38,151）、BSD-3-Clause（62,570）、CECILL-B / CeCILL-B（20,218）、MPL-2.0（9,175），以及 Apache-2.0、MIT、CC0-1.0、CC-BY-4.0 和多种 GPL/LGPL、CECILL 版本与 UniMath（10,527）。混合 BSD-3-Clause 或 LGPL 标签另有 283,056 条；unknown 有 258,952 条。以上为归档标签计数，不是逐条法律核验。
 
-### P1：质量分级与近似重叠审计
+### P1：质量分级与近似重叠审计（历史快照）
 
 `data/quality/summary.json` 记录逐来源、逐分区的质量计数；`matches.tsv.gz` 保留最佳训练内和评测匹配证据（ID、Jaccard、方法、类别）。质量索引按 P0 分片顺序每条一字节，并以 SHA-256 绑定原文件与索引。原始分区、Parquet 全量归档及官方评测集不被修改。
 
@@ -427,7 +443,7 @@ python -m unittest discover -s tests -t .
 |---|---|
 | 数据注册表、统一 schema 与 16 个已归档来源 | 已实现；部分来源许可/历史版本仍待核查 |
 | 已实现适配器 | JSONL、Metamath（set.mm / iset.mm）、NaturalProofs、Mizar、Lean（mathlib / mathlib4）、LeanDojo、Lean Workbook、Lean-GitHub、Coq、Coq Facts、Isabelle、PISA、HOL |
-| Lean4 结构化 trace | LeanDojo / Lean-GitHub / Workbook 中实际存在的结构字段保留；原生 mathlib4 trace 提取和历史 Parquet 重建尚未完成 |
+| Lean4 结构化 trace | LeanDojo / Lean-GitHub / Workbook 中实际存在的结构字段保留；已完成 6 模块原生 trace 试点及新版候选 Parquet 重建；全量原生对齐/重放尚未完成 |
 | PISA | 适配器已实现，不等于 PISA 已归档 |
 | HOL4 / HOL Light | 已实现 Parquet 适配器，95,215 条历史归档可从固定镜像重放；未原生编译 |
 | CoqGym | 明确排除，不在待接入清单；采用 Coq Facts 与 MathComp |
@@ -453,14 +469,14 @@ python -m unittest discover -s tests -t .
 
 ## 证明校验覆盖率
 
-最新 [验证报告](data/verification/summary.json) 对所有记录进行了状态统计。Metamath 使用原始固定版本作为上下文，把清洗后的实际证明序列写回对应定理后运行官方 `VERIFY PROOF *`。set.mm 48,587 条、iset.mm 16,595 条全部通过。编译发现的一条失效引用（`setmm-metamath-acycgr1v`）已经从固定版本修复，并同步到 JSONL、验证集和 Parquet。Lean 4.12 核心环境中另有 48 条简单证明通过。未提供证明、自然语言证明、环境/上下文缺失的记录仍保留未验证状态。
+历史 [验证报告](data/verification/summary.json) 对所有记录进行了状态统计。Metamath 使用原始固定版本作为上下文，把清洗后的实际证明序列写回对应定理后运行官方 `VERIFY PROOF *`。set.mm 48,587 条、iset.mm 16,595 条全部通过。编译发现的一条失效引用（`setmm-metamath-acycgr1v`）已经从固定版本修复，并同步到 JSONL、验证集和 Parquet。Lean 4.12 核心环境中另有 48 条简单证明通过。未提供证明、自然语言证明、环境/上下文缺失的记录仍保留未验证状态。
 
 参见 [验证方法及重跑命令](data/verification/README.md)。不要把未编译的记录用于已验证子集。
 
 
 ## Lean 声明提取边界
 
-新版词法提取器（`src/adapters/lean.py`）保留嵌套注释和字符串的边界、区分顶层命令与缩进内证明、处理 Lean 3 的 begin/end 块，并记录 imports 及来源行号。该提取器仍需要原项目中的 elaboration 校验。历史语料没有重新下载原始 Lean 仓库，本次仅对旧记录的疑似边界问题进行隔离，保留原始证明供后续核对，不将其标为已证明无效。
+新版词法提取器（`src/adapters/lean.py`）保留嵌套注释和字符串的边界、区分顶层命令与缩进内证明、处理 Lean 3 的 begin/end 块，并记录 imports 及来源行号。该提取器仍需要原项目中的 elaboration 校验。此前历史归档仅隔离疑似边界问题；[全量重洗 #51464476308](data/provenance/reclean-all-51464476308.json) 已重新取得固定版本 mathlib / mathlib4 原始仓库并生成候选记录，仍采用词法提取而非逐条 elaboration。后续原生对齐只接受有实际证据的记录，不把词法提取结果直接标为已验证。
 
 ProofNet 的旧记录缺少来源文件，使用固定上游版本的 [官方 ID 分区清单](configs/proofnet_splits.json) 还原；新 JSONL 提取保留来源文件。当前归档包含 ProofNet 官方 371 题中的 369 题；另外两道无自然语言证明的题目随分区清单的 `missing_from_cleaned_corpus` 提供，仅作为评测补充，不计入全量归档或训练集。污染检查也包括这两题。
 
