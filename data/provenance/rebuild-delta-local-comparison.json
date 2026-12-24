@@ -1,0 +1,551 @@
+{
+  "prior_run_id": 51464476308,
+  "baseline_source": "local historical JSONL archive, not HF main",
+  "native_verified": false,
+  "publication_ready": false,
+  "datasets": {
+    "mizar-mml": {
+      "dataset": "mizar-mml",
+      "baseline_archive_sha256": "4e0b1ba9820530b624bb9e718374fd819a74654c4ceb7abea3bf71f5570cb917",
+      "candidate_artifact_sha256": "a8e76d8f301411f575d9130d44a1d5167ed9dc5854478b061ef468135b532a2d",
+      "baseline": {
+        "rows": 76840,
+        "kind:theorem": 76840,
+        "anonymous": 31449,
+        "suspect_statement_boundary": 2197,
+        "suspect_proof_boundary": 0,
+        "placeholder_in_proof": 0,
+        "files": 1514,
+        "named_declaration_keys": 44547,
+        "identity_digest": "fcf32d341fce88450180c2b6e3cc9b2554d6515964369f0d59668cddf356224f"
+      },
+      "candidate": {
+        "rows": 51973,
+        "kind:theorem": 51973,
+        "anonymous": 21400,
+        "suspect_statement_boundary": 1454,
+        "suspect_proof_boundary": 0,
+        "placeholder_in_proof": 0,
+        "files": 1145,
+        "named_declaration_keys": 29995,
+        "identity_digest": "493a7293acbf3ee8eb384b8b0180cc7cb34b439f1a129e72e7d93a8eb02a73b8"
+      },
+      "comparison": {
+        "file_paths": {
+          "shared": 1136,
+          "old_only": 378,
+          "new_only": 9
+        },
+        "largest_file_count_changes": [
+          [
+            "data/raw/mizar-mml/mml/xprimes0.miz",
+            1696,
+            0,
+            -1696
+          ],
+          [
+            "data/raw/mizar-mml/mml/number11.miz",
+            1378,
+            0,
+            -1378
+          ],
+          [
+            "data/raw/mizar-mml/mml/xprimes1.miz",
+            783,
+            0,
+            -783
+          ],
+          [
+            "data/raw/mizar-mml/mml/xprimes2.miz",
+            446,
+            0,
+            -446
+          ],
+          [
+            "data/raw/mizar-mml/mml/group_1a.miz",
+            377,
+            0,
+            -377
+          ],
+          [
+            "data/raw/mizar-mml/mml/xprimet1.miz",
+            334,
+            0,
+            -334
+          ],
+          [
+            "data/raw/mizar-mml/mml/glcolo00.miz",
+            208,
+            0,
+            -208
+          ],
+          [
+            "data/raw/mizar-mml/mml/glenum00.miz",
+            202,
+            0,
+            -202
+          ],
+          [
+            "data/raw/mizar-mml/mml/newton02.miz",
+            199,
+            0,
+            -199
+          ],
+          [
+            "data/raw/mizar-mml/mml/glib_010.miz",
+            182,
+            0,
+            -182
+          ],
+          [
+            "data/raw/mizar-mml/mml/absred_0.miz",
+            180,
+            0,
+            -180
+          ],
+          [
+            "data/raw/mizar-mml/mml/glib_006.miz",
+            170,
+            0,
+            -170
+          ],
+          [
+            "data/raw/mizar-mml/mml/intpro_2.miz",
+            166,
+            0,
+            -166
+          ],
+          [
+            "data/raw/mizar-mml/mml/aofa_l00.miz",
+            161,
+            0,
+            -161
+          ],
+          [
+            "data/raw/mizar-mml/mml/matgrp_0.miz",
+            159,
+            0,
+            -159
+          ],
+          [
+            "data/raw/mizar-mml/mml/numeral3.miz",
+            156,
+            0,
+            -156
+          ],
+          [
+            "data/raw/mizar-mml/mml/number17.miz",
+            149,
+            0,
+            -149
+          ],
+          [
+            "data/raw/mizar-mml/mml/msafree5.miz",
+            147,
+            0,
+            -147
+          ],
+          [
+            "data/raw/mizar-mml/mml/hilb10_7.miz",
+            143,
+            0,
+            -143
+          ],
+          [
+            "data/raw/mizar-mml/mml/gtarski3.miz",
+            140,
+            0,
+            -140
+          ]
+        ],
+        "named_declaration_multiset": {
+          "shared": 28053,
+          "old_only": 17338,
+          "new_only": 2520
+        },
+        "exact_file_statement_multiset": {
+          "shared": 19890,
+          "old_only": 56950,
+          "new_only": 32083
+        },
+        "exact_file_statement_proof_multiset": {
+          "shared": 9654,
+          "old_only": 67186,
+          "new_only": 42319
+        },
+        "records_in_old_only_files": 25054,
+        "records_in_new_only_files": 345,
+        "net_change_common_files": -158,
+        "count_delta_reconciled": -24867
+      }
+    },
+    "mathlib": {
+      "dataset": "mathlib",
+      "baseline_archive_sha256": "c86c2f13d30589127b160e118862d631db26c9021d37cf21557dafd0a9a60cbf",
+      "candidate_artifact_sha256": "38f92c983e3a600bd16d9d57a4862d6d78740338ae9bec50afd9087b6a159112",
+      "baseline": {
+        "rows": 70448,
+        "kind:lemma": 59749,
+        "suspect_proof_boundary": 16054,
+        "kind:theorem": 10699,
+        "anonymous": 0,
+        "suspect_statement_boundary": 0,
+        "placeholder_in_proof": 0,
+        "files": 2768,
+        "named_declaration_keys": 68809,
+        "identity_digest": "73cb4f30b681e2e92cfb9f7b9d55c452d80dc2b18387be1666565cd99fba2e61"
+      },
+      "candidate": {
+        "rows": 97141,
+        "kind:lemma": 82744,
+        "kind:theorem": 14198,
+        "kind:example": 199,
+        "anonymous": 199,
+        "suspect_proof_boundary": 1,
+        "suspect_statement_boundary": 0,
+        "placeholder_in_proof": 0,
+        "files": 2894,
+        "named_declaration_keys": 94101,
+        "identity_digest": "18fb12b423c8622b149ebbe2cc6accdc66b5848c363c6088257617ea3d5bb171"
+      },
+      "comparison": {
+        "file_paths": {
+          "shared": 2767,
+          "old_only": 1,
+          "new_only": 127
+        },
+        "largest_file_count_changes": [
+          [
+            "data/raw/mathlib/src/data/list/basic.lean",
+            474,
+            735,
+            261
+          ],
+          [
+            "data/raw/mathlib/src/data/finset/basic.lean",
+            369,
+            601,
+            232
+          ],
+          [
+            "data/raw/mathlib/src/data/finset/pointwise.lean",
+            83,
+            267,
+            184
+          ],
+          [
+            "data/raw/mathlib/src/data/multiset/basic.lean",
+            259,
+            438,
+            179
+          ],
+          [
+            "data/raw/mathlib/src/data/set/basic.lean",
+            359,
+            532,
+            173
+          ],
+          [
+            "data/raw/mathlib/src/data/matrix/basic.lean",
+            146,
+            317,
+            171
+          ],
+          [
+            "data/raw/mathlib/src/data/fin/basic.lean",
+            156,
+            326,
+            170
+          ],
+          [
+            "data/raw/mathlib/src/order/upper_lower/basic.lean",
+            87,
+            256,
+            169
+          ],
+          [
+            "data/raw/mathlib/src/algebra/quaternion.lean",
+            53,
+            215,
+            162
+          ],
+          [
+            "data/raw/mathlib/src/data/real/ennreal.lean",
+            295,
+            449,
+            154
+          ],
+          [
+            "data/raw/mathlib/src/analysis/normed/group/basic.lean",
+            107,
+            254,
+            147
+          ],
+          [
+            "data/raw/mathlib/src/topology/algebra/module/basic.lean",
+            104,
+            243,
+            139
+          ],
+          [
+            "data/raw/mathlib/src/data/set/intervals/basic.lean",
+            185,
+            323,
+            138
+          ],
+          [
+            "data/raw/mathlib/src/group_theory/subgroup/basic.lean",
+            198,
+            331,
+            133
+          ],
+          [
+            "data/raw/mathlib/src/order/filter/basic.lean",
+            337,
+            468,
+            131
+          ],
+          [
+            "data/raw/mathlib/src/order/hom/lattice.lean",
+            24,
+            151,
+            127
+          ],
+          [
+            "data/raw/mathlib/src/combinatorics/simple_graph/connectivity.lean",
+            167,
+            284,
+            117
+          ],
+          [
+            "data/raw/mathlib/src/ring_theory/power_series/basic.lean",
+            135,
+            251,
+            116
+          ],
+          [
+            "data/raw/mathlib/src/set_theory/cardinal/basic.lean",
+            216,
+            331,
+            115
+          ],
+          [
+            "data/raw/mathlib/src/order/filter/pointwise.lean",
+            25,
+            135,
+            110
+          ]
+        ],
+        "named_declaration_multiset": {
+          "shared": 70381,
+          "old_only": 67,
+          "new_only": 26561
+        },
+        "exact_file_statement_multiset": {
+          "shared": 27927,
+          "old_only": 42521,
+          "new_only": 69214
+        },
+        "exact_file_statement_proof_multiset": {
+          "shared": 20183,
+          "old_only": 50265,
+          "new_only": 76958
+        },
+        "records_in_old_only_files": 1,
+        "records_in_new_only_files": 616,
+        "net_change_common_files": 26078,
+        "count_delta_reconciled": 26693,
+        "suspect_candidates": [
+          {
+            "id": "mathlib-lean3-v2-658e463820d25788517b1ffd",
+            "theorem_name": "glue_condition",
+            "source": {
+              "file": "data/raw/mathlib/src/category_theory/glue_data.lean",
+              "start_line": 156,
+              "end_line": 165,
+              "extraction": "lexical_v2"
+            }
+          }
+        ]
+      }
+    },
+    "mathlib4": {
+      "dataset": "mathlib4",
+      "baseline_archive_sha256": "67948da62ff6b2bfdf2245f04a8b69c1354e0cb1bee053d38a2d425dd3986d9b",
+      "candidate_artifact_sha256": "77ff4f32c7469ed3bf83a9f232cea12f5641f0e02d15598fbe0bf15f276f1ac3",
+      "baseline": {
+        "rows": 183731,
+        "kind:theorem": 127654,
+        "suspect_proof_boundary": 32186,
+        "kind:lemma": 56077,
+        "anonymous": 0,
+        "suspect_statement_boundary": 0,
+        "placeholder_in_proof": 0,
+        "files": 7611,
+        "named_declaration_keys": 179447,
+        "identity_digest": "2f2d540bfb3880ac363f0f6c2601d5de598cc8f40e1daab66c8c5b0a2029e3af"
+      },
+      "candidate": {
+        "rows": 192614,
+        "kind:theorem": 129834,
+        "kind:lemma": 62232,
+        "kind:example": 548,
+        "anonymous": 548,
+        "suspect_statement_boundary": 0,
+        "suspect_proof_boundary": 0,
+        "placeholder_in_proof": 0,
+        "files": 7683,
+        "named_declaration_keys": 187570,
+        "identity_digest": "a96c94ef055ac2a6b31c3ee29e150b67b142fc1565cedffc277c8885aef5c262"
+      },
+      "comparison": {
+        "file_paths": {
+          "shared": 7603,
+          "old_only": 8,
+          "new_only": 80
+        },
+        "largest_file_count_changes": [
+          [
+            "data/raw/mathlib4/Mathlib/Analysis/InnerProductSpace/TensorProduct.lean",
+            67,
+            168,
+            101
+          ],
+          [
+            "data/raw/mathlib4/Mathlib/Basic/NNReal/Defs.lean",
+            136,
+            222,
+            86
+          ],
+          [
+            "data/raw/mathlib4/Mathlib/SetTheory/Cardinal/ENat.lean",
+            29,
+            87,
+            58
+          ],
+          [
+            "data/raw/mathlib4/Mathlib/CategoryTheory/Monoidal/Opposite.lean",
+            19,
+            75,
+            56
+          ],
+          [
+            "data/raw/mathlib4/Mathlib/Basic/Rel.lean",
+            78,
+            132,
+            54
+          ],
+          [
+            "data/raw/mathlib4/Mathlib/Algebra/Order/Floor/Extended.lean",
+            15,
+            68,
+            53
+          ],
+          [
+            "data/raw/mathlib4/Mathlib/Basic/ENNReal/Basic.lean",
+            102,
+            155,
+            53
+          ],
+          [
+            "data/raw/mathlib4/Mathlib/Algebra/Order/Monoid/Unbundled/WithTop.lean",
+            96,
+            148,
+            52
+          ],
+          [
+            "data/raw/mathlib4/Mathlib/Order/BooleanSubalgebra.lean",
+            51,
+            100,
+            49
+          ],
+          [
+            "data/raw/mathlib4/Mathlib/Algebra/Order/Group/Unbundled/Abs.lean",
+            11,
+            55,
+            44
+          ],
+          [
+            "data/raw/mathlib4/Mathlib/Topology/Algebra/Valued/WithVal.lean",
+            37,
+            81,
+            44
+          ],
+          [
+            "data/raw/mathlib4/Mathlib/Algebra/Order/Group/PosPart.lean",
+            14,
+            55,
+            41
+          ],
+          [
+            "data/raw/mathlib4/Mathlib/Basic/Complex/Basic.lean",
+            136,
+            177,
+            41
+          ],
+          [
+            "data/raw/mathlib4/Mathlib/Data/Dyadic/Basic.lean",
+            5,
+            45,
+            40
+          ],
+          [
+            "data/raw/mathlib4/Mathlib/Order/Sublattice.lean",
+            38,
+            78,
+            40
+          ],
+          [
+            "data/raw/mathlib4/Mathlib/Combinatorics/Matroid/Map.lean",
+            30,
+            68,
+            38
+          ],
+          [
+            "data/raw/mathlib4/Mathlib/Logic/Equiv/Defs.lean",
+            91,
+            129,
+            38
+          ],
+          [
+            "data/raw/mathlib4/Mathlib/Data/Finset/Sups.lean",
+            139,
+            175,
+            36
+          ],
+          [
+            "data/raw/mathlib4/Mathlib/Geometry/Euclidean/Incenter/Basic.lean",
+            73,
+            109,
+            36
+          ],
+          [
+            "data/raw/mathlib4/Mathlib/Analysis/LocallyConvex/WeakOperatorTopology.lean",
+            31,
+            66,
+            35
+          ]
+        ],
+        "named_declaration_multiset": {
+          "shared": 183136,
+          "old_only": 595,
+          "new_only": 8930
+        },
+        "exact_file_statement_multiset": {
+          "shared": 72832,
+          "old_only": 110899,
+          "new_only": 119782
+        },
+        "exact_file_statement_proof_multiset": {
+          "shared": 56150,
+          "old_only": 127581,
+          "new_only": 136464
+        },
+        "records_in_old_only_files": 18,
+        "records_in_new_only_files": 323,
+        "net_change_common_files": 8578,
+        "count_delta_reconciled": 8883
+      }
+    }
+  }
+}
