@@ -1,0 +1,14 @@
+{
+  "mathlib": {
+    "status": "missing_or_cancelled"
+  },
+  "mathlib4": {
+    "exit_code": 0,
+    "library": "mathlib4",
+    "mathlib_cache_requested": false,
+    "revision": "e6a7f414813163f9588500eb7eb4fa0bce139429",
+    "scope": "upstream source build; not extracted row-level proof certification",
+    "status": "compiled",
+    "toolchain": "leanprover/lean4:v4.37.0"
+  }
+}

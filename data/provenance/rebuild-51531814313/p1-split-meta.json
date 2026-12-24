@@ -1,83 +1,70 @@
 {
-  "policy": "benchmark_isolation_v2",
-  "group_by": "prover_statement_v1",
-  "ratios": {
-    "train": 90,
-    "valid": 5,
-    "test": 5
-  },
   "counts": {
-    "train": 1128237,
-    "valid": 62613,
-    "test": 62574,
-    "benchmark_valid": 428,
     "benchmark_test": 430,
-    "quarantine": 15
-  },
-  "total": 1254297,
-  "training_corpus_total": 1253424,
-  "quarantine_reasons": {
-    "benchmark_text_overlap": 7,
-    "suspected_lean_declaration_boundary": 8
+    "benchmark_valid": 428,
+    "quarantine": 15,
+    "test": 62574,
+    "train": 1128237,
+    "valid": 62613
   },
   "datasets": {
     "afp": {
+      "test": 14229,
       "train": 255376,
-      "valid": 14130,
-      "test": 14229
+      "valid": 14130
     },
     "coq-facts-props-proofs": {
-      "train": 149459,
       "test": 8286,
+      "train": 149459,
       "valid": 8233
     },
     "hol-light": {
-      "train": 32099,
       "test": 1764,
+      "train": 32099,
       "valid": 1796
     },
     "hol4": {
+      "test": 2974,
       "train": 53735,
-      "valid": 2952,
-      "test": 2974
+      "valid": 2952
     },
     "isetmm": {
+      "test": 817,
       "train": 14958,
-      "valid": 820,
-      "test": 817
+      "valid": 820
     },
     "lean-github": {
+      "test": 1074,
       "train": 19238,
-      "valid": 1060,
-      "test": 1074
+      "valid": 1060
     },
     "lean-workbook": {
-      "train": 126119,
+      "quarantine": 7,
       "test": 7029,
-      "valid": 7059,
-      "quarantine": 7
+      "train": 126119,
+      "valid": 7059
     },
     "leandojo": {
-      "train": 88073,
-      "valid": 4778,
+      "quarantine": 7,
       "test": 4886,
-      "quarantine": 7
+      "train": 88073,
+      "valid": 4778
     },
     "mathcomp": {
-      "train": 14427,
       "test": 827,
+      "train": 14427,
       "valid": 803
     },
     "mathlib": {
-      "train": 87530,
+      "quarantine": 1,
       "test": 4833,
-      "valid": 4777,
-      "quarantine": 1
+      "train": 87530,
+      "valid": 4777
     },
     "mathlib4": {
+      "test": 9582,
       "train": 173256,
-      "valid": 9776,
-      "test": 9582
+      "valid": 9776
     },
     "minif2f": {
       "benchmark_test": 245,
@@ -89,8 +76,8 @@
       "valid": 2536
     },
     "naturalproofs": {
-      "train": 24842,
       "test": 1361,
+      "train": 24842,
       "valid": 1385
     },
     "proofnet": {
@@ -98,10 +85,23 @@
       "benchmark_valid": 184
     },
     "setmm": {
+      "test": 2402,
       "train": 43677,
-      "valid": 2508,
-      "test": 2402
+      "valid": 2508
     }
   },
-  "overlap_method": "exact normalized statement and Lean declaration name removed; no semantic equivalence claim"
+  "group_by": "prover_statement_v1",
+  "overlap_method": "exact normalized statement and Lean declaration name removed; no semantic equivalence claim",
+  "policy": "benchmark_isolation_v2",
+  "quarantine_reasons": {
+    "benchmark_text_overlap": 7,
+    "suspected_lean_declaration_boundary": 8
+  },
+  "ratios": {
+    "test": 5,
+    "train": 90,
+    "valid": 5
+  },
+  "total": 1254297,
+  "training_corpus_total": 1253424
 }

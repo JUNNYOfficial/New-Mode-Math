@@ -1,278 +1,274 @@
 {
-  "total_records": 1254297,
   "datasets": {
     "afp": {
-      "prover": "isabelle",
       "dataset": "afp",
-      "records": 283735,
-      "with_proof": 283735,
       "field": {
-        "other": 254515,
-        "logic": 5689,
-        "analysis": 5640,
         "algebra": 5572,
-        "graph_theory": 3333,
-        "linear_algebra": 3073,
+        "analysis": 5640,
         "automata_theory": 2773,
         "geometry": 1736,
-        "topology": 954,
+        "graph_theory": 3333,
+        "linear_algebra": 3073,
+        "logic": 5689,
+        "number_theory": 19,
+        "other": 254515,
         "probability": 431,
-        "number_theory": 19
+        "topology": 954
       },
       "license": {
         "BSD-3-Clause or LGPL (per entry)": 283735
       },
-      "proof_len": {
-        "min": 1,
-        "median": 76,
-        "max": 219888
-      },
       "num_steps": {
-        "min": 1,
+        "max": 1572,
         "median": 1,
-        "max": 1572
-      }
+        "min": 1
+      },
+      "proof_len": {
+        "max": 219888,
+        "median": 76,
+        "min": 1
+      },
+      "prover": "isabelle",
+      "records": 283735,
+      "with_proof": 283735
     },
     "coq-facts-props-proofs": {
-      "prover": "coq",
       "dataset": "coq-facts-props-proofs",
-      "records": 165978,
-      "with_proof": 165978,
       "field": {
-        "logic": 40796,
         "algebra": 24578,
-        "analysis": 17409,
-        "verification": 15949,
-        "geometry": 15910,
-        "combinatorics": 9532,
-        "number_theory": 8570,
         "algorithms": 7729,
-        "programming_languages": 7250,
-        "floating_point": 3868,
-        "other": 3857,
+        "analysis": 17409,
         "category_theory": 3107,
+        "combinatorics": 9532,
+        "floating_point": 3868,
+        "geometry": 15910,
         "information_theory": 3099,
+        "logic": 40796,
+        "number_theory": 8570,
+        "other": 3857,
         "probability": 2811,
+        "programming_languages": 7250,
         "set_theory": 786,
-        "topology": 727
+        "topology": 727,
+        "verification": 15949
       },
       "license": {
-        "MIT": 35927,
-        "LGPL-2.1-only": 31253,
+        "Apache-2.0": 3061,
+        "BSD-2-Clause": 2504,
+        "BSD-3-Clause": 3002,
         "CECILL-1.0": 20349,
-        "LGPL-3.0-only": 11080,
-        "UniMath": 10527,
-        "MPL-2.0": 9175,
+        "CECILL-2.0": 338,
+        "CECILL-2.1": 6072,
+        "CECILL-B": 4164,
         "CECILL-C": 8178,
         "GPL-2.0-only": 6734,
-        "CECILL-2.1": 6072,
-        "LGPL-2.1-or-later": 5524,
-        "CECILL-B": 4164,
         "GPL-3.0-only": 3151,
-        "Apache-2.0": 3061,
-        "BSD-3-Clause": 3002,
         "GPL-3.0-or-later": 2973,
-        "BSD-2-Clause": 2504,
+        "LGPL-2.1-only": 31253,
+        "LGPL-2.1-or-later": 5524,
+        "LGPL-3.0-only": 11080,
         "LGPL-3.0-or-later": 1966,
-        "CECILL-2.0": 338
-      },
-      "proof_len": {
-        "min": 2,
-        "median": 116.0,
-        "max": 177573
+        "MIT": 35927,
+        "MPL-2.0": 9175,
+        "UniMath": 10527
       },
       "num_steps": {
-        "min": 1,
+        "max": 1,
         "median": 1.0,
-        "max": 1
-      }
+        "min": 1
+      },
+      "proof_len": {
+        "max": 177573,
+        "median": 116.0,
+        "min": 2
+      },
+      "prover": "coq",
+      "records": 165978,
+      "with_proof": 165978
     },
     "hol-light": {
-      "prover": "hol-light",
       "dataset": "hol-light",
-      "records": 35659,
-      "with_proof": 35659,
       "field": {
         "analysis": 15767,
         "logic": 9355,
+        "number_theory": 331,
         "other": 6251,
-        "topology": 2020,
         "probability": 1935,
-        "number_theory": 331
+        "topology": 2020
       },
       "license": {
         "BSD-2-Clause": 35659
       },
-      "proof_len": {
-        "min": 5,
-        "median": 194,
-        "max": 87549
-      },
       "num_steps": {
-        "min": 1,
+        "max": 1793,
         "median": 4,
-        "max": 1793
-      }
+        "min": 1
+      },
+      "proof_len": {
+        "max": 87549,
+        "median": 194,
+        "min": 5
+      },
+      "prover": "hol-light",
+      "records": 35659,
+      "with_proof": 35659
     },
     "hol4": {
-      "prover": "hol4",
       "dataset": "hol4",
-      "records": 59661,
-      "with_proof": 59661,
       "field": {
-        "other": 30363,
         "algebra": 8287,
         "analysis": 6278,
-        "logic": 4902,
-        "set_theory": 4018,
-        "probability": 3148,
-        "number_theory": 1581,
         "combinatorics": 718,
-        "linear_algebra": 366
+        "linear_algebra": 366,
+        "logic": 4902,
+        "number_theory": 1581,
+        "other": 30363,
+        "probability": 3148,
+        "set_theory": 4018
       },
       "license": {
         "BSD-3-Clause": 59661
       },
-      "proof_len": {
-        "min": 1,
-        "median": 135,
-        "max": 197850
-      },
       "num_steps": {
-        "min": 1,
+        "max": 4078,
         "median": 4,
-        "max": 4078
-      }
+        "min": 1
+      },
+      "proof_len": {
+        "max": 197850,
+        "median": 135,
+        "min": 1
+      },
+      "prover": "hol4",
+      "records": 59661,
+      "with_proof": 59661
     },
     "isetmm": {
-      "prover": "metamath",
       "dataset": "isetmm",
-      "records": 16595,
-      "with_proof": 16595,
       "field": {
-        "set_theory": 7239,
-        "propositional_logic": 3843,
         "analysis": 1812,
         "number_theory": 1721,
         "other": 1272,
-        "predicate_logic": 708
+        "predicate_logic": 708,
+        "propositional_logic": 3843,
+        "set_theory": 7239
       },
       "license": {
         "CC0-1.0": 16595
       },
-      "proof_len": {
-        "min": 5,
-        "median": 366,
-        "max": 324726
-      },
       "num_steps": {
-        "min": 1,
+        "max": 73448,
         "median": 92,
-        "max": 73448
-      }
+        "min": 1
+      },
+      "proof_len": {
+        "max": 324726,
+        "median": 366,
+        "min": 5
+      },
+      "prover": "metamath",
+      "records": 16595,
+      "with_proof": 16595
     },
     "lean-github": {
-      "prover": "lean4",
       "dataset": "lean-github",
-      "records": 21372,
-      "with_proof": 21372,
       "field": {
         "other": 21372
       },
       "license": {
         "unknown": 21372
       },
-      "proof_len": {
-        "min": 1,
-        "median": 135.0,
-        "max": 88571
-      },
       "num_steps": {
-        "min": 1,
+        "max": 2136,
         "median": 4.0,
-        "max": 2136
-      }
+        "min": 1
+      },
+      "proof_len": {
+        "max": 88571,
+        "median": 135.0,
+        "min": 1
+      },
+      "prover": "lean4",
+      "records": 21372,
+      "with_proof": 21372
     },
     "lean-workbook": {
-      "prover": "lean4",
       "dataset": "lean-workbook",
-      "records": 140214,
-      "with_proof": 12823,
       "field": {
-        "other": 54566,
         "algebra": 51929,
         "analysis": 17637,
-        "number_theory": 9689,
-        "set_theory": 3045,
-        "geometry": 2002,
         "combinatorics": 703,
+        "geometry": 2002,
         "linear_algebra": 279,
-        "probability": 168,
-        "order_theory": 150,
         "logic": 34,
+        "number_theory": 9689,
+        "order_theory": 150,
+        "other": 54566,
+        "probability": 168,
+        "set_theory": 3045,
         "topology": 12
       },
       "license": {
         "unknown": 140214
       },
-      "proof_len": {
-        "min": 0,
-        "median": 0.0,
-        "max": 7654
-      },
       "num_steps": {
-        "min": 0,
+        "max": 303,
         "median": 0.0,
-        "max": 303
-      }
+        "min": 0
+      },
+      "proof_len": {
+        "max": 7654,
+        "median": 0.0,
+        "min": 0
+      },
+      "prover": "lean4",
+      "records": 140214,
+      "with_proof": 12823
     },
     "leandojo": {
-      "prover": "lean3",
       "dataset": "leandojo",
-      "records": 97744,
-      "with_proof": 55,
       "field": {
-        "data": 21589,
         "algebra": 19613,
+        "algebraic_geometry": 854,
+        "algebraic_topology": 284,
         "analysis": 10728,
-        "topology": 8889,
-        "order_theory": 7087,
-        "measure_theory": 5728,
-        "linear_algebra": 4590,
         "category_theory": 4239,
-        "logic": 2891,
-        "set_theory": 2269,
-        "geometry": 1876,
-        "number_theory": 1807,
         "combinatorics": 1618,
+        "control_theory": 187,
+        "data": 21589,
+        "dynamics": 340,
+        "geometry": 1876,
+        "information_theory": 52,
+        "linear_algebra": 4590,
+        "logic": 2891,
+        "measure_theory": 5728,
+        "meta": 660,
+        "number_theory": 1807,
+        "order_theory": 7087,
         "other": 1369,
         "probability": 1074,
-        "algebraic_geometry": 854,
-        "meta": 660,
-        "dynamics": 340,
-        "algebraic_topology": 284,
-        "control_theory": 187,
-        "information_theory": 52
+        "set_theory": 2269,
+        "topology": 8889
       },
       "license": {
         "unknown": 97744
       },
-      "proof_len": {
-        "min": 0,
-        "median": 0.0,
-        "max": 1629
-      },
       "num_steps": {
-        "min": 0,
+        "max": 29,
         "median": 0.0,
-        "max": 29
-      }
+        "min": 0
+      },
+      "proof_len": {
+        "max": 1629,
+        "median": 0.0,
+        "min": 0
+      },
+      "prover": "lean3",
+      "records": 97744,
+      "with_proof": 55
     },
     "mathcomp": {
-      "prover": "coq",
       "dataset": "mathcomp",
-      "records": 16057,
-      "with_proof": 16057,
       "field": {
         "algebra": 10975,
         "logic": 3836,
@@ -282,250 +278,254 @@
       "license": {
         "CeCILL-B": 16057
       },
-      "proof_len": {
-        "min": 4,
-        "median": 56,
-        "max": 37896
-      },
       "num_steps": {
-        "min": 1,
+        "max": 629,
         "median": 1,
-        "max": 629
-      }
+        "min": 1
+      },
+      "proof_len": {
+        "max": 37896,
+        "median": 56,
+        "min": 4
+      },
+      "prover": "coq",
+      "records": 16057,
+      "with_proof": 16057
     },
     "mathlib": {
-      "prover": "lean3",
       "dataset": "mathlib",
-      "records": 97141,
-      "with_proof": 97141,
       "field": {
-        "data": 21939,
         "algebra": 19717,
-        "analysis": 10798,
-        "topology": 8962,
-        "order_theory": 7096,
-        "measure_theory": 5741,
-        "linear_algebra": 4592,
-        "category_theory": 4282,
-        "logic": 2907,
-        "set_theory": 2283,
-        "geometry": 1880,
-        "number_theory": 1812,
-        "combinatorics": 1674,
-        "probability": 1076,
         "algebraic_geometry": 857,
-        "meta": 661,
-        "dynamics": 340,
         "algebraic_topology": 285,
+        "analysis": 10798,
+        "category_theory": 4282,
+        "combinatorics": 1674,
         "control_theory": 187,
-        "information_theory": 52
+        "data": 21939,
+        "dynamics": 340,
+        "geometry": 1880,
+        "information_theory": 52,
+        "linear_algebra": 4592,
+        "logic": 2907,
+        "measure_theory": 5741,
+        "meta": 661,
+        "number_theory": 1812,
+        "order_theory": 7096,
+        "probability": 1076,
+        "set_theory": 2283,
+        "topology": 8962
       },
       "license": {
         "Apache-2.0": 97141
       },
-      "proof_len": {
-        "min": 1,
-        "median": 52,
-        "max": 13877
-      },
       "num_steps": {
-        "min": 1,
+        "max": 190,
         "median": 1,
-        "max": 190
-      }
+        "min": 1
+      },
+      "proof_len": {
+        "max": 13877,
+        "median": 52,
+        "min": 1
+      },
+      "prover": "lean3",
+      "records": 97141,
+      "with_proof": 97141
     },
     "mathlib4": {
-      "prover": "lean4",
       "dataset": "mathlib4",
-      "records": 192614,
-      "with_proof": 192614,
       "field": {
         "algebra": 52444,
-        "analysis": 23945,
-        "topology": 17610,
-        "data": 16988,
-        "category_theory": 12755,
-        "order_theory": 11681,
-        "linear_algebra": 10345,
-        "measure_theory": 10091,
-        "combinatorics": 6204,
-        "number_theory": 6027,
-        "geometry": 4994,
-        "logic": 3522,
-        "probability": 3493,
         "algebraic_geometry": 3154,
-        "set_theory": 2692,
-        "basic": 2170,
         "algebraic_topology": 1916,
-        "meta": 1348,
-        "dynamics": 802,
+        "analysis": 23945,
+        "basic": 2170,
+        "category_theory": 12755,
+        "combinatorics": 6204,
+        "condensed": 89,
         "control_theory": 206,
+        "data": 16988,
+        "dynamics": 802,
+        "geometry": 4994,
         "information_theory": 138,
-        "condensed": 89
+        "linear_algebra": 10345,
+        "logic": 3522,
+        "measure_theory": 10091,
+        "meta": 1348,
+        "number_theory": 6027,
+        "order_theory": 11681,
+        "probability": 3493,
+        "set_theory": 2692,
+        "topology": 17610
       },
       "license": {
         "Apache-2.0": 192614
       },
-      "proof_len": {
-        "min": 1,
-        "median": 57.0,
-        "max": 11269
-      },
       "num_steps": {
-        "min": 1,
+        "max": 175,
         "median": 2.0,
-        "max": 175
-      }
+        "min": 1
+      },
+      "proof_len": {
+        "max": 11269,
+        "median": 57.0,
+        "min": 1
+      },
+      "prover": "lean4",
+      "records": 192614,
+      "with_proof": 192614
     },
     "minif2f": {
-      "prover": "lean3",
       "dataset": "minif2f",
-      "records": 489,
-      "with_proof": 155,
       "field": {
         "algebra": 192,
-        "olympiad": 157,
         "number_theory": 136,
+        "olympiad": 157,
         "other": 4
       },
       "license": {
         "Apache-2.0": 489
       },
-      "proof_len": {
-        "min": 0,
-        "median": 0,
-        "max": 2082
-      },
       "num_steps": {
-        "min": 0,
+        "max": 88,
         "median": 0,
-        "max": 88
-      }
+        "min": 0
+      },
+      "proof_len": {
+        "max": 2082,
+        "median": 0,
+        "min": 0
+      },
+      "prover": "lean3",
+      "records": 489,
+      "with_proof": 155
     },
     "mizar-mml": {
-      "prover": "mizar",
       "dataset": "mizar-mml",
-      "records": 50494,
-      "with_proof": 50494,
       "field": {
-        "analysis": 8964,
         "algebra": 7464,
-        "topology": 6490,
-        "logic": 6337,
-        "order_theory": 3991,
-        "verification": 3717,
-        "combinatorics": 3439,
-        "number_theory": 2338,
-        "linear_algebra": 1902,
-        "set_theory": 1827,
-        "geometry": 1690,
+        "algorithms": 39,
+        "analysis": 8964,
         "category_theory": 952,
-        "measure_theory": 906,
-        "probability": 373,
+        "combinatorics": 3439,
+        "geometry": 1690,
         "information_theory": 65,
-        "algorithms": 39
+        "linear_algebra": 1902,
+        "logic": 6337,
+        "measure_theory": 906,
+        "number_theory": 2338,
+        "order_theory": 3991,
+        "probability": 373,
+        "set_theory": 1827,
+        "topology": 6490,
+        "verification": 3717
       },
       "license": {
         "GPL and/or CC-BY-SA (copyleft; review before use)": 50494
       },
-      "proof_len": {
-        "min": 6,
-        "median": 414.0,
-        "max": 196244
-      },
       "num_steps": {
-        "min": 1,
+        "max": 4531,
         "median": 13.0,
-        "max": 4531
-      }
+        "min": 1
+      },
+      "proof_len": {
+        "max": 196244,
+        "median": 414.0,
+        "min": 6
+      },
+      "prover": "mizar",
+      "records": 50494,
+      "with_proof": 50494
     },
     "naturalproofs": {
-      "prover": "other",
       "dataset": "naturalproofs",
-      "records": 27588,
-      "with_proof": 27588,
       "field": {
+        "algebra": 2798,
         "algebraic_geometry": 12456,
         "analysis": 3617,
-        "algebra": 2798,
-        "number_theory": 2754,
-        "set_theory": 2029,
-        "other": 1216,
-        "topology": 968,
-        "linear_algebra": 763,
-        "geometry": 344,
-        "logic": 285,
         "combinatorics": 249,
+        "geometry": 344,
+        "linear_algebra": 763,
+        "logic": 285,
+        "number_theory": 2754,
+        "order_theory": 43,
+        "other": 1216,
         "probability": 66,
-        "order_theory": 43
+        "set_theory": 2029,
+        "topology": 968
       },
       "license": {
         "CC-BY-4.0": 27588
       },
-      "proof_len": {
-        "min": 6,
-        "median": 794.0,
-        "max": 51323
-      },
       "num_steps": {
-        "min": 1,
+        "max": 32,
         "median": 1.0,
-        "max": 32
-      }
+        "min": 1
+      },
+      "proof_len": {
+        "max": 51323,
+        "median": 794.0,
+        "min": 6
+      },
+      "prover": "other",
+      "records": 27588,
+      "with_proof": 27588
     },
     "proofnet": {
-      "prover": "lean3",
       "dataset": "proofnet",
-      "records": 369,
-      "with_proof": 369,
       "field": {
         "algebra": 115,
-        "other": 108,
-        "topology": 60,
         "analysis": 58,
-        "linear_algebra": 28
+        "linear_algebra": 28,
+        "other": 108,
+        "topology": 60
       },
       "license": {
         "MIT": 369
       },
-      "proof_len": {
-        "min": 73,
-        "median": 589,
-        "max": 3926
-      },
       "num_steps": {
-        "min": 3,
+        "max": 115,
         "median": 7,
-        "max": 115
-      }
+        "min": 3
+      },
+      "proof_len": {
+        "max": 3926,
+        "median": 589,
+        "min": 73
+      },
+      "prover": "lean3",
+      "records": 369,
+      "with_proof": 369
     },
     "setmm": {
-      "prover": "metamath",
       "dataset": "setmm",
-      "records": 48587,
-      "with_proof": 48587,
       "field": {
-        "set_theory": 25743,
-        "propositional_logic": 9587,
         "analysis": 4357,
+        "geometry": 20,
         "number_theory": 4083,
         "other": 3157,
         "predicate_logic": 1640,
-        "geometry": 20
+        "propositional_logic": 9587,
+        "set_theory": 25743
       },
       "license": {
         "CC0-1.0": 48587
       },
-      "proof_len": {
-        "min": 3,
-        "median": 741,
-        "max": 3932038
-      },
       "num_steps": {
-        "min": 1,
+        "max": 1141361,
         "median": 184,
-        "max": 1141361
-      }
+        "min": 1
+      },
+      "proof_len": {
+        "max": 3932038,
+        "median": 741,
+        "min": 3
+      },
+      "prover": "metamath",
+      "records": 48587,
+      "with_proof": 48587
     }
-  }
+  },
+  "total_records": 1254297
 }
