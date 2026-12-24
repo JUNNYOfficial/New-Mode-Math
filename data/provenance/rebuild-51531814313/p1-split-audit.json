@@ -1,0 +1,15 @@
+{
+  "total": 1254297,
+  "counts": {
+    "benchmark_test": 430,
+    "benchmark_valid": 428,
+    "quarantine": 15,
+    "test": 62574,
+    "train": 1128237,
+    "valid": 62613
+  },
+  "cross_train_valid_test_exact_group_overlap": 0,
+  "benchmark_text_overlap_in_train_valid_test": 0,
+  "all_rows_accounted_for": true,
+  "confirmed_lean_boundary_quarantined": "mathlib-lean3-v2-658e463820d25788517b1ffd"
+}

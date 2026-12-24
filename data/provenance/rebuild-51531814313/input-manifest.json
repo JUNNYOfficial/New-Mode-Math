@@ -1,0 +1,788 @@
+{
+  "archive_run": 51464476308,
+  "correction_run": 51529810034,
+  "total": 1254297,
+  "sources": {
+    "afp": {
+      "dataset": "afp",
+      "baseline_rows": 283056,
+      "identity_policy": "verbatim_v2",
+      "downloads": [
+        {
+          "url": "https://www.isa-afp.org/release/afp-2026-12-12.tar.gz",
+          "file": "afp.tar.gz",
+          "bytes": 106440975,
+          "sha256": "843828fda8b23850c4a6578ed2175745df9787b04f38ba18b3cd910eb268fe0d"
+        }
+      ],
+      "status": "success",
+      "pipeline_commit": "82c112f2184192c86becd565a32507bd1922ebb3",
+      "native_proof_compilation": false,
+      "phase": "complete",
+      "upstream": "https://www.isa-afp.org/",
+      "revision": "2026-12-12",
+      "historical_pin_known": true,
+      "extracted_files": 10776,
+      "cleaning": {
+        "dataset": "afp",
+        "raw": "data/raw/afp",
+        "dedup.dropped": 9619,
+        "filter.dropped": 795,
+        "validate.ok": 283735,
+        "validate.invalid": 0,
+        "output.path": "afp.jsonl.gz",
+        "output.records": 283735
+      },
+      "rows": 283735,
+      "licenses": {
+        "BSD-3-Clause or LGPL (per entry)": 283735
+      },
+      "field_non_null": {
+        "proof": 283735
+      },
+      "artifacts": {
+        "afp.parquet": {
+          "sha256": "dd0d0c63cdc3744e004aadc7fa323f7e4367e3440c058c82ccdcf2acbf7a7911",
+          "bytes": 39956341
+        },
+        "afp.jsonl.gz": {
+          "sha256": "142101e676179630e0c66fc517b04e02a6a27db632a126ded3af867aa39349f4",
+          "bytes": 35024350
+        }
+      },
+      "delta_rows": 679
+    },
+    "coq-facts-props-proofs": {
+      "dataset": "coq-facts-props-proofs",
+      "baseline_rows": 165978,
+      "identity_policy": "verbatim_v2",
+      "downloads": [
+        {
+          "url": "https://huggingface.co/datasets/florath/coq-facts-props-proofs-gen0-v1/resolve/d8e17b6f83e5feaafbf6408013f2528b8c24d86b/data/info.parquet",
+          "file": "info.parquet",
+          "bytes": 305620,
+          "sha256": "b543a8c29d6cc328096e73f2b58260c25000deca11c39db07a57f11974b0441e"
+        },
+        {
+          "url": "https://huggingface.co/datasets/florath/coq-facts-props-proofs-gen0-v1/resolve/d8e17b6f83e5feaafbf6408013f2528b8c24d86b/data/props-proofs.parquet",
+          "file": "props-proofs.parquet",
+          "bytes": 16144619,
+          "sha256": "722c7c4a0067338c3b6db0823495702e104727744a288e724a22a28c2e343904"
+        }
+      ],
+      "status": "success",
+      "pipeline_commit": "82c112f2184192c86becd565a32507bd1922ebb3",
+      "native_proof_compilation": false,
+      "phase": "complete",
+      "upstream": "https://huggingface.co/datasets/florath/coq-facts-props-proofs-gen0-v1",
+      "historical_pin_known": true,
+      "revision": "d8e17b6f83e5feaafbf6408013f2528b8c24d86b",
+      "cleaning": {
+        "dataset": "coq-facts-props-proofs",
+        "raw": "data/raw/coq-facts-props-proofs/data",
+        "dedup.dropped": 16,
+        "filter.dropped": 41,
+        "validate.ok": 165978,
+        "validate.invalid": 0,
+        "output.path": "coq-facts-props-proofs.jsonl.gz",
+        "output.records": 165978
+      },
+      "rows": 165978,
+      "licenses": {
+        "MIT": 35927,
+        "CECILL-1.0": 20349,
+        "CECILL-B": 4164,
+        "LGPL-2.1-only": 31253,
+        "LGPL-3.0-only": 11080,
+        "MPL-2.0": 9175,
+        "Apache-2.0": 3061,
+        "BSD-3-Clause": 3002,
+        "LGPL-2.1-or-later": 5524,
+        "LGPL-3.0-or-later": 1966,
+        "GPL-3.0-or-later": 2973,
+        "BSD-2-Clause": 2504,
+        "CECILL-C": 8178,
+        "GPL-2.0-only": 6734,
+        "GPL-3.0-only": 3151,
+        "CECILL-2.0": 338,
+        "UniMath": 10527,
+        "CECILL-2.1": 6072
+      },
+      "field_non_null": {
+        "proof": 165978
+      },
+      "artifacts": {
+        "coq-facts-props-proofs.parquet": {
+          "sha256": "1dcbeb45c79203feaa4d5883e465b57baa527383ce6ae8801ae0bc65af9231e9",
+          "bytes": 22602966
+        },
+        "coq-facts-props-proofs.jsonl.gz": {
+          "sha256": "cd9fe33732aa503586ca9d716a65446d5b0c2b3ebb9c93c99e093db4a1224a7c",
+          "bytes": 21026648
+        }
+      },
+      "delta_rows": 0
+    },
+    "hol-light": {
+      "dataset": "hol-light",
+      "baseline_rows": 35647,
+      "identity_policy": "verbatim_v2",
+      "downloads": [
+        {
+          "url": "https://huggingface.co/datasets/phanerozoic/HOL-Light/resolve/0130160f71456413fd6caf320055721cafbd6682/data/train-00000-of-00001.parquet",
+          "file": "train.parquet",
+          "bytes": 10582489,
+          "sha256": "897e3bb518a0d26c88e738ef75c06ccc4dd4c5b1a3c34e79b684d60ccf69428d"
+        }
+      ],
+      "status": "success",
+      "pipeline_commit": "82c112f2184192c86becd565a32507bd1922ebb3",
+      "native_proof_compilation": false,
+      "phase": "complete",
+      "upstream": "https://huggingface.co/datasets/phanerozoic/HOL-Light",
+      "historical_pin_known": true,
+      "revision": "0130160f71456413fd6caf320055721cafbd6682",
+      "cleaning": {
+        "dataset": "hol-light",
+        "raw": "data/raw/hol-light/train.parquet",
+        "dedup.dropped": 0,
+        "filter.dropped": 2776,
+        "validate.ok": 35659,
+        "validate.invalid": 0,
+        "output.path": "hol-light.jsonl.gz",
+        "output.records": 35659
+      },
+      "rows": 35659,
+      "licenses": {
+        "BSD-2-Clause": 35659
+      },
+      "field_non_null": {
+        "proof": 35659,
+        "deps": 35659
+      },
+      "artifacts": {
+        "hol-light.parquet": {
+          "sha256": "8c0e0422804f3cdc8325ebaa77e789be591af69538d6dfb33a869910abd1b016",
+          "bytes": 8144732
+        },
+        "hol-light.jsonl.gz": {
+          "sha256": "4aad4996fa9ede78f661fbab6f616f730c8327505456e34fd9379512ea613356",
+          "bytes": 7209654
+        }
+      },
+      "delta_rows": 12
+    },
+    "hol4": {
+      "dataset": "hol4",
+      "baseline_rows": 59568,
+      "identity_policy": "verbatim_v2",
+      "downloads": [
+        {
+          "url": "https://huggingface.co/datasets/phanerozoic/HOL4/resolve/14c9a6bfe42ce57fdb7190ce41e7c171925b1780/data/train-00000-of-00001.parquet",
+          "file": "train.parquet",
+          "bytes": 13664605,
+          "sha256": "9238d3325d820d884a9b95e3a1df7ba6b358289774ef73135651d72a1feed69e"
+        }
+      ],
+      "status": "success",
+      "pipeline_commit": "82c112f2184192c86becd565a32507bd1922ebb3",
+      "native_proof_compilation": false,
+      "phase": "complete",
+      "upstream": "https://huggingface.co/datasets/phanerozoic/HOL4",
+      "historical_pin_known": true,
+      "revision": "14c9a6bfe42ce57fdb7190ce41e7c171925b1780",
+      "cleaning": {
+        "dataset": "hol4",
+        "raw": "data/raw/hol4/train.parquet",
+        "dedup.dropped": 1,
+        "filter.dropped": 13481,
+        "validate.ok": 59661,
+        "validate.invalid": 0,
+        "output.path": "hol4.jsonl.gz",
+        "output.records": 59661
+      },
+      "rows": 59661,
+      "licenses": {
+        "BSD-3-Clause": 59661
+      },
+      "field_non_null": {
+        "proof": 59661,
+        "deps": 59661
+      },
+      "artifacts": {
+        "hol4.parquet": {
+          "sha256": "7836b613d745dc2dd861ee8a3638756e9f373d19af9548b7d353f3f96dd3d01b",
+          "bytes": 10222353
+        },
+        "hol4.jsonl.gz": {
+          "sha256": "555451b0af5ad16c31b6599568ac30b2ef83d5c86d2c55084caabc1d9b96da16",
+          "bytes": 9097820
+        }
+      },
+      "delta_rows": 93
+    },
+    "isetmm": {
+      "dataset": "isetmm",
+      "baseline_rows": 16595,
+      "identity_policy": "verbatim_v2",
+      "downloads": [
+        {
+          "url": "https://raw.githubusercontent.com/metamath/set.mm/e2dd60be005e44d7f2cd549e22eaf711c4c32b04/iset.mm",
+          "file": "iset.mm",
+          "bytes": 12227475,
+          "sha256": "183f57cbf769a0a3caabaa49120e0d22df2ab5209f32b251f61f6dfda912678d"
+        }
+      ],
+      "status": "success",
+      "pipeline_commit": "82c112f2184192c86becd565a32507bd1922ebb3",
+      "native_proof_compilation": false,
+      "phase": "complete",
+      "upstream": "https://github.com/metamath/set.mm",
+      "revision": "e2dd60be005e44d7f2cd549e22eaf711c4c32b04",
+      "historical_pin_known": true,
+      "cleaning": {
+        "dataset": "isetmm",
+        "raw": "data/raw/isetmm/iset.mm",
+        "dedup.dropped": 6,
+        "filter.dropped": 926,
+        "validate.ok": 16595,
+        "validate.invalid": 0,
+        "output.path": "isetmm.jsonl.gz",
+        "output.records": 16595
+      },
+      "rows": 16595,
+      "licenses": {
+        "CC0-1.0": 16595
+      },
+      "field_non_null": {
+        "proof": 16595
+      },
+      "artifacts": {
+        "isetmm.parquet": {
+          "sha256": "b727a3e56a60762456e7f2f428138586c44a5ff6705b6a6bca2766561c99560c",
+          "bytes": 4575222
+        },
+        "isetmm.jsonl.gz": {
+          "sha256": "c80f4aa784f2bdc9f2e53d1e782945952b62ae5bd299202edaf76a4d257350d9",
+          "bytes": 3411088
+        }
+      },
+      "delta_rows": 0
+    },
+    "lean-github": {
+      "dataset": "lean-github",
+      "baseline_rows": 21009,
+      "identity_policy": "verbatim_v2",
+      "downloads": [
+        {
+          "url": "https://huggingface.co/api/datasets/InternLM/Lean-GitHub/revision/main",
+          "file": "revision.json",
+          "bytes": 1332,
+          "sha256": "e4632bcd60c2bea111dc0d520f6d6dfea697497e8b8dd809b9242df5053ca120"
+        },
+        {
+          "url": "https://huggingface.co/datasets/InternLM/Lean-GitHub/resolve/22220a1073f959ec6fe1cee596965a8275bcc550/lean-github.parquet",
+          "file": "lean-github.parquet",
+          "bytes": 43034027,
+          "sha256": "849076288d96d06f68deb5ebcbf65aefba8939fc31b6db897225ea8df26133cb"
+        }
+      ],
+      "status": "success",
+      "pipeline_commit": "82c112f2184192c86becd565a32507bd1922ebb3",
+      "native_proof_compilation": false,
+      "phase": "complete",
+      "upstream": "https://huggingface.co/datasets/InternLM/Lean-GitHub",
+      "historical_pin_known": false,
+      "revision": "22220a1073f959ec6fe1cee596965a8275bcc550",
+      "cleaning": {
+        "dataset": "lean-github",
+        "raw": "data/raw/lean-github/lean-github.parquet",
+        "dedup.dropped": 246,
+        "filter.dropped": 0,
+        "validate.ok": 21372,
+        "validate.invalid": 0,
+        "output.path": "lean-github.jsonl.gz",
+        "output.records": 21372
+      },
+      "rows": 21372,
+      "licenses": {
+        "unknown": 21372
+      },
+      "field_non_null": {
+        "proof": 21372,
+        "tactics": 21372,
+        "proof_states": 21372,
+        "proof_steps": 21372
+      },
+      "artifacts": {
+        "lean-github.parquet": {
+          "sha256": "f60a3ba68192c7649e8b57fb6f85ab402a88f99e3a9fdc84a3fd7951836fd7f3",
+          "bytes": 23661477
+        },
+        "lean-github.jsonl.gz": {
+          "sha256": "97a9dd46d36568b804da6542e7cfb4d3dff84b916b4c865dd4c3ab76023e2c11",
+          "bytes": 23561794
+        }
+      },
+      "delta_rows": 363
+    },
+    "lean-workbook": {
+      "dataset": "lean-workbook",
+      "baseline_rows": 140214,
+      "identity_policy": "verbatim_v2",
+      "downloads": [
+        {
+          "url": "https://huggingface.co/api/datasets/InternLM/Lean-Workbook/revision/main",
+          "file": "revision.json",
+          "bytes": 1455,
+          "sha256": "72848f290a6232d66fb62c06d99c240d9c4f1e2c05294542921f657c6defb3c3"
+        },
+        {
+          "url": "https://huggingface.co/datasets/InternLM/Lean-Workbook/resolve/2e066e310b2c6d2c27616927ae131f82901c8f1c/lean_workbook.json",
+          "file": "lean_workbook.json",
+          "bytes": 94484955,
+          "sha256": "577430f83caf094f1d9b99c9a3d18d92130fa21e74939d1b528b39c1927a7b0c"
+        }
+      ],
+      "status": "success",
+      "pipeline_commit": "82c112f2184192c86becd565a32507bd1922ebb3",
+      "native_proof_compilation": false,
+      "phase": "complete",
+      "upstream": "https://huggingface.co/datasets/InternLM/Lean-Workbook",
+      "historical_pin_known": false,
+      "revision": "2e066e310b2c6d2c27616927ae131f82901c8f1c",
+      "cleaning": {
+        "dataset": "lean-workbook",
+        "raw": "data/raw/lean-workbook/lean_workbook.json",
+        "dedup.dropped": 0,
+        "filter.dropped": 0,
+        "validate.ok": 140214,
+        "validate.invalid": 0,
+        "output.path": "lean-workbook.jsonl.gz",
+        "output.records": 140214
+      },
+      "rows": 140214,
+      "licenses": {
+        "unknown": 140214
+      },
+      "field_non_null": {
+        "tactics": 140214,
+        "proof": 12823
+      },
+      "artifacts": {
+        "lean-workbook.parquet": {
+          "sha256": "ffc5e48067f72b3f45297d1c4002c4ea96d2c53c44dd9deff792b06cbefb1f64",
+          "bytes": 22722394
+        },
+        "lean-workbook.jsonl.gz": {
+          "sha256": "9144e974e1075814225f738a8fbe4050105b4f91330c8ccde4d7716f111572eb",
+          "bytes": 21960808
+        }
+      },
+      "delta_rows": 0
+    },
+    "leandojo": {
+      "dataset": "leandojo",
+      "baseline_rows": 97729,
+      "identity_policy": "verbatim_v2",
+      "downloads": [
+        {
+          "url": "https://zenodo.org/records/10114157/files/leandojo_benchmark_v5.tar.gz?download=1",
+          "file": "leandojo.tar.gz",
+          "bytes": 47260016,
+          "sha256": "4c3df80440630c5c9785b511491c8ee09c4d2da31de085b205b3768666e510a0"
+        }
+      ],
+      "status": "success",
+      "pipeline_commit": "82c112f2184192c86becd565a32507bd1922ebb3",
+      "native_proof_compilation": false,
+      "phase": "complete",
+      "upstream": "https://github.com/lean-dojo/LeanDojo",
+      "revision": "Zenodo 10114157",
+      "historical_pin_known": true,
+      "extracted_files": 1,
+      "cleaning": {
+        "dataset": "leandojo",
+        "raw": "data/raw/leandojo/leandojo_benchmark/corpus.jsonl",
+        "dedup.dropped": 989,
+        "filter.dropped": 1,
+        "validate.ok": 97744,
+        "validate.invalid": 0,
+        "output.path": "leandojo.jsonl.gz",
+        "output.records": 97744
+      },
+      "rows": 97744,
+      "licenses": {
+        "unknown": 97744
+      },
+      "field_non_null": {
+        "proof": 55
+      },
+      "artifacts": {
+        "leandojo.parquet": {
+          "sha256": "565f96cd7fb89b35f0c3817c5d4cfe06e7972f2f3c51ec8756ff309be64f7ede",
+          "bytes": 6680664
+        },
+        "leandojo.jsonl.gz": {
+          "sha256": "9b799aaa4b57f0541a4ef294d7db3a6339fd701e07cecf6afda48be61185e4dd",
+          "bytes": 5664320
+        }
+      },
+      "delta_rows": 15
+    },
+    "mathcomp": {
+      "dataset": "mathcomp",
+      "baseline_rows": 16054,
+      "identity_policy": "verbatim_v2",
+      "downloads": [],
+      "status": "success",
+      "pipeline_commit": "82c112f2184192c86becd565a32507bd1922ebb3",
+      "native_proof_compilation": false,
+      "phase": "complete",
+      "upstream": "https://github.com/math-comp/math-comp",
+      "revision": "c9ddb279ea2bc4f15f6dc968c0a2ae2a3dd65e38",
+      "historical_pin_known": true,
+      "cleaning": {
+        "dataset": "mathcomp",
+        "raw": "data/raw/mathcomp",
+        "dedup.dropped": 47,
+        "filter.dropped": 0,
+        "validate.ok": 16057,
+        "validate.invalid": 0,
+        "output.path": "mathcomp.jsonl.gz",
+        "output.records": 16057
+      },
+      "rows": 16057,
+      "licenses": {
+        "CeCILL-B": 16057
+      },
+      "field_non_null": {
+        "proof": 16057
+      },
+      "artifacts": {
+        "mathcomp.parquet": {
+          "sha256": "561a6d295666bac5beab1aa488d4309c0ad0ea286c4442c6e0b23ff36accbd4a",
+          "bytes": 1635690
+        },
+        "mathcomp.jsonl.gz": {
+          "sha256": "1666e0107da271d7c9293fd79c8845d3fb3042ec990131ca0e081378714b3fc3",
+          "bytes": 1497964
+        }
+      },
+      "delta_rows": 3
+    },
+    "mathlib": {
+      "dataset": "mathlib",
+      "baseline_rows": 70448,
+      "identity_policy": "verbatim_v2",
+      "downloads": [],
+      "status": "success",
+      "pipeline_commit": "82c112f2184192c86becd565a32507bd1922ebb3",
+      "native_proof_compilation": false,
+      "phase": "complete",
+      "upstream": "https://github.com/leanprover-community/mathlib",
+      "revision": "65a1391a0106c9204fe45bc73a039f056558cb83",
+      "historical_pin_known": true,
+      "cleaning": {
+        "dataset": "mathlib",
+        "raw": "data/raw/mathlib/src",
+        "dedup.dropped": 490,
+        "filter.dropped": 27,
+        "validate.ok": 97141,
+        "validate.invalid": 0,
+        "output.path": "mathlib.jsonl.gz",
+        "output.records": 97141
+      },
+      "rows": 97141,
+      "licenses": {
+        "Apache-2.0": 97141
+      },
+      "field_non_null": {
+        "proof": 97141
+      },
+      "artifacts": {
+        "mathlib.parquet": {
+          "sha256": "bb72902b3d1f76ea1643559bd73db5876fb19af023f2a3136a221d27eca9bfeb",
+          "bytes": 10283611
+        },
+        "mathlib.jsonl.gz": {
+          "sha256": "38f92c983e3a600bd16d9d57a4862d6d78740338ae9bec50afd9087b6a159112",
+          "bytes": 9701306
+        }
+      },
+      "delta_rows": 26693
+    },
+    "mathlib4": {
+      "dataset": "mathlib4",
+      "baseline_rows": 183731,
+      "identity_policy": "verbatim_v2",
+      "downloads": [],
+      "status": "success",
+      "pipeline_commit": "82c112f2184192c86becd565a32507bd1922ebb3",
+      "native_proof_compilation": false,
+      "phase": "complete",
+      "upstream": "https://github.com/leanprover-community/mathlib4",
+      "revision": "e6a7f414813163f9588500eb7eb4fa0bce139429",
+      "historical_pin_known": true,
+      "cleaning": {
+        "dataset": "mathlib4",
+        "raw": "data/raw/mathlib4/Mathlib",
+        "dedup.dropped": 1089,
+        "filter.dropped": 1311,
+        "validate.ok": 192614,
+        "validate.invalid": 0,
+        "output.path": "mathlib4.jsonl.gz",
+        "output.records": 192614
+      },
+      "rows": 192614,
+      "licenses": {
+        "Apache-2.0": 192614
+      },
+      "field_non_null": {
+        "proof": 192614
+      },
+      "artifacts": {
+        "mathlib4.parquet": {
+          "sha256": "2461c343a61de37865d3bf903dfac2c8fd80a7fb223f1a5a9965a2cbd70d3461",
+          "bytes": 21315315
+        },
+        "mathlib4.jsonl.gz": {
+          "sha256": "77ff4f32c7469ed3bf83a9f232cea12f5641f0e02d15598fbe0bf15f276f1ac3",
+          "bytes": 19886176
+        }
+      },
+      "delta_rows": 8883
+    },
+    "minif2f": {
+      "dataset": "minif2f",
+      "baseline_rows": 489,
+      "identity_policy": "verbatim_v2",
+      "downloads": [],
+      "status": "success",
+      "pipeline_commit": "82c112f2184192c86becd565a32507bd1922ebb3",
+      "native_proof_compilation": false,
+      "phase": "complete",
+      "upstream": "https://github.com/openai/miniF2F",
+      "revision": "4e433ff5cadff23f9911a2bb5bbab2d351ce5554",
+      "historical_pin_known": true,
+      "cleaning": {
+        "dataset": "minif2f",
+        "raw": "data/raw/minif2f/lean/src",
+        "dedup.dropped": 0,
+        "filter.dropped": 0,
+        "validate.ok": 489,
+        "validate.invalid": 0,
+        "output.path": "minif2f.jsonl.gz",
+        "output.records": 489
+      },
+      "rows": 489,
+      "licenses": {
+        "Apache-2.0": 489
+      },
+      "field_non_null": {
+        "proof": 155
+      },
+      "artifacts": {
+        "minif2f.parquet": {
+          "sha256": "b6292d37d56583f7aa1963035e6352162ffed4dcfa78e6c87f2b3959954f950c",
+          "bytes": 52962
+        },
+        "minif2f.jsonl.gz": {
+          "sha256": "3b9dba32fd575fc17d23c069e11854baf02a39dbb709c58a76e4e1f43bb22b08",
+          "bytes": 43976
+        }
+      },
+      "delta_rows": 0
+    },
+    "mizar-mml": {
+      "dataset": "mizar-mml",
+      "baseline_rows": 76840,
+      "identity_policy": "verbatim_v2",
+      "downloads": [],
+      "status": "success",
+      "pipeline_commit": "6e23d644b1e1a7fe3b97870f710ab7bb176e024f",
+      "native_proof_compilation": false,
+      "phase": "complete",
+      "upstream": "https://github.com/MizarSystem/MML",
+      "revision": "047822c4d814630b28eec8ca6b455e9eb912d5ff",
+      "historical_pin_known": false,
+      "cleaning": {
+        "dataset": "mizar-mml",
+        "raw": "data/raw/mizar-mml",
+        "dedup.dropped": 206,
+        "filter.dropped": 1179,
+        "validate.ok": 50494,
+        "validate.invalid": 0,
+        "output.path": "mizar-mml.jsonl.gz",
+        "output.records": 50494
+      },
+      "rows": 50494,
+      "licenses": {
+        "GPL and/or CC-BY-SA (copyleft; review before use)": 50494
+      },
+      "field_non_null": {
+        "proof": 50494
+      },
+      "artifacts": {
+        "mizar-mml.parquet": {
+          "sha256": "89de7ed2bffb65394116d9bb568bb2b77db770dda92cc438a8e4fe70bff5c061",
+          "bytes": 13384340
+        },
+        "mizar-mml.jsonl.gz": {
+          "sha256": "07d908f9ac8edced0e153955c3ac7032aeffcd9230870bc872c8e509621e88d2",
+          "bytes": 11790047
+        }
+      },
+      "delta_rows": -26346
+    },
+    "naturalproofs": {
+      "dataset": "naturalproofs",
+      "baseline_rows": 27588,
+      "identity_policy": "verbatim_v2",
+      "downloads": [
+        {
+          "url": "https://zenodo.org/records/4902289/files/naturalproofs_proofwiki.json?download=1",
+          "file": "naturalproofs_proofwiki.json",
+          "bytes": 116780142,
+          "sha256": "5ecbad2ad0078aa679d48d219148a96bca2c9bc2a3c04d8476b7eb725602f5a5"
+        },
+        {
+          "url": "https://zenodo.org/records/4902289/files/naturalproofs_stacks.json?download=1",
+          "file": "naturalproofs_stacks.json",
+          "bytes": 49740834,
+          "sha256": "1456abe59fae09df75f8c7fa1f316159282fa7788f7eaf4c7d9ce7e6c949bb0d"
+        },
+        {
+          "url": "https://zenodo.org/records/4902202/files/naturalproofs_trench.json?download=1",
+          "file": "naturalproofs_trench.json",
+          "bytes": 1047921,
+          "sha256": "78220738b2f544b855a03bff31a5bb05f1e71c1e439fc923402ebee1a31bb67d"
+        }
+      ],
+      "status": "success",
+      "pipeline_commit": "82c112f2184192c86becd565a32507bd1922ebb3",
+      "native_proof_compilation": false,
+      "phase": "complete",
+      "upstream": "https://doi.org/10.5281/zenodo.4632538",
+      "revision": "Zenodo 4902289 / 4902202",
+      "historical_pin_known": true,
+      "cleaning": {
+        "dataset": "naturalproofs",
+        "raw": "data/raw/naturalproofs",
+        "dedup.dropped": 299,
+        "filter.dropped": 4624,
+        "validate.ok": 27588,
+        "validate.invalid": 0,
+        "output.path": "naturalproofs.jsonl.gz",
+        "output.records": 27588
+      },
+      "rows": 27588,
+      "licenses": {
+        "CC-BY-4.0": 27588
+      },
+      "field_non_null": {
+        "proof": 27588
+      },
+      "artifacts": {
+        "naturalproofs.parquet": {
+          "sha256": "8c6b61067c33021687de1b134ba0f7ba97841ce2533a542c933e7827bff28fc1",
+          "bytes": 13014336
+        },
+        "naturalproofs.jsonl.gz": {
+          "sha256": "ba59cbdd4c3b92944e2f4f81b551e2fc4877a0ebd1934cf48ed618a7b387969a",
+          "bytes": 10047906
+        }
+      },
+      "delta_rows": 0
+    },
+    "proofnet": {
+      "dataset": "proofnet",
+      "baseline_rows": 369,
+      "identity_policy": "verbatim_v2",
+      "downloads": [],
+      "status": "success",
+      "pipeline_commit": "82c112f2184192c86becd565a32507bd1922ebb3",
+      "native_proof_compilation": false,
+      "phase": "complete",
+      "upstream": "https://github.com/zhangir-azerbayev/ProofNet",
+      "revision": "509ad79710ed4f46ff5c282ed5640c1aa9ac3f30",
+      "historical_pin_known": true,
+      "cleaning": {
+        "dataset": "proofnet",
+        "raw": "data/raw/proofnet/benchmark",
+        "dedup.dropped": 0,
+        "filter.dropped": 2,
+        "validate.ok": 369,
+        "validate.invalid": 0,
+        "output.path": "proofnet.jsonl.gz",
+        "output.records": 369
+      },
+      "rows": 369,
+      "licenses": {
+        "MIT": 369
+      },
+      "field_non_null": {
+        "proof": 369
+      },
+      "artifacts": {
+        "proofnet.parquet": {
+          "sha256": "a1342ef186b01a88bfb3ee69f1cc01f242f2c690f9d8cdb629c4950214a0a3f1",
+          "bytes": 151708
+        },
+        "proofnet.jsonl.gz": {
+          "sha256": "655f6e1ce47402e2b223f27f2240eb12eb62d9f153a2742ec052b826df777f1b",
+          "bytes": 124379
+        }
+      },
+      "delta_rows": 0
+    },
+    "setmm": {
+      "dataset": "setmm",
+      "baseline_rows": 48587,
+      "identity_policy": "verbatim_v2",
+      "downloads": [
+        {
+          "url": "https://raw.githubusercontent.com/metamath/set.mm/e2dd60be005e44d7f2cd549e22eaf711c4c32b04/set.mm",
+          "file": "set.mm",
+          "bytes": 52306781,
+          "sha256": "0e2050d0d6617522a6f9fdcc21506c37c7d2c74c6d0d2105f0b04d2a745da46b"
+        }
+      ],
+      "status": "success",
+      "pipeline_commit": "82c112f2184192c86becd565a32507bd1922ebb3",
+      "native_proof_compilation": false,
+      "phase": "complete",
+      "upstream": "https://github.com/metamath/set.mm",
+      "revision": "e2dd60be005e44d7f2cd549e22eaf711c4c32b04",
+      "historical_pin_known": true,
+      "cleaning": {
+        "dataset": "setmm",
+        "raw": "data/raw/setmm/set.mm",
+        "dedup.dropped": 40,
+        "filter.dropped": 3081,
+        "validate.ok": 48587,
+        "validate.invalid": 0,
+        "output.path": "setmm.jsonl.gz",
+        "output.records": 48587
+      },
+      "rows": 48587,
+      "licenses": {
+        "CC0-1.0": 48587
+      },
+      "field_non_null": {
+        "proof": 48587
+      },
+      "artifacts": {
+        "setmm.parquet": {
+          "sha256": "927647181abe4a45666901d62ddc242ec64f8d670a85a86bb6fdcef535cf1e33",
+          "bytes": 22137810
+        },
+        "setmm.jsonl.gz": {
+          "sha256": "1fbf10d86f882032163c4ef57793da5c195560d93218da8dcf60ed21f0f39065",
+          "bytes": 17347816
+        }
+      },
+      "delta_rows": 0
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "scope": "native Metamath verification of exact candidate proof strings",
+  "datasets": {
+    "setmm": {
+      "source_blob_sha": "d4bf8b77920d4e9fce09ef3d618317fb0361cf29",
+      "verification": "native Metamath",
+      "verifier_version": "Metamath - Version 0.200.pre 17-Aug-2026      Type HELP for help, EXIT to exit.",
+      "database_verified": true,
+      "total": 48587,
+      "status_counts": {
+        "verified": 48587
+      },
+      "records_sha256": "cb9963474fd0139d2f3afc82dd15f8f17cc74647778cc4185b4ec4ac1486c6b4"
+    },
+    "isetmm": {
+      "source_blob_sha": "fceeb211a75edb48ff06f99142199c95d1416d48",
+      "verification": "native Metamath",
+      "verifier_version": "Metamath - Version 0.200.pre 17-Aug-2026      Type HELP for help, EXIT to exit.",
+      "database_verified": true,
+      "total": 16595,
+      "status_counts": {
+        "verified": 16595
+      },
+      "records_sha256": "a7e89edf5e0660ee603b4d82abf509180913605bab28b5877fca6be979e12cc8"
+    }
+  },
+  "other_provers": "not verified by this corpus-level run",
+  "raw_downloads": [
+    {
+      "url": "https://raw.githubusercontent.com/metamath/set.mm/e2dd60be005e44d7f2cd549e22eaf711c4c32b04/set.mm",
+      "file": "set.mm",
+      "bytes": 52306781,
+      "sha256": "0e2050d0d6617522a6f9fdcc21506c37c7d2c74c6d0d2105f0b04d2a745da46b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/metamath/set.mm/e2dd60be005e44d7f2cd549e22eaf711c4c32b04/iset.mm",
+      "file": "iset.mm",
+      "bytes": 12227475,
+      "sha256": "183f57cbf769a0a3caabaa49120e0d22df2ab5209f32b251f61f6dfda912678d"
+    }
+  ]
+}

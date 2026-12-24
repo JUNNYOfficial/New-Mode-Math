@@ -1,0 +1,107 @@
+{
+  "policy": "benchmark_isolation_v2",
+  "group_by": "prover_statement_v1",
+  "ratios": {
+    "train": 90,
+    "valid": 5,
+    "test": 5
+  },
+  "counts": {
+    "train": 1128237,
+    "valid": 62613,
+    "test": 62574,
+    "benchmark_valid": 428,
+    "benchmark_test": 430,
+    "quarantine": 15
+  },
+  "total": 1254297,
+  "training_corpus_total": 1253424,
+  "quarantine_reasons": {
+    "benchmark_text_overlap": 7,
+    "suspected_lean_declaration_boundary": 8
+  },
+  "datasets": {
+    "afp": {
+      "train": 255376,
+      "valid": 14130,
+      "test": 14229
+    },
+    "coq-facts-props-proofs": {
+      "train": 149459,
+      "test": 8286,
+      "valid": 8233
+    },
+    "hol-light": {
+      "train": 32099,
+      "test": 1764,
+      "valid": 1796
+    },
+    "hol4": {
+      "train": 53735,
+      "valid": 2952,
+      "test": 2974
+    },
+    "isetmm": {
+      "train": 14958,
+      "valid": 820,
+      "test": 817
+    },
+    "lean-github": {
+      "train": 19238,
+      "valid": 1060,
+      "test": 1074
+    },
+    "lean-workbook": {
+      "train": 126119,
+      "test": 7029,
+      "valid": 7059,
+      "quarantine": 7
+    },
+    "leandojo": {
+      "train": 88073,
+      "valid": 4778,
+      "test": 4886,
+      "quarantine": 7
+    },
+    "mathcomp": {
+      "train": 14427,
+      "test": 827,
+      "valid": 803
+    },
+    "mathlib": {
+      "train": 87530,
+      "test": 4833,
+      "valid": 4777,
+      "quarantine": 1
+    },
+    "mathlib4": {
+      "train": 173256,
+      "valid": 9776,
+      "test": 9582
+    },
+    "minif2f": {
+      "benchmark_test": 245,
+      "benchmark_valid": 244
+    },
+    "mizar-mml": {
+      "test": 2510,
+      "train": 45448,
+      "valid": 2536
+    },
+    "naturalproofs": {
+      "train": 24842,
+      "test": 1361,
+      "valid": 1385
+    },
+    "proofnet": {
+      "benchmark_test": 185,
+      "benchmark_valid": 184
+    },
+    "setmm": {
+      "train": 43677,
+      "valid": 2508,
+      "test": 2402
+    }
+  },
+  "overlap_method": "exact normalized statement and Lean declaration name removed; no semantic equivalence claim"
+}

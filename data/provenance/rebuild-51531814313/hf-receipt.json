@@ -1,0 +1,13 @@
+{
+  "branch": "rebuild-51531814313",
+  "commit": "4f0628c241be2095ad528dd8499dd933af101e2b",
+  "dataset_counts": {
+    "test": 3259,
+    "train": 58663,
+    "validation": 3259
+  },
+  "main_unchanged": true,
+  "repo": "AperLumen/theorem-proving-corpus",
+  "url": "https://huggingface.co/datasets/AperLumen/theorem-proving-corpus/tree/rebuild-51531814313/rebuild-51531814313",
+  "verified_files": 12
+}

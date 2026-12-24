@@ -1,0 +1,208 @@
+{
+  "corpus_kind": "corrected_candidate_archive",
+  "total_num_rows": 1254297,
+  "publication_scope": "native_verified_CC0_Metamath_only",
+  "source_files": {
+    "afp": {
+      "afp.parquet": {
+        "sha256": "dd0d0c63cdc3744e004aadc7fa323f7e4367e3440c058c82ccdcf2acbf7a7911",
+        "bytes": 39956341
+      },
+      "afp.jsonl.gz": {
+        "sha256": "142101e676179630e0c66fc517b04e02a6a27db632a126ded3af867aa39349f4",
+        "bytes": 35024350
+      }
+    },
+    "coq-facts-props-proofs": {
+      "coq-facts-props-proofs.parquet": {
+        "sha256": "1dcbeb45c79203feaa4d5883e465b57baa527383ce6ae8801ae0bc65af9231e9",
+        "bytes": 22602966
+      },
+      "coq-facts-props-proofs.jsonl.gz": {
+        "sha256": "cd9fe33732aa503586ca9d716a65446d5b0c2b3ebb9c93c99e093db4a1224a7c",
+        "bytes": 21026648
+      }
+    },
+    "hol-light": {
+      "hol-light.parquet": {
+        "sha256": "8c0e0422804f3cdc8325ebaa77e789be591af69538d6dfb33a869910abd1b016",
+        "bytes": 8144732
+      },
+      "hol-light.jsonl.gz": {
+        "sha256": "4aad4996fa9ede78f661fbab6f616f730c8327505456e34fd9379512ea613356",
+        "bytes": 7209654
+      }
+    },
+    "hol4": {
+      "hol4.parquet": {
+        "sha256": "7836b613d745dc2dd861ee8a3638756e9f373d19af9548b7d353f3f96dd3d01b",
+        "bytes": 10222353
+      },
+      "hol4.jsonl.gz": {
+        "sha256": "555451b0af5ad16c31b6599568ac30b2ef83d5c86d2c55084caabc1d9b96da16",
+        "bytes": 9097820
+      }
+    },
+    "isetmm": {
+      "isetmm.parquet": {
+        "sha256": "b727a3e56a60762456e7f2f428138586c44a5ff6705b6a6bca2766561c99560c",
+        "bytes": 4575222
+      },
+      "isetmm.jsonl.gz": {
+        "sha256": "c80f4aa784f2bdc9f2e53d1e782945952b62ae5bd299202edaf76a4d257350d9",
+        "bytes": 3411088
+      }
+    },
+    "lean-github": {
+      "lean-github.parquet": {
+        "sha256": "f60a3ba68192c7649e8b57fb6f85ab402a88f99e3a9fdc84a3fd7951836fd7f3",
+        "bytes": 23661477
+      },
+      "lean-github.jsonl.gz": {
+        "sha256": "97a9dd46d36568b804da6542e7cfb4d3dff84b916b4c865dd4c3ab76023e2c11",
+        "bytes": 23561794
+      }
+    },
+    "lean-workbook": {
+      "lean-workbook.parquet": {
+        "sha256": "ffc5e48067f72b3f45297d1c4002c4ea96d2c53c44dd9deff792b06cbefb1f64",
+        "bytes": 22722394
+      },
+      "lean-workbook.jsonl.gz": {
+        "sha256": "9144e974e1075814225f738a8fbe4050105b4f91330c8ccde4d7716f111572eb",
+        "bytes": 21960808
+      }
+    },
+    "leandojo": {
+      "leandojo.parquet": {
+        "sha256": "565f96cd7fb89b35f0c3817c5d4cfe06e7972f2f3c51ec8756ff309be64f7ede",
+        "bytes": 6680664
+      },
+      "leandojo.jsonl.gz": {
+        "sha256": "9b799aaa4b57f0541a4ef294d7db3a6339fd701e07cecf6afda48be61185e4dd",
+        "bytes": 5664320
+      }
+    },
+    "mathcomp": {
+      "mathcomp.parquet": {
+        "sha256": "561a6d295666bac5beab1aa488d4309c0ad0ea286c4442c6e0b23ff36accbd4a",
+        "bytes": 1635690
+      },
+      "mathcomp.jsonl.gz": {
+        "sha256": "1666e0107da271d7c9293fd79c8845d3fb3042ec990131ca0e081378714b3fc3",
+        "bytes": 1497964
+      }
+    },
+    "mathlib": {
+      "mathlib.parquet": {
+        "sha256": "bb72902b3d1f76ea1643559bd73db5876fb19af023f2a3136a221d27eca9bfeb",
+        "bytes": 10283611
+      },
+      "mathlib.jsonl.gz": {
+        "sha256": "38f92c983e3a600bd16d9d57a4862d6d78740338ae9bec50afd9087b6a159112",
+        "bytes": 9701306
+      }
+    },
+    "mathlib4": {
+      "mathlib4.parquet": {
+        "sha256": "2461c343a61de37865d3bf903dfac2c8fd80a7fb223f1a5a9965a2cbd70d3461",
+        "bytes": 21315315
+      },
+      "mathlib4.jsonl.gz": {
+        "sha256": "77ff4f32c7469ed3bf83a9f232cea12f5641f0e02d15598fbe0bf15f276f1ac3",
+        "bytes": 19886176
+      }
+    },
+    "minif2f": {
+      "minif2f.parquet": {
+        "sha256": "b6292d37d56583f7aa1963035e6352162ffed4dcfa78e6c87f2b3959954f950c",
+        "bytes": 52962
+      },
+      "minif2f.jsonl.gz": {
+        "sha256": "3b9dba32fd575fc17d23c069e11854baf02a39dbb709c58a76e4e1f43bb22b08",
+        "bytes": 43976
+      }
+    },
+    "mizar-mml": {
+      "mizar-mml.parquet": {
+        "sha256": "89de7ed2bffb65394116d9bb568bb2b77db770dda92cc438a8e4fe70bff5c061",
+        "bytes": 13384340
+      },
+      "mizar-mml.jsonl.gz": {
+        "sha256": "07d908f9ac8edced0e153955c3ac7032aeffcd9230870bc872c8e509621e88d2",
+        "bytes": 11790047
+      }
+    },
+    "naturalproofs": {
+      "naturalproofs.parquet": {
+        "sha256": "8c6b61067c33021687de1b134ba0f7ba97841ce2533a542c933e7827bff28fc1",
+        "bytes": 13014336
+      },
+      "naturalproofs.jsonl.gz": {
+        "sha256": "ba59cbdd4c3b92944e2f4f81b551e2fc4877a0ebd1934cf48ed618a7b387969a",
+        "bytes": 10047906
+      }
+    },
+    "proofnet": {
+      "proofnet.parquet": {
+        "sha256": "a1342ef186b01a88bfb3ee69f1cc01f242f2c690f9d8cdb629c4950214a0a3f1",
+        "bytes": 151708
+      },
+      "proofnet.jsonl.gz": {
+        "sha256": "655f6e1ce47402e2b223f27f2240eb12eb62d9f153a2742ec052b826df777f1b",
+        "bytes": 124379
+      }
+    },
+    "setmm": {
+      "setmm.parquet": {
+        "sha256": "927647181abe4a45666901d62ddc242ec64f8d670a85a86bb6fdcef535cf1e33",
+        "bytes": 22137810
+      },
+      "setmm.jsonl.gz": {
+        "sha256": "1fbf10d86f882032163c4ef57793da5c195560d93218da8dcf60ed21f0f39065",
+        "bytes": 17347816
+      }
+    }
+  },
+  "license_label_counts": {
+    "BSD-3-Clause or LGPL (per entry)": 283735,
+    "MIT": 36296,
+    "CECILL-1.0": 20349,
+    "CECILL-B": 4164,
+    "LGPL-2.1-only": 31253,
+    "LGPL-3.0-only": 11080,
+    "MPL-2.0": 9175,
+    "Apache-2.0": 293305,
+    "BSD-3-Clause": 62663,
+    "LGPL-2.1-or-later": 5524,
+    "LGPL-3.0-or-later": 1966,
+    "GPL-3.0-or-later": 2973,
+    "BSD-2-Clause": 38163,
+    "CECILL-C": 8178,
+    "GPL-2.0-only": 6734,
+    "GPL-3.0-only": 3151,
+    "CECILL-2.0": 338,
+    "UniMath": 10527,
+    "CECILL-2.1": 6072,
+    "CC0-1.0": 65182,
+    "unknown": 259330,
+    "CeCILL-B": 16057,
+    "GPL and/or CC-BY-SA (copyleft; review before use)": 50494,
+    "CC-BY-4.0": 27588
+  },
+  "license_labels_are_not_legal_clearance": true,
+  "train_candidate_counts": {
+    "train": 1128237,
+    "valid": 62613,
+    "test": 62574,
+    "benchmark_valid": 428,
+    "benchmark_test": 430,
+    "quarantine": 15
+  },
+  "p4_published_counts": {
+    "test": 3259,
+    "train": 58663,
+    "validation": 3259
+  },
+  "proof_compilation_coverage": "only fresh native Metamath rows verified here; separate upstream builds are not row verification"
+}

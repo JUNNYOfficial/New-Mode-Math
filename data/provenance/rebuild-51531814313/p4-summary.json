@@ -1,0 +1,120 @@
+{
+  "archive_records": 65182,
+  "audit_files": {
+    "assignments.jsonl.gz": "43391c13128981472dc6e000444df65b5a7172cd955a66be4ab7b0ed4fd65046",
+    "near-holdout.jsonl.gz": "1f4e64c629f6850c0a77e513ecb70bf8d803c1abcaba774f22e6e261c01f75ab",
+    "source-context.jsonl.gz": "fda70fc0bf5bbf244cb1b06db43b2858567f035141c42b64572e7a1240c3db97"
+  },
+  "bucket_cap": 64,
+  "component_statistics": {
+    "actual_records": [
+      58664,
+      3259,
+      3259
+    ],
+    "components": 26711,
+    "largest_component_groups": 19711,
+    "largest_component_records": 33738,
+    "target_percent": [
+      90,
+      5,
+      5
+    ]
+  },
+  "dataset_counts": {
+    "isetmm": {
+      "test": 437,
+      "train": 15725,
+      "validation": 433
+    },
+    "setmm": {
+      "test": 2822,
+      "train": 42938,
+      "validation": 2826
+    }
+  },
+  "files": {
+    "test": [
+      {
+        "file": "test-000.jsonl.gz",
+        "sha256": "7e398e06df5321f5b58f623c65df79ea47ec004d4ec9b98dfb1be42480707fb9"
+      }
+    ],
+    "train": [
+      {
+        "file": "train-000.jsonl.gz",
+        "sha256": "ee4ca3fdb1b4f5b54b2eb4aec771aa035bb63894c0642b4caf0e8385f5a4f366"
+      },
+      {
+        "file": "train-001.jsonl.gz",
+        "sha256": "07ccd8439e452df315100735ac37c10e88c3a892836ebf20552d40cba7bc5882"
+      },
+      {
+        "file": "train-002.jsonl.gz",
+        "sha256": "78833bfbc8f428af2a58750ca4929f5be8ad68a56f40a57f6ea0453507de5c9b"
+      },
+      {
+        "file": "train-003.jsonl.gz",
+        "sha256": "5e11c8063cb9940c3f30b2773bde0079df3ed10d75cb6e12ab4ee2a4ef7766e4"
+      },
+      {
+        "file": "train-004.jsonl.gz",
+        "sha256": "56e0d160b9c31f73e45da1e6ef5c78339b39180cca0e3323ea13de0f2a92a10e"
+      },
+      {
+        "file": "train-005.jsonl.gz",
+        "sha256": "0543db20d99dae1f425d0cd69260ee517e2059fd109c3e2d713787a0557ecabf"
+      }
+    ],
+    "validation": [
+      {
+        "file": "validation-000.jsonl.gz",
+        "sha256": "f0d237f49b7f71dd24c9e6fab5a947de5f5ba71eeea72e81ca2c6b1d5cbf802e"
+      }
+    ]
+  },
+  "graph_summary_sha256": "ddf9ffb133601fa422d1523ac60af00d6b072021a46798716e193ffa2e510087",
+  "groups": 46539,
+  "license_evidence": {
+    "declaration": "CC0-1.0; pinned set.mm and iset.mm headers also declare CC0",
+    "revision": "e2dd60be005e44d7f2cd549e22eaf711c4c32b04",
+    "source_license_blob_sha": "72d05a4dd1d16f55a26915f0df234eb5151afc0a",
+    "source_license_url": "https://github.com/metamath/set.mm/blob/e2dd60be005e44d7f2cd549e22eaf711c4c32b04/LICENSE"
+  },
+  "lsh_log": [
+    "rows 65182, shingles 1676862",
+    "LSH entries 485328",
+    "exact_groups 13534 skipped_buckets 64 skipped_entries 8663 comparisons 202346 matched_comparisons 1042 evaluation_hits 1 training_hits 17635"
+  ],
+  "near_holdout_context_only": 1,
+  "note": "Dependency order guarantees no recorded train or train-context theorem transitively references a later partition and no validation theorem references test. Source-only and near-hit context rows are not published as target examples. This is library-context isolation, not semantic independence; LSH is approximate. The evaluation split differs from P0 and is not the official benchmark.",
+  "policy": "metamath_dependency_ordered_v1",
+  "published_counts": {
+    "test": 3259,
+    "train": 58663,
+    "validation": 3259
+  },
+  "scope": "Metamath-only alternative partition; P0 and official Benchmarks untouched",
+  "source_context_records": 36,
+  "split_sha256": {
+    "benchmark_test.jsonl.gz": "35935462e2bd2949ad51356f00be1f91c6c9749342428d1b9790be6f819ed2d3",
+    "benchmark_valid.jsonl.gz": "11086d9f463ac462093fe13fd751bebff0d8fd6966df6120628df177ba71d42d",
+    "quarantine-000.jsonl.gz": "0e1da420f88e9d5f15c30669e4f425c5d64c3af4bac1430c7b5b2a819b2d5acb",
+    "test.jsonl.gz": "cd4df72c652cc769d38c8e26a8eeff6e1555150d5983726f39db1d23dcc161b2",
+    "train-000.jsonl.gz": "f0cbff6f38047561e35efc6ac8757fd2e9ccb01a2b8923869cf376524ece3faf",
+    "train-001.jsonl.gz": "5614483fbdaefbe578f5a9a7063cd8f4f2b496cda731253accead604ba640d56",
+    "train-002.jsonl.gz": "05c343d59dda2b18965ffb7582d2d57be89b9b855403e91bc40c48f348994ecb",
+    "train-003.jsonl.gz": "1c6ab77b5f77dceaecec280ebd3183a8cf524504c925ede824481dc0d3254d10",
+    "train-004.jsonl.gz": "4ca28d694da6a62110ccf6a665e97d25b27552d7382fd4db02d28c5f2cfec56c",
+    "train-005.jsonl.gz": "ca290cf7f72bbbf89dc361cd73759491279d50a223f52adf0c57caf33a932142",
+    "train-006.jsonl.gz": "89084718cab7d821a03475b99bdfa15651363b9f38e334b85a2d9181a9cc828a",
+    "train-007.jsonl.gz": "aa22cd0c447d41c3188e80fd517d2165b1feb3ea351f8f7274b5a7cd23106257",
+    "train-008.jsonl.gz": "bd15a714032a95ef96b69e71e95daa65c663d7bd3c6a7f532e4bf1840a8f8193",
+    "train-009.jsonl.gz": "44a2581567c1a8d6d626c3b8ac7d1277ef5db375e4adc6872bb7d8162cdfd50e",
+    "train-010.jsonl.gz": "2058f8a579b976094cc63f5282be30dff5c32e9f5eb2037eaf528d3f23ce15f7",
+    "train-011.jsonl.gz": "4e3ca1c6b2fa0e7ef866a69358636a1e225bb18a6d3110816e5c5ece15ad8d7c",
+    "valid.jsonl.gz": "7831fa6dff7b2b688fe882d5a2118c6dd8ebeaf070e831bc5d6d60bf5f5cdb8f"
+  },
+  "threshold": 0.95,
+  "version": "p4.0.0"
+}
