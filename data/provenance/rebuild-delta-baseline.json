@@ -1,0 +1,40 @@
+{
+  "mizar-mml": {
+    "archive_sha256": "4e0b1ba9820530b624bb9e718374fd819a74654c4ceb7abea3bf71f5570cb917",
+    "rows": 76840,
+    "kind:theorem": 76840,
+    "anonymous": 31449,
+    "suspect_statement_boundary": 2197,
+    "suspect_proof_boundary": 0,
+    "placeholder_in_proof": 0,
+    "files": 1514,
+    "named_declaration_keys": 44547,
+    "identity_digest": "fcf32d341fce88450180c2b6e3cc9b2554d6515964369f0d59668cddf356224f"
+  },
+  "mathlib": {
+    "archive_sha256": "c86c2f13d30589127b160e118862d631db26c9021d37cf21557dafd0a9a60cbf",
+    "rows": 70448,
+    "kind:lemma": 59749,
+    "suspect_proof_boundary": 16054,
+    "kind:theorem": 10699,
+    "anonymous": 0,
+    "suspect_statement_boundary": 0,
+    "placeholder_in_proof": 0,
+    "files": 2768,
+    "named_declaration_keys": 68809,
+    "identity_digest": "73cb4f30b681e2e92cfb9f7b9d55c452d80dc2b18387be1666565cd99fba2e61"
+  },
+  "mathlib4": {
+    "archive_sha256": "67948da62ff6b2bfdf2245f04a8b69c1354e0cb1bee053d38a2d425dd3986d9b",
+    "rows": 183731,
+    "kind:theorem": 127654,
+    "suspect_proof_boundary": 32186,
+    "kind:lemma": 56077,
+    "anonymous": 0,
+    "suspect_statement_boundary": 0,
+    "placeholder_in_proof": 0,
+    "files": 7611,
+    "named_declaration_keys": 179447,
+    "identity_digest": "2f2d540bfb3880ac363f0f6c2601d5de598cc8f40e1daab66c8c5b0a2029e3af"
+  }
+}

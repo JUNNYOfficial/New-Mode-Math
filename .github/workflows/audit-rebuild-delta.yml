@@ -1,0 +1,70 @@
+name: Audit large rebuild deltas
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - src/audit_rebuild_delta.py
+      - src/adapters/mizar.py
+      - .github/workflows/audit-rebuild-delta.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /schema/
+            /configs/
+            /tests/
+            /data/provenance/
+            /data/hf/dataset_info.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pyarrow==19.0.1 pandas==2.2.3
+      - run: python -m unittest discover -s tests -p test_mizar_boundaries.py
+      - run: python -m unittest discover -s tests -p test_rebuild_delta.py
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51464476308
+          name: reclean-mizar-mml-attempt-1
+          path: ${{ runner.temp }}/previous/reclean-mizar-mml-attempt-1
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51464476308
+          name: reclean-mathlib-attempt-1
+          path: ${{ runner.temp }}/previous/reclean-mathlib-attempt-1
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51464476308
+          name: reclean-mathlib4-attempt-1
+          path: ${{ runner.temp }}/previous/reclean-mathlib4-attempt-1
+      - name: Re-extract Mizar from the identical pinned source
+        run: python -m src.reclean_all --dataset mizar-mml --out "$RUNNER_TEMP/fixed"
+      - name: Compare source and extraction deltas
+        run: |
+          mkdir -p "$RUNNER_TEMP/report"
+          python -m src.audit_rebuild_delta --previous "$RUNNER_TEMP/previous" --fixed "$RUNNER_TEMP/fixed" --manifest data/provenance/rebuild-delta-baseline.json --out "$RUNNER_TEMP/report/audit.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rebuild-delta-audit
+          path: ${{ runner.temp }}/report/
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mizar-corrected-candidate
+          path: ${{ runner.temp }}/fixed/
+          compression-level: 0
+          retention-days: 30
