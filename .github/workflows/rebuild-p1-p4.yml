@@ -1,0 +1,248 @@
+name: Rebuilt corpus P1-P4 release and native builds
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - src/rebuild_release.py
+      - scripts/publish_rebuild.py
+      - .github/workflows/rebuild-p1-p4.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: rebuilt-corpus-p1-p4
+  cancel-in-progress: false
+jobs:
+  corpus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            schema
+            configs
+            scripts
+            data/provenance
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pyarrow==19.0.1 pandas==2.2.3
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51464476308
+          pattern: reclean-*-attempt-1
+          path: ${{ runner.temp }}/previous
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51529810034
+          name: mizar-corrected-candidate
+          path: ${{ runner.temp }}/corrected
+      - uses: actions/checkout@v4
+        with:
+          repository: metamath/metamath-exe
+          ref: 580b4bd5ae6f2a0d746398b0033cddccba1b418b
+          path: _metamath
+          persist-credentials: false
+      - name: Build pinned native verifier and textual audit helper
+        run: |
+          gcc -O2 -o "$RUNNER_TEMP/metamath" _metamath/src/*.c
+          c++ -std=c++17 -O3 scripts/corpus_lsh.cpp -o "$RUNNER_TEMP/corpus_lsh"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: P1-P4 from immutable candidate inputs
+        run: |
+          python -u -m src.rebuild_release --previous "$RUNNER_TEMP/previous" --corrected "$RUNNER_TEMP/corrected" --out "$RUNNER_TEMP/rebuilt" --helper "$RUNNER_TEMP/corpus_lsh"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rebuild-receipts
+          path: ${{ runner.temp }}/rebuilt/receipts/
+          if-no-files-found: warn
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: rebuilt-P1-P3
+          path: |
+            ${{ runner.temp }}/rebuilt/splits/
+            ${{ runner.temp }}/rebuilt/quality/
+            ${{ runner.temp }}/rebuilt/graph/
+            ${{ runner.temp }}/rebuilt/verification/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: rebuilt-P4-release
+          path: ${{ runner.temp }}/rebuilt/p4/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+  publish:
+    if: github.repository == 'JUNNYOfficial/New-Mode-Math'
+    needs: corpus
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            scripts
+            schema
+            configs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: rebuilt-P4-release
+          path: ${{ runner.temp }}/p4
+      - run: pip install huggingface_hub==0.34.4 datasets==3.6.0 pyarrow==19.0.1
+      - name: Publish verified CC0 subset on new immutable branch
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python -m scripts.publish_rebuild --p4 "$RUNNER_TEMP/p4" --receipt "$RUNNER_TEMP/publish/hf-receipt.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rebuilt-hf-receipt
+          path: ${{ runner.temp }}/publish/
+          if-no-files-found: warn
+          retention-days: 90
+  persist:
+    if: always() && github.repository == 'JUNNYOfficial/New-Mode-Math'
+    needs: [corpus, publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            data/provenance
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: rebuild-receipts
+          path: ${{ runner.temp }}/receipts
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: rebuilt-hf-receipt
+          path: ${{ runner.temp }}/receipts
+      - name: Commit only immutable audit receipts to main
+        env:
+          CORPUS_RESULT: ${{ needs.corpus.result }}
+          PUBLISH_RESULT: ${{ needs.publish.result }}
+        run: |
+          set -euo pipefail
+          dir="data/provenance/rebuild-${GITHUB_RUN_ID}"
+          mkdir -p "$dir"
+          if [ -d "$RUNNER_TEMP/receipts" ]; then cp "$RUNNER_TEMP/receipts/"*.json "$dir/" || true; fi
+          python3 - "$dir" <<'PY'
+          import json,os,sys
+          from pathlib import Path
+          Path(sys.argv[1],"workflow-status.json").write_text(json.dumps({
+             "run_id":os.environ["GITHUB_RUN_ID"],"pipeline_commit":os.environ["GITHUB_SHA"],
+             "corpus_job":os.environ["CORPUS_RESULT"],"publish_job":os.environ["PUBLISH_RESULT"],
+             "native_build_jobs":"independent; inspect Actions for their actual result"
+          },indent=2)+"\n")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$dir"
+          git diff --cached --quiet && exit 0
+          git commit -m "Archive rebuilt corpus P1-P4 receipts for run ${GITHUB_RUN_ID}"
+          git push origin HEAD:main
+  native-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - library: mathlib4
+            repo: leanprover-community/mathlib4
+            revision: e6a7f414813163f9588500eb7eb4fa0bce139429
+          - library: mathlib
+            repo: leanprover-community/mathlib
+            revision: 65a1391a0106c9204fe45bc73a039f056558cb83
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ matrix.repo }}
+          ref: ${{ matrix.revision }}
+          path: _library
+          persist-credentials: false
+      - name: Install original Lean toolchain and attempt full upstream compilation
+        env:
+          LIBRARY: ${{ matrix.library }}
+          SOURCE_REVISION: ${{ matrix.revision }}
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p "$RUNNER_TEMP/native-result"
+          status=setup_failed
+          set +e
+          curl -fsSL --retry 2 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          rc=$?
+          if [ "$rc" -eq 0 ]; then
+            sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+            rc=$?
+          fi
+          export PATH="$HOME/.elan/bin:$PATH"
+          if [ "$rc" -eq 0 ]; then
+            cd _library
+            if [ "$LIBRARY" = mathlib4 ]; then
+              toolchain=$(cat lean-toolchain)
+            else
+              toolchain=$(sed -n 's/^lean_version = "\(.*\)"/\1/p' leanpkg.toml)
+            fi
+            if [ -n "$toolchain" ]; then
+              elan toolchain install "$toolchain"
+              rc=$?
+              if [ "$rc" -eq 0 ]; then
+                if [ "$LIBRARY" = mathlib4 ]; then
+                  timeout 5h lake build Mathlib > "$RUNNER_TEMP/native-result/build.log" 2>&1
+                  rc=$?
+                else
+                  timeout 5h bash -c 'leanpkg configure && lean --make src' > "$RUNNER_TEMP/native-result/build.log" 2>&1
+                  rc=$?
+                fi
+                status=build_failed
+                [ "$rc" -eq 0 ] && status=compiled
+                [ "$rc" -eq 124 ] && status=timeout
+              fi
+            fi
+          fi
+          export NATIVE_STATUS="$status" NATIVE_RC="$rc" NATIVE_TOOLCHAIN="${toolchain:-unknown}"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"native-result"/"receipt.json"
+          result={"library":os.environ["LIBRARY"], "revision":os.environ["SOURCE_REVISION"],
+                  "toolchain":os.environ["NATIVE_TOOLCHAIN"], "status":os.environ["NATIVE_STATUS"],
+                  "exit_code":int(os.environ["NATIVE_RC"]), "scope":"upstream source build; not extracted row-level proof certification",
+                  "mathlib_cache_requested":False}
+          p.write_text(json.dumps(result,indent=2)+"\n")
+          print(json.dumps(result))
+          PY
+          test "$status" = compiled
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-source-${{ matrix.library }}
+          path: ${{ runner.temp }}/native-result/
+          if-no-files-found: warn
+          retention-days: 30
