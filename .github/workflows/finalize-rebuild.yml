@@ -1,0 +1,94 @@
+name: Finalize rebuilt corpus receipts
+on:
+  workflow_run:
+    workflows: ["Rebuilt corpus P1-P4 release and native builds"]
+    types: [completed]
+    branches: [main]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  finalize:
+    if: github.event.workflow_run.head_repository.full_name == github.repository && github.repository == 'JUNNYOfficial/New-Mode-Math'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            data/provenance
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+          name: rebuild-receipts
+          path: ${{ runner.temp }}/corpus
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+          name: rebuilt-hf-receipt
+          path: ${{ runner.temp }}/publish
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+          pattern: native-source-*
+          path: ${{ runner.temp }}/native
+      - name: Consolidate audit and native build results without executing downloaded content
+        env:
+          PARENT_RUN: ${{ github.event.workflow_run.id }}
+          PARENT_COMMIT: ${{ github.event.workflow_run.head_sha }}
+          PARENT_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+        run: |
+          set -euo pipefail
+          dir="data/provenance/rebuild-${PARENT_RUN}"
+          mkdir -p "$dir"
+          python3 - "$dir" <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          root=Path(sys.argv[1]); temp=Path(os.environ["RUNNER_TEMP"])
+          files=["input-manifest.json","p1-split-audit.json","p1-split-meta.json","p1-quality-summary.json",
+                 "p2-native-metamath.json","p3-graph-summary.json","p4-summary.json","p4-audit.json",
+                 "candidate-stats.json","candidate-dataset-info.json"]
+          def read(p):
+              if not p.is_file(): return None
+              if p.stat().st_size > 2_000_000: raise ValueError("unexpected receipt size")
+              return json.loads(p.read_text())
+          def save(name,value):
+              (root/name).write_text(json.dumps(value,indent=2,ensure_ascii=False,sort_keys=True)+"\n")
+          values={}
+          for name in files:
+              v=read(temp/"corpus"/name)
+              if v is not None: save(name,v); values[name]=v
+          hf=read(temp/"publish"/"hf-receipt.json")
+          if hf is not None: save("hf-receipt.json",hf)
+          native={}
+          for lib in ("mathlib","mathlib4"):
+              native[lib]=read(temp/"native"/("native-source-"+lib)/"receipt.json") or {"status":"missing_or_cancelled"}
+          save("native-source-builds.json",native)
+          result={"workflow_run":int(os.environ["PARENT_RUN"]),"pipeline_commit":os.environ["PARENT_COMMIT"],
+                  "workflow_conclusion":os.environ["PARENT_CONCLUSION"],
+                  "candidate_total":values.get("candidate-dataset-info.json",{}).get("total_num_rows"),
+                  "p1_split_audit":values.get("p1-split-audit.json"),
+                  "p1_quality_completed":"p1-quality-summary.json" in values,
+                  "p2_native_metamath":values.get("p2-native-metamath.json"),
+                  "p3_graph_completed":"p3-graph-summary.json" in values,
+                  "p4_audit":values.get("p4-audit.json"),
+                  "hf_release":hf,"upstream_native_builds":native,
+                  "full_mixed_license_corpus_published":False,
+                  "all_provers_row_level_native_verified":False}
+          save("final-status.json",result)
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+              f.write("## Consolidated rebuild result\n\n```json\n"+json.dumps(result,indent=2)+"\n```\n")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$dir"
+          git diff --cached --quiet && exit 0
+          git commit -m "Finalize rebuild audit and native source results for run ${PARENT_RUN}"
+          git push origin HEAD:main
