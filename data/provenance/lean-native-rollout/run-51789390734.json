@@ -1,0 +1,1922 @@
+{
+  "archive_sha256": "77ff4f32c7469ed3bf83a9f232cea12f5641f0e02d15598fbe0bf15f276f1ac3",
+  "binding_sha256": "81d81ef361658b3c2eae001a836d175ad37f19834967901a50590b27e0b3be2d",
+  "bindings_sha256": "d8de8efe6fdfd7c8d187cb6e3a6225b2e70f07fc597db5459958f01c61c7b1c7",
+  "bound_rows": 7126,
+  "candidate_rows_selected": 12170,
+  "complete_selected_shards": false,
+  "extractor_sha256": "bc1b90764afff89561cf57102255cc78fd40b0d74bfd04bfd4713c5300c75c0d",
+  "lake_manifest_sha256": "9b9a15f25da3271e750132480ff2d3e7edcee3570b13cb7ef60e907bb5e55527",
+  "module_status_counts": {
+    "completed": 93,
+    "failed_or_missing": 3
+  },
+  "modules": [
+    {
+      "bound": 59,
+      "candidate_rows": 64,
+      "file": "Mathlib/Data/Bool/Basic.lean",
+      "git_blob_sha": "d33983ee11797bc40b37cd83e208b1c459c4fa73",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 59,
+        "no_unique_exact_command_match": 5
+      },
+      "sha256": {
+        "bindings.jsonl": "8eb43bfd3553a49090db646fbc290f637cc6c331624692badc7569723354aaf9",
+        "events.jsonl": "7d57465e7801508d57eef0eddfe0d7eb72e40a1f5b96732b81cadc5017d0ffbe"
+      },
+      "source_sha256": "0dc8182b2230201cf42dea4f12ded845b1b46f072e6c40dd43ec5ac8bfd88903",
+      "status": "completed",
+      "term_only_bound": 11,
+      "unbound": 5,
+      "witness_count": 114
+    },
+    {
+      "bound": 57,
+      "candidate_rows": 62,
+      "file": "Mathlib/Data/Int/Init.lean",
+      "git_blob_sha": "2705b940d87623adbd46a42f3aa466963788a9f8",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 57,
+        "no_unique_exact_command_match": 5
+      },
+      "sha256": {
+        "bindings.jsonl": "275e9adf2dc41b87de9b47cee19605ea4855fe4c9e8353eeeae8c066f795b7de",
+        "events.jsonl": "cc050c64614301807c7ae6df7db6c49dc33eab34908cfd9a25121d99e7a43809"
+      },
+      "source_sha256": "9d364eb9f7a0df13eebe3dbfcfa900c16a47b3fea0fc5eb930769364dc981d73",
+      "status": "completed",
+      "term_only_bound": 32,
+      "unbound": 5,
+      "witness_count": 90
+    },
+    {
+      "bound": 146,
+      "candidate_rows": 196,
+      "file": "Mathlib/Data/List/Basic.lean",
+      "git_blob_sha": "2a9d75f42d63fc72243de5100b130788b9f4d49c",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 146,
+        "no_unique_exact_command_match": 79
+      },
+      "sha256": {
+        "bindings.jsonl": "514e1f6b2108bdfca9c46ccf2b7993728bed157539bea7907b27a21b81820c10",
+        "events.jsonl": "de6410bbb2b7aa16e2669fb720d635258bc3a106064b182e47c14883d52075d5"
+      },
+      "source_sha256": "31b9ac4defc2e476451de1b7b0850a4d50627b89f5912b983298047932441c20",
+      "status": "completed",
+      "term_only_bound": 51,
+      "unbound": 50,
+      "witness_count": 365
+    },
+    {
+      "bound": 9,
+      "candidate_rows": 15,
+      "file": "Mathlib/Data/Nat/Basic.lean",
+      "git_blob_sha": "10b78160a946de1fa8d03c00f068a3a91119966f",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 9,
+        "no_unique_exact_command_match": 7
+      },
+      "sha256": {
+        "bindings.jsonl": "77cffa2afcad70dba9f4ce4de7b017df43b503c63a2cc0176aaeadd6d4687d95",
+        "events.jsonl": "e2795132493cc940ea7866929fd5239108cf812ea71c5d686731754a3586eb9a"
+      },
+      "source_sha256": "81338d6c9bebfcab63b60a51edebf7d764d3359df164fbe1afa1bdfee387de01",
+      "status": "completed",
+      "term_only_bound": 1,
+      "unbound": 6,
+      "witness_count": 27
+    },
+    {
+      "bound": 24,
+      "candidate_rows": 40,
+      "file": "Mathlib/Data/Nat/Init.lean",
+      "git_blob_sha": "a85fb7e3d279bc9455d3093f81253a3a9b6b0057",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 24,
+        "no_unique_exact_command_match": 21
+      },
+      "sha256": {
+        "bindings.jsonl": "4976a6059783309b37d8c410720ea18b10e172e70908168afb0aa4c282377df5",
+        "events.jsonl": "b9d3a1c0515c0e1dda34c80b8fd11332ccbd55a0c36bd0e849a88be6367cf82b"
+      },
+      "source_sha256": "14da8d62e469d9b93f03900d7fa7b62632c48e38038b131a3ffd0f09cabfce28",
+      "status": "completed",
+      "term_only_bound": 13,
+      "unbound": 16,
+      "witness_count": 65
+    },
+    {
+      "bound": 26,
+      "candidate_rows": 44,
+      "file": "Mathlib/Data/Option/Basic.lean",
+      "git_blob_sha": "7ad869f0b52283959948e4df3e5d0bd3533a9ffb",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 26,
+        "no_unique_exact_command_match": 18
+      },
+      "sha256": {
+        "bindings.jsonl": "3f6012928601cd6f919bd902449cbaf18fb1f5abc5ab6d548bef2493e60503a5",
+        "events.jsonl": "74818d4136a7a37c30b5df6405af04e3ac82ed951349cabfdf18c7f9f507dd6d"
+      },
+      "source_sha256": "29f399c3c42c570eb37a99fe7c41431706817de1d9c741ac5050cc38aaf23f59",
+      "status": "completed",
+      "term_only_bound": 10,
+      "unbound": 18,
+      "witness_count": 69
+    },
+    {
+      "bound": 60,
+      "candidate_rows": 80,
+      "file": "Mathlib/Data/Fin/Basic.lean",
+      "git_blob_sha": "52a5ef995b68ebe98274aa316f6333db95166712",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 60,
+        "no_unique_exact_command_match": 23
+      },
+      "sha256": {
+        "bindings.jsonl": "744a5a7b986677a010118c324e5ecd0da4b52b2850e227d757471d427c5b71c0",
+        "events.jsonl": "0606bc5c00af55fc695f58573c1695ed0b92330f6fc5c28741cea21eb013f249"
+      },
+      "source_sha256": "2534fa5923ad976465134fc78e896ad2d25093dd01d287626afa801ea628d680",
+      "status": "completed",
+      "term_only_bound": 23,
+      "unbound": 20,
+      "witness_count": 133
+    },
+    {
+      "bound": 11,
+      "candidate_rows": 12,
+      "file": "Mathlib/Data/Int/Basic.lean",
+      "git_blob_sha": "d80810db3a18eaf5ea4c022e40f06d2240ce74c5",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 11,
+        "no_unique_exact_command_match": 2
+      },
+      "sha256": {
+        "bindings.jsonl": "0db96ba753c938c6182203c6ee732a64330e2df920d36ab8c9d74aa031a16149",
+        "events.jsonl": "87ba0cb38968438f8d3ca1527d0c855466dbc8237ef4fa6a4f35e37f1ff92172"
+      },
+      "source_sha256": "236e53c3c61c46998469f28d10ac18c1bd52c9323cadac7212c727572ce2ec45",
+      "status": "completed",
+      "term_only_bound": 6,
+      "unbound": 1,
+      "witness_count": 18
+    },
+    {
+      "bound": 3,
+      "candidate_rows": 5,
+      "file": "Mathlib/Data/List/Defs.lean",
+      "git_blob_sha": "f30fed4a363264d405650d917df7d49ff8f1811a",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 3,
+        "no_unique_exact_command_match": 3
+      },
+      "sha256": {
+        "bindings.jsonl": "55b623e50b8ac896fc88de9df3b515bc6c06d5c3acd40f771c2d15759f0a1d28",
+        "events.jsonl": "3e9bec7537633a3c2593210b65a3dd4cc6386b8a009a680bd33785e807c70f41"
+      },
+      "source_sha256": "8eaa08ee16b38a2747507bef9cdec5273652eab4afb92c3da58bc1fa57d27e9b",
+      "status": "completed",
+      "term_only_bound": 2,
+      "unbound": 2,
+      "witness_count": 8
+    },
+    {
+      "bound": 29,
+      "candidate_rows": 46,
+      "file": "Mathlib/Data/Nat/Factorial/Basic.lean",
+      "git_blob_sha": "63d09b03551c18d7e782ffee81acf2bac42afdc5",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 29,
+        "no_unique_exact_command_match": 41
+      },
+      "sha256": {
+        "bindings.jsonl": "e837162fc507dd76531e4235122df5dd62953642f9de42c6600b3fa4d69a9330",
+        "events.jsonl": "92362e47f088b4c91f27ec4d95f27366dd2dfa1e19ca5a99ecbb13478a13fa28"
+      },
+      "source_sha256": "dfb78ae562bc399bef0e38dd47b1c666dcd55453a3a457ed18a78870ba5f67cb",
+      "status": "completed",
+      "term_only_bound": 9,
+      "unbound": 17,
+      "witness_count": 121
+    },
+    {
+      "bound": 1,
+      "candidate_rows": 4,
+      "file": "Mathlib/Data/Option/Defs.lean",
+      "git_blob_sha": "b5c8e0cfe403fb5d7a6365ce572bd8184ed8cc15",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 1,
+        "no_unique_exact_command_match": 3
+      },
+      "sha256": {
+        "bindings.jsonl": "eb9868047950c26210ba429008b49bf7e1664a5d25c913f0506c1b481017ed00",
+        "events.jsonl": "bbc4ac175ad738d6e9472b367b1397cb25fc4cfe73fc0242783f82b10d3516ad"
+      },
+      "source_sha256": "25b9c2f908443a75a1a8f4957ec05d46f24a3e07032b72dbd51c994782dbe467",
+      "status": "completed",
+      "term_only_bound": 0,
+      "unbound": 3,
+      "witness_count": 6
+    },
+    {
+      "bound": 189,
+      "candidate_rows": 296,
+      "file": "Mathlib/Algebra/Order/GroupWithZero/Basic.lean",
+      "git_blob_sha": "801487cef0e7f35567e04950bf4c75333684bf66",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 189,
+        "no_unique_exact_command_match": 123
+      },
+      "sha256": {
+        "bindings.jsonl": "1cdaec708691ad317b94c75c36c3c13e3450b39afa266be8bf21bbf565bbd4fa",
+        "events.jsonl": "226ab4c27cb955e56b1ffc5eb774546281626af846f3d72d9df8dc39450f9dab"
+      },
+      "source_sha256": "a600a298974908e4c886b2daf61e23b7f9e789e0b72851fe045d805b3b17409d",
+      "status": "completed",
+      "term_only_bound": 90,
+      "unbound": 107,
+      "witness_count": 507
+    },
+    {
+      "bound": 71,
+      "candidate_rows": 133,
+      "file": "Mathlib/AlgebraicGeometry/Scheme.lean",
+      "git_blob_sha": "daaa25a59f65c2ece5fc14433d8952ae7c84750c",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 71,
+        "no_unique_exact_command_match": 72
+      },
+      "sha256": {
+        "bindings.jsonl": "dd2fd89d946af8ddcc9d98c6aaa01b558b73c14d965b5f209f1d3236f681f606",
+        "events.jsonl": "b713e4be320b97b896fe5e2f32650dff1a41c855933026a4db1c51b88a35446b"
+      },
+      "source_sha256": "77eaf43379c3d458c9ae1459ecab0234a21ede52dc77d576774cb9db2fa2b0ce",
+      "status": "completed",
+      "term_only_bound": 41,
+      "unbound": 62,
+      "witness_count": 189
+    },
+    {
+      "bound": 53,
+      "candidate_rows": 95,
+      "file": "Mathlib/AlgebraicTopology/SimplicialSet/StdSimplex.lean",
+      "git_blob_sha": "df6860589375785869b11237f4d5ea60edab59c1",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 53,
+        "no_unique_exact_command_match": 49
+      },
+      "sha256": {
+        "bindings.jsonl": "f01e9b5ae8431f13fba2099af9adcf203a072ca9d3af2a6a7385d77bdf99e901",
+        "events.jsonl": "4597000dfff190a68a18732fa81b1abc167e535a3d9a01c6f530c041c2a3ff20"
+      },
+      "source_sha256": "5b840c1eeea5fd37a653477e862b349a58b8109b521a3076966444071fc45b11",
+      "status": "completed",
+      "term_only_bound": 29,
+      "unbound": 42,
+      "witness_count": 153
+    },
+    {
+      "bound": 118,
+      "candidate_rows": 280,
+      "file": "Mathlib/Analysis/RCLike/Basic.lean",
+      "git_blob_sha": "c624a808f893248e3d2e0e72cfd00ece8b5ffd56",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 118,
+        "no_unique_exact_command_match": 168
+      },
+      "sha256": {
+        "bindings.jsonl": "aa3fcf0a86293d271fc7d7f1afae6a7203d2e7f567bd9ab674003c1a5daffd58",
+        "events.jsonl": "7d3c2d58ab3182c90387430082546b417c05bbfb20a70099875b14a97c7b41f6"
+      },
+      "source_sha256": "b5c62bdf23f95cf9c86bad821975ca0bede891ac03d6a64ce773b538ffb5a9ad",
+      "status": "completed",
+      "term_only_bound": 42,
+      "unbound": 162,
+      "witness_count": 430
+    },
+    {
+      "bound": 113,
+      "candidate_rows": 222,
+      "file": "Mathlib/Basic/NNReal/Defs.lean",
+      "git_blob_sha": "750ff57c3e75800b35b31a7ce9a0a9b054ff00c6",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 113,
+        "no_unique_exact_command_match": 87
+      },
+      "sha256": {
+        "bindings.jsonl": "9e2409ce497165a05f0d0be6881846a8824844b9e6cd5eb4416fdf2623125fb9",
+        "events.jsonl": "35a92d75aa3d225134ee92217498f5a76babcf76ed59de7d9feba29063f80d28"
+      },
+      "source_sha256": "cadad82e0db87dfacc7f66ec1e95614bc21000a71429a568526113e6e0cb5d54",
+      "status": "completed",
+      "term_only_bound": 79,
+      "unbound": 109,
+      "witness_count": 270
+    },
+    {
+      "bound": 0,
+      "candidate_rows": 176,
+      "file": "Mathlib/CategoryTheory/Limits/Preserves/Opposites.lean",
+      "git_blob_sha": "a9aa218ac87a18aadcab08538a495a6abd1144ae",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "no_unique_exact_command_match": 176
+      },
+      "sha256": {
+        "bindings.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "events.jsonl": "d95deb1fd05655bccc7a35d5c377adc6f965de7fbda50e209ed95279d8a28de5"
+      },
+      "source_sha256": "17338555e634f7a4b87cd999a57357b2512591403b9d0027d7d1f04284c299a5",
+      "status": "completed",
+      "term_only_bound": 0,
+      "unbound": 176,
+      "witness_count": 192
+    },
+    {
+      "bound": 105,
+      "candidate_rows": 198,
+      "file": "Mathlib/Combinatorics/SimpleGraph/Subgraph.lean",
+      "git_blob_sha": "e2a59526855365324280a8bf9e075d4aabc0fa89",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 105,
+        "no_unique_exact_command_match": 95
+      },
+      "sha256": {
+        "bindings.jsonl": "daa215ee5ea031c2682b17b45144b1bf66bb329ce62a91a7946e1036d2997a99",
+        "events.jsonl": "47fa76d4c7fb1b86e634b2e7eebf79685420f50784abe528872bbacf23409aa2"
+      },
+      "source_sha256": "8d3fdf0f4ded411d7655fed8b12d3c91db435dc7eb9a7a5661674ae286050c38",
+      "status": "completed",
+      "term_only_bound": 52,
+      "unbound": 93,
+      "witness_count": 310
+    },
+    {
+      "bound": 126,
+      "candidate_rows": 130,
+      "file": "Mathlib/Computability/Primrec/Basic.lean",
+      "git_blob_sha": "d443c18b327ea2e1d5bf67b011017d6c9babba2b",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 126,
+        "no_unique_exact_command_match": 10
+      },
+      "sha256": {
+        "bindings.jsonl": "ce28512e9cec1ce41abc7eb16bda71c9cae4dc9ff68cb6b4fc3bbd76c7dc5806",
+        "events.jsonl": "e8b40e65121eafac01a1f834b8f5d274dc60baeef4b420b2077a4bf26c4df16d"
+      },
+      "source_sha256": "e0864df994ca7f260ca406d74868b35f155012d84780db4ea2b8fa8867906279",
+      "status": "completed",
+      "term_only_bound": 62,
+      "unbound": 4,
+      "witness_count": 206
+    },
+    {
+      "bound": 6,
+      "candidate_rows": 20,
+      "file": "Mathlib/Condensed/Discrete/Colimit.lean",
+      "git_blob_sha": "95de506a61261edaf7d33f67eb5ba23318026e64",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 6,
+        "no_unique_exact_command_match": 19
+      },
+      "sha256": {
+        "bindings.jsonl": "780016e12c9d735d72d5055685528dd36fc03afa41ded1b5baf5e314f6b2b86a",
+        "events.jsonl": "67b0ee4f6356405deacceef97b2803a8c5aa68653905306cd7e7c856f44e26d3"
+      },
+      "source_sha256": "385315e2244ece7176accbf804378b5506d58ee0c8c973df6c4b98b7071439d1",
+      "status": "completed",
+      "term_only_bound": 2,
+      "unbound": 14,
+      "witness_count": 40
+    },
+    {
+      "bound": 9,
+      "candidate_rows": 22,
+      "file": "Mathlib/Control/Monad/Cont.lean",
+      "git_blob_sha": "c2e9cbc13195595770d5b57a35221a46a8bd0f37",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 9,
+        "no_unique_exact_command_match": 19
+      },
+      "sha256": {
+        "bindings.jsonl": "10fd4433cc0e4ce39694ed67caa7d5f8fe3375ebb1d33321f93aa32ead5a5fad",
+        "events.jsonl": "d2749fdbca1d2969fc37d6f7b4413da83b63939377ec6059bb6b9ef15fb4cf62"
+      },
+      "source_sha256": "138bf54733d10d3bac4864e658de770254cbc17c0611241c36a5e89726a75354",
+      "status": "completed",
+      "term_only_bound": 3,
+      "unbound": 13,
+      "witness_count": 41
+    },
+    {
+      "bound": 179,
+      "candidate_rows": 297,
+      "file": "Mathlib/Data/Set/Image.lean",
+      "git_blob_sha": "e1b2198b1772c22e695448e8067c420fab4ac134",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 179,
+        "no_unique_exact_command_match": 123
+      },
+      "sha256": {
+        "bindings.jsonl": "88015559e2b5507baf3e6f68b722923e6745c14f1420ff16a5230aa8e8fd6ba8",
+        "events.jsonl": "117df23a0c39a44ca124da4fd7205b1a1b2f93b851d7109fc964db6e7d95716b"
+      },
+      "source_sha256": "54cbec72e680cf95064812da0889626aef785d17aaeff1a42f0e278f33b1705e",
+      "status": "completed",
+      "term_only_bound": 73,
+      "unbound": 118,
+      "witness_count": 458
+    },
+    {
+      "bound": 82,
+      "candidate_rows": 119,
+      "file": "Mathlib/Dynamics/Circle/RotationNumber/TranslationNumber.lean",
+      "git_blob_sha": "ccdb7a0604f374b21d09afbc683b446d2017332b",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 82,
+        "no_unique_exact_command_match": 42
+      },
+      "sha256": {
+        "bindings.jsonl": "1323679082d07d4782580eeed2d0f04e716d3eed1d2ebcefe8bec22772c06d75",
+        "events.jsonl": "1f90894d85f4c15977b148ec84ed0bfe5f0d41bf662ceba5327cc3ab67920824"
+      },
+      "source_sha256": "af6125ce91ababd487f5d4d4ddbd7a1b6e606584946e367a22ca9232859b94a0",
+      "status": "completed",
+      "term_only_bound": 44,
+      "unbound": 37,
+      "witness_count": 180
+    },
+    {
+      "bound": 63,
+      "candidate_rows": 135,
+      "file": "Mathlib/FieldTheory/IntermediateField/Adjoin/Defs.lean",
+      "git_blob_sha": "2149595f9292f278e190a4cc93bc746bd036f51d",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 63,
+        "no_unique_exact_command_match": 76
+      },
+      "sha256": {
+        "bindings.jsonl": "6b901eea5b74329c819a502beea5bc1e445ae01e172c59a46a16f02e3512d235",
+        "events.jsonl": "3d4942a71ae64006b88874577532a1861aaadbb44a112e047b391a91f0456c7a"
+      },
+      "source_sha256": "492ca2fc9b17ed21153297a7456f5369faedfef79c3724d3198010e23e7e5a1e",
+      "status": "completed",
+      "term_only_bound": 39,
+      "unbound": 72,
+      "witness_count": 198
+    },
+    {
+      "bound": 146,
+      "candidate_rows": 192,
+      "file": "Mathlib/Geometry/Manifold/MFDeriv/Basic.lean",
+      "git_blob_sha": "07cd719ea0ffd7efe4024afde0305c6f200a5192",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 146,
+        "no_unique_exact_command_match": 46
+      },
+      "sha256": {
+        "bindings.jsonl": "e3861935a91fae39f17faeec425b3e437a6f7ceb641dca85cded9a8af9c2fd2c",
+        "events.jsonl": "b5a99e68f16ff4c7524aeb4780322a902cb28fa24d951e930c401129666a8af2"
+      },
+      "source_sha256": "215156ca0b047790f9cd7ef49a138af92fc5d1bdc6ce5a7a35c296703863b55e",
+      "status": "completed",
+      "term_only_bound": 71,
+      "unbound": 46,
+      "witness_count": 293
+    },
+    {
+      "bound": 16,
+      "candidate_rows": 190,
+      "file": "Mathlib/GroupTheory/OrderOfElement.lean",
+      "git_blob_sha": "48cd50e874d63ed2d5f80637636f93e5939e2ea1",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "ambiguous_or_outside_command": 1,
+        "bound": 16,
+        "no_unique_exact_command_match": 180
+      },
+      "sha256": {
+        "bindings.jsonl": "39af0c3fdadc2f454a7ae6395a75cd5512654edb93ef08ede3c6c193b9474e6a",
+        "events.jsonl": "32a215b3e403539d2eb01eef2e5b6256096f4ec54b786105884ca5227878d10a"
+      },
+      "source_sha256": "41cb918be483e030cfdb1f9a7529bd20076c3c4ab6153411b05526373c2cd511",
+      "status": "completed",
+      "term_only_bound": 4,
+      "unbound": 174,
+      "witness_count": 498
+    },
+    {
+      "bound": 13,
+      "candidate_rows": 52,
+      "file": "Mathlib/InformationTheory/Hamming.lean",
+      "git_blob_sha": "24f107a652c2d6142c48cdb307852fd7f2af4ec6",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 13,
+        "no_unique_exact_command_match": 41
+      },
+      "sha256": {
+        "bindings.jsonl": "208fb6dbc387635c77d0056ba22aece5c2bf07de4ac8275a311569fe6a0a0754",
+        "events.jsonl": "62f20b23f6954470e815e0a22a4c1dcbee6d8dbeddd60c3cc6fa3a454aadf287"
+      },
+      "source_sha256": "e404c3404dd0154ce962ce520e89bb2d7ca4c7ec2d9962edca83c6a14075349c",
+      "status": "completed",
+      "term_only_bound": 6,
+      "unbound": 39,
+      "witness_count": 73
+    },
+    {
+      "bound": 5,
+      "candidate_rows": 5,
+      "file": "Mathlib/Lean/Thunk.lean",
+      "git_blob_sha": "4b9b83259f6168b1dc68eefbc29ac81568e247f9",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 5
+      },
+      "sha256": {
+        "bindings.jsonl": "7ca483fa3ac4a1cc7b83c6d847e0becd1bb3a134ee0a49a0e878b2b580fbcf1c",
+        "events.jsonl": "6924d395ebb7a6502bbda68b7bcb6d0d8580cc6b5625caaeb54caeaf7f7b85c8"
+      },
+      "source_sha256": "2ecc0a690d47cf3dd2788c597590c7c8067f9b86fd8810246c1bcccffa15af10",
+      "status": "completed",
+      "term_only_bound": 5,
+      "unbound": 0,
+      "witness_count": 5
+    },
+    {
+      "bound": 31,
+      "candidate_rows": 158,
+      "file": "Mathlib/LinearAlgebra/AffineSpace/AffineSubspace/Defs.lean",
+      "git_blob_sha": "8cae19280053d40073a4c122bcab3b95bbf5fd5c",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 31,
+        "no_unique_exact_command_match": 138
+      },
+      "sha256": {
+        "bindings.jsonl": "bf4049bee4e9bc0650a36d020be664ab384aedcda8b173265ad394ac88dbf952",
+        "events.jsonl": "6a584b249766fd94b4926bc1b71adab1644435206e6bd8a38f192cc7cd7ef28d"
+      },
+      "source_sha256": "05931db8ed9fd277e038245b356a178e628f828b5ddd310dec3444014be7d01f",
+      "status": "completed",
+      "term_only_bound": 8,
+      "unbound": 127,
+      "witness_count": 260
+    },
+    {
+      "bound": 166,
+      "candidate_rows": 212,
+      "file": "Mathlib/Logic/Function/Basic.lean",
+      "git_blob_sha": "d9cc6036f1c5aa4ebd379fc57efc8e0cfb6391fa",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 166,
+        "no_unique_exact_command_match": 73
+      },
+      "sha256": {
+        "bindings.jsonl": "bd0bdab9672174fe70745fc5c87ef1ab41edb6b54742dd516d83ce28707babc6",
+        "events.jsonl": "103b10e819a9df1eb65f60c17628ad0079824a4e487ad54eea4b230a9e713e26"
+      },
+      "source_sha256": "83d7c0b3063579082ce8a6ef0f60ebaaa43b0bbbf7530ea5aa3cb69c95ed0ebe",
+      "status": "completed",
+      "term_only_bound": 119,
+      "unbound": 46,
+      "witness_count": 302
+    },
+    {
+      "bound": 126,
+      "candidate_rows": 207,
+      "file": "Mathlib/MeasureTheory/Integral/IntervalIntegral/Basic.lean",
+      "git_blob_sha": "ca7c77b67edbeff549a440d7f2b4eb36b89d0fcc",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 126,
+        "no_unique_exact_command_match": 81
+      },
+      "sha256": {
+        "bindings.jsonl": "c3c20cbe76f96ed63a007d513358d3ca7216c662c9efe486c2fb233797fb030b",
+        "events.jsonl": "6fade2b8612ba16b6eb2f65728d161ddf55ad0bdae1f0bbd9913689701be3680"
+      },
+      "source_sha256": "cb33060c029226c92cb66b7cb26dec27ca2ef9c05aa1c688ad47808060878cb5",
+      "status": "completed",
+      "term_only_bound": 44,
+      "unbound": 81,
+      "witness_count": 347
+    },
+    {
+      "bound": 39,
+      "candidate_rows": 133,
+      "file": "Mathlib/ModelTheory/Semantics.lean",
+      "git_blob_sha": "c9fd729ab9dd13f1630bb58ac6c48a2ccd7c7510",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 39,
+        "no_unique_exact_command_match": 98
+      },
+      "sha256": {
+        "bindings.jsonl": "59ce09412248da890b19e0398ecb39e859046ddbf173682e8dbab494a21f6db8",
+        "events.jsonl": "069cd5a152d65cf3ee0b01f5f7afdf468b9420784fef30c92e85a7e1ada62060"
+      },
+      "source_sha256": "c815f1728cac363d48282095998f354c8275572ddacbe8e581169151409980dc",
+      "status": "completed",
+      "term_only_bound": 16,
+      "unbound": 94,
+      "witness_count": 224
+    },
+    {
+      "bound": 49,
+      "candidate_rows": 124,
+      "file": "Mathlib/NumberTheory/EllipticDivisibilitySequence.lean",
+      "git_blob_sha": "04b02302a3e65c9175651f142c56c38007bc44f6",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 49,
+        "no_unique_exact_command_match": 75
+      },
+      "sha256": {
+        "bindings.jsonl": "07d177ee37c5701010c1bda99ca8571364651f5cf6f8c8d315acbf2d65b29faf",
+        "events.jsonl": "3857c6d659a573459ca61bf66cc887dfbe84bf13136045aa0a40755b8ba61d26"
+      },
+      "source_sha256": "c518c6ba936903d8f802617b1b6440639612e2330702f5247739e944f93182db",
+      "status": "completed",
+      "term_only_bound": 6,
+      "unbound": 75,
+      "witness_count": 238
+    },
+    {
+      "bound": 162,
+      "candidate_rows": 278,
+      "file": "Mathlib/Order/Filter/Basic.lean",
+      "git_blob_sha": "cbdae2659c07414a66821fe013a94b8afada5aab",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 162,
+        "no_unique_exact_command_match": 121
+      },
+      "sha256": {
+        "bindings.jsonl": "9ab1ac86412379eb7950076e21eaaff6cb287cc7e6e79ce15b95bfb3ddd2b292",
+        "events.jsonl": "d90f97908c3ba19fa488e6d1658e3711720021627a498129cfca30ebd8143d69"
+      },
+      "source_sha256": "629b96d677b520ed1a9ba76895e59c1b286e12d0394dbb2e20a4a49da197ef1b",
+      "status": "completed",
+      "term_only_bound": 110,
+      "unbound": 116,
+      "witness_count": 405
+    },
+    {
+      "bound": 105,
+      "candidate_rows": 146,
+      "file": "Mathlib/Probability/Independence/Basic.lean",
+      "git_blob_sha": "e889a38f2032dd45847e7ed1e8be136ad6cc75fd",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 105,
+        "no_unique_exact_command_match": 41
+      },
+      "sha256": {
+        "bindings.jsonl": "0271acf05e82828b4cc4053c3b06ff31b05181972adce86ea6f878c4a361fc0e",
+        "events.jsonl": "78d715ecf703e67d3e720b0ea11e20a7d68254d3028000946b090db9d36d69bf"
+      },
+      "source_sha256": "17f9ef5c1abbc0459beb3e70c866665fb47f0645457096ca0f9d3867e5847e63",
+      "status": "completed",
+      "term_only_bound": 71,
+      "unbound": 41,
+      "witness_count": 220
+    },
+    {
+      "bound": 61,
+      "candidate_rows": 114,
+      "file": "Mathlib/RepresentationTheory/Intertwining.lean",
+      "git_blob_sha": "fc9c5c1675860f32429e045e926a2a2a911a5cf1",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 61,
+        "no_unique_exact_command_match": 67
+      },
+      "sha256": {
+        "bindings.jsonl": "5320bdd09a4694ef6c1e26f638f4bb1d822ba189cc0b87269b84ff79ccf4bde6",
+        "events.jsonl": "10b11fae44b3143deb9404bd1d157bd0e793e75950ff062fade1ccafa3bc0736"
+      },
+      "source_sha256": "a0b9940b750ccabb18a2c22d685e04f657614f2abb803f6ce7c9224a67d51fc1",
+      "status": "completed",
+      "term_only_bound": 45,
+      "unbound": 53,
+      "witness_count": 159
+    },
+    {
+      "bound": 151,
+      "candidate_rows": 197,
+      "file": "Mathlib/RingTheory/Ideal/Operations.lean",
+      "git_blob_sha": "a7ea57e845d8d1139b821f320fb687ece4b6ae31",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 151,
+        "no_unique_exact_command_match": 53
+      },
+      "sha256": {
+        "bindings.jsonl": "f8e3b143b60fd1994f8c853942c535a2f9dd460e1d5656287e29157e1c2c7174",
+        "events.jsonl": "0ad1be97f21efd1f72aca208c091dfb6fda914b89b19f3160f8c0327dd2e9735"
+      },
+      "source_sha256": "a45e4792a66a33e04e52b5ba592b7bfe091ec23d6bf85709a1d4593563069654",
+      "status": "completed",
+      "term_only_bound": 61,
+      "unbound": 46,
+      "witness_count": 318
+    },
+    {
+      "bound": 143,
+      "candidate_rows": 199,
+      "file": "Mathlib/SetTheory/Cardinal/Basic.lean",
+      "git_blob_sha": "6a957c110ed3e1731a40ed92dc2bb139f01b494e",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 143,
+        "no_unique_exact_command_match": 66
+      },
+      "sha256": {
+        "bindings.jsonl": "66a44c51e92ec00e65519cb2a8ed60062701e20b03e09c809e6a9f4275af27f1",
+        "events.jsonl": "805e52e4088fc33cc107d87b7e9265a0dd14a37a192dc12eb5bd9aa31ec768b3"
+      },
+      "source_sha256": "2b30e715831d4b81d49c4b715921cfcfcc12608f73f4117bd146c41a25089346",
+      "status": "completed",
+      "term_only_bound": 55,
+      "unbound": 56,
+      "witness_count": 332
+    },
+    {
+      "bound": 32,
+      "candidate_rows": 78,
+      "file": "Mathlib/Tactic/ComputeAsymptotics/Multiseries/Defs.lean",
+      "git_blob_sha": "e86ad11ee812f62199549d6c8b81208f5b14a581",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 32,
+        "no_unique_exact_command_match": 46
+      },
+      "sha256": {
+        "bindings.jsonl": "2f9a6c36fd85a2ae5582bddae6822ffcd9269f474e05e0ec38a537d5c4e1538c",
+        "events.jsonl": "3691a0caa9110ceaad074f28a78fb7ae0bbdeee59887712868ea8f58662278a1"
+      },
+      "source_sha256": "ad09eefd9508b2a2ae24887c0daf46062efbfd6e22035ca170e1169e85c03950",
+      "status": "completed",
+      "term_only_bound": 9,
+      "unbound": 46,
+      "witness_count": 131
+    },
+    {
+      "bound": 5,
+      "candidate_rows": 7,
+      "file": "Mathlib/Testing/Plausible/Functions.lean",
+      "git_blob_sha": "8a0335b68eea71c4e7b7ba26b7928dad9ddd03c5",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 5,
+        "no_unique_exact_command_match": 2
+      },
+      "sha256": {
+        "bindings.jsonl": "6a26f991bf3430dec0342cdf61e06cac25ed37b8cae59605791b697bfc8dd763",
+        "events.jsonl": "0ac6ddf1260f6803a11122c1bb7a2ce6487c5a77c2ad15b0d1fa8786ed1a35ce"
+      },
+      "source_sha256": "1122c598342ab93dfb4969cc5e6caeda0e00eae303d0c09596b62f075a7ab8d5",
+      "status": "completed",
+      "term_only_bound": 0,
+      "unbound": 2,
+      "witness_count": 14
+    },
+    {
+      "bound": 154,
+      "candidate_rows": 231,
+      "file": "Mathlib/Topology/Constructions.lean",
+      "git_blob_sha": "d35c207f0fe04c268fcfae6798ae2b372e474491",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 154,
+        "no_unique_exact_command_match": 98
+      },
+      "sha256": {
+        "bindings.jsonl": "2d78ba6fefdc16ba029e6f8fa58c044b3ec3e75fa5c68265925a52fb71bca615",
+        "events.jsonl": "b326d09f1b259d0e9eade741700909d3a01934cffe2e4c240dfe644d3ed1000f"
+      },
+      "source_sha256": "ad097758d4a0fd2d23574c51442f4063a7d1393cbaef22b75b3d2d5d07d6fb6f",
+      "status": "completed",
+      "term_only_bound": 87,
+      "unbound": 77,
+      "witness_count": 338
+    },
+    {
+      "bound": 1,
+      "candidate_rows": 1,
+      "file": "Mathlib/Util/Qq.lean",
+      "git_blob_sha": "c79655b1530404191a388bbe12dd5df399333613",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 1
+      },
+      "sha256": {
+        "bindings.jsonl": "5631097b4c245d493b00962cdfdb8e88ade468f25c3042e6be7f77af81fea639",
+        "events.jsonl": "b9fd2d544d9320ecd6ded21fb104fe76d11d74d99e60830fc86749caa808a447"
+      },
+      "source_sha256": "57e8e232b1edd7b975ea3bc7b75528ca6976656c349bfba1afddc97cbbe9cf81",
+      "status": "completed",
+      "term_only_bound": 1,
+      "unbound": 0,
+      "witness_count": 1
+    },
+    {
+      "bound": 88,
+      "candidate_rows": 258,
+      "file": "Mathlib/Algebra/Order/ToIntervalMod.lean",
+      "git_blob_sha": "3dd08a9a359737a9429056570cdce9edb7503c53",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 88,
+        "no_unique_exact_command_match": 170
+      },
+      "sha256": {
+        "bindings.jsonl": "77bd9e8a691140d3f58e7724fbe90cfb7bbb30dedbc3004b6a949c38ca20ddea",
+        "events.jsonl": "5b8082fb1d54440afa90669f850f367ad51cfea42361c2d8bf1feff3aaa4c897"
+      },
+      "source_sha256": "0695fe1a21a130f3ff236484442b97897aaf613eb071a18c7dcc37f476b77141",
+      "status": "completed",
+      "term_only_bound": 16,
+      "unbound": 170,
+      "witness_count": 422
+    },
+    {
+      "bound": 108,
+      "candidate_rows": 121,
+      "file": "Mathlib/AlgebraicGeometry/EllipticCurve/Jacobian/Formula.lean",
+      "git_blob_sha": "8abe35e0210f6aaf4a75458c99960fa66ebcc4dc",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 108,
+        "no_unique_exact_command_match": 13
+      },
+      "sha256": {
+        "bindings.jsonl": "cf9cba7a96672660313e789e394a2e3e5f19689b57cfb10429c02e5b942a3c79",
+        "events.jsonl": "d751a62e39055862f2831a9922944daa14ad5dee9a436e037f5eb16e00642083"
+      },
+      "source_sha256": "735a1cac93c363295add7bcb521d379d68fdf1ad22f3c6dc1f0e7edf5acb016d",
+      "status": "completed",
+      "term_only_bound": 21,
+      "unbound": 13,
+      "witness_count": 221
+    },
+    {
+      "bound": 50,
+      "candidate_rows": 84,
+      "file": "Mathlib/AlgebraicTopology/SimplexCategory/Basic.lean",
+      "git_blob_sha": "fe77a6d8e42a19e1559b65e3119fa92d0abcbc76",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 50,
+        "no_unique_exact_command_match": 49
+      },
+      "sha256": {
+        "bindings.jsonl": "f05efc01afd169811ab8c17049ba41199367f4037c9d3915fcc61711c0e39016",
+        "events.jsonl": "7a9915091368c531f7577d2e77347be84fcfb4881ca5c29d03bc264bf43b4c52"
+      },
+      "source_sha256": "6fed00e37cd2a01c85f9a13811031505a327fe3ad4f9898242bf1b5770289981",
+      "status": "completed",
+      "term_only_bound": 17,
+      "unbound": 34,
+      "witness_count": 165
+    },
+    {
+      "bound": 175,
+      "candidate_rows": 271,
+      "file": "Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.lean",
+      "git_blob_sha": "93bece4fe6b0cc565f2ee4a21bbd4b3f9edbdcb9",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 175,
+        "no_unique_exact_command_match": 117
+      },
+      "sha256": {
+        "bindings.jsonl": "0d07025a73540a8ea5aaf02d1b1665852f09b21e4e873e6d3eb5f4c6c6426a8b",
+        "events.jsonl": "22582dd4fbf38030c4b9944df8db88c4f3d531709ce3b561dc24216e6a9beb8a"
+      },
+      "source_sha256": "25f8f69aa63ea82da01941b6f879ff63140ccbfcd08a5dd6dc4b130945419638",
+      "status": "completed",
+      "term_only_bound": 85,
+      "unbound": 96,
+      "witness_count": 435
+    },
+    {
+      "bound": 167,
+      "candidate_rows": 202,
+      "file": "Mathlib/Basic/Logic/Basic.lean",
+      "git_blob_sha": "34aaddfaf67ddadafb414a7feb6b4aac3f661ac8",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 167,
+        "no_unique_exact_command_match": 50
+      },
+      "sha256": {
+        "bindings.jsonl": "68eb729a11d1739354b3a4beba9951e0c4cc0582ce6ca8b3f2a56d98c44b9411",
+        "events.jsonl": "2ea33b7a021eb46cccecafb04e888bcb8f3e1fbe4404fbc4c0b824836028e86b"
+      },
+      "source_sha256": "944002d3d010b44c164fc2fb59e67208fcfe7cb277c296791aaf2d095613d646",
+      "status": "completed",
+      "term_only_bound": 85,
+      "unbound": 35,
+      "witness_count": 316
+    },
+    {
+      "bound": 114,
+      "candidate_rows": 121,
+      "file": "Mathlib/CategoryTheory/Generator/Basic.lean",
+      "git_blob_sha": "3f85a7d56d73f847434c6af4183f15cd2a24451c",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 114,
+        "no_unique_exact_command_match": 13
+      },
+      "sha256": {
+        "bindings.jsonl": "ecec16072b0fc12dcba79a438b4ef4cb89633d583d73b7efc91b2cc3f75d8eb5",
+        "events.jsonl": "fea61f9f50d039ddbfbbe193ac3dd7713ae3e11153c96bbed58019b410a7f557"
+      },
+      "source_sha256": "9ed623fd5c79c5053453aedbb766e7ce04f8acbe9e6a577e6c4819b87b0c4bc4",
+      "status": "completed",
+      "term_only_bound": 48,
+      "unbound": 7,
+      "witness_count": 200
+    },
+    {
+      "bound": 140,
+      "candidate_rows": 192,
+      "file": "Mathlib/Combinatorics/SimpleGraph/Paths.lean",
+      "git_blob_sha": "573ef2ebb61e6ca55daf99b6a7e95b0929e0ca5e",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 140,
+        "no_unique_exact_command_match": 57
+      },
+      "sha256": {
+        "bindings.jsonl": "0bf1bc733bace2cec5d23622af10d5bc34d683cd26e4b1d9aa3edd3f5e956cfc",
+        "events.jsonl": "2f96c5f2643ed258169ebf83b9f3ae9df74f2091e77159f397b38b131f1fb286"
+      },
+      "source_sha256": "1dca0d4a5608001b1f146abe776a01572d01f9e507275592766f2c3120fbd824",
+      "status": "completed",
+      "term_only_bound": 41,
+      "unbound": 52,
+      "witness_count": 341
+    },
+    {
+      "bound": 99,
+      "candidate_rows": 103,
+      "file": "Mathlib/Computability/Partrec.lean",
+      "git_blob_sha": "8d14f508e00dfc29e94a023fb0c80091aff45ffa",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 99,
+        "no_unique_exact_command_match": 6
+      },
+      "sha256": {
+        "bindings.jsonl": "8c8242f7855a6b70db2eec19939dd497aae187351b45a984ab240a1a9389376e",
+        "events.jsonl": "5faae079f2576654cd2e5a2796ce0afe6d3a6c10bf708c8014b3a0db68e8b4fb"
+      },
+      "source_sha256": "65b2077347f38a8e685d82e637f5c493d1edb3a022a1c0b6d34abfe1d9340003",
+      "status": "completed",
+      "term_only_bound": 61,
+      "unbound": 4,
+      "witness_count": 146
+    },
+    {
+      "bound": 0,
+      "candidate_rows": 14,
+      "error": "[Errno 2] No such file or directory: '/home/runner/work/_temp/checkpoints/lean-rollout-shard-3/Mathlib.Condensed.Light.Sequence/receipt.json'",
+      "file": "Mathlib/Condensed/Light/Sequence.lean",
+      "module_failure": "Command '['lake', 'env', 'lean', '--run', '/home/runner/work/New-Mode-Math/New-Mode-Math/scripts/lean_native/BoundaryWitnesses.lean', 'Mathlib/Condensed/Light/Sequence.lean', 'Mathlib.Condensed.Light.Sequence', '/home/runner/work/_temp/checkpoint/tmp20uioqgj/events.jsonl']' timed out after 300 seconds",
+      "status": "failed_or_missing",
+      "unaudited": 14,
+      "unbound": 0
+    },
+    {
+      "bound": 12,
+      "candidate_rows": 21,
+      "file": "Mathlib/Control/Fold.lean",
+      "git_blob_sha": "00a4cd609f956d2c26415d6dea035caa3cb25271",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 12,
+        "no_unique_exact_command_match": 9
+      },
+      "sha256": {
+        "bindings.jsonl": "a3582c5b3a36ac16c5e6d0c46f2776f4f2e854141759c91fb6e3b1a295ff1c5c",
+        "events.jsonl": "642f8d1316452124e230f12916ff7d7190935f54cc0ceef657a84e0d578be24d"
+      },
+      "source_sha256": "9babed15f354bf8886223867b80377f2198bd8e04c8a4abb67b92fcc2ca6909e",
+      "status": "completed",
+      "term_only_bound": 4,
+      "unbound": 9,
+      "witness_count": 36
+    },
+    {
+      "bound": 232,
+      "candidate_rows": 284,
+      "file": "Mathlib/Data/Set/Function.lean",
+      "git_blob_sha": "47357d1e9bae8824ec333a898b8e0382dd2766d2",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 232,
+        "no_unique_exact_command_match": 56
+      },
+      "sha256": {
+        "bindings.jsonl": "b5c31ced2326796552bd3521ed0825f6d08c0e6c57a1132f818c0e2f2af3e657",
+        "events.jsonl": "36c89b390bcb2ab636eea5952e7c5199ca1aeb3b45a0f10cedce9ddc62ea3ae5"
+      },
+      "source_sha256": "1c76d31eb57222b510152cd1e1fd5bec3b9499e284c2f72ad84137c3bd9bf4b2",
+      "status": "completed",
+      "term_only_bound": 155,
+      "unbound": 52,
+      "witness_count": 381
+    },
+    {
+      "bound": 60,
+      "candidate_rows": 97,
+      "file": "Mathlib/Dynamics/PeriodicPts/Defs.lean",
+      "git_blob_sha": "630208d01f7337824941c40d20ff295ff6556862",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 60,
+        "no_unique_exact_command_match": 38
+      },
+      "sha256": {
+        "bindings.jsonl": "5290fd7c6e9c31e6187ec533c35d62dc636135107e63106c2d56760560e6cccc",
+        "events.jsonl": "b6c6c380233c9c82b219a99689acb4ff4c29fa50d2f8101617b5172794660e26"
+      },
+      "source_sha256": "fd7154eb1ecbd38975db63b9ec4b001d694fdde79b797c7959ae568f241a29ad",
+      "status": "completed",
+      "term_only_bound": 28,
+      "unbound": 37,
+      "witness_count": 169
+    },
+    {
+      "bound": 54,
+      "candidate_rows": 127,
+      "file": "Mathlib/FieldTheory/IntermediateField/Basic.lean",
+      "git_blob_sha": "fee8f343acc860ee35b17daf27724799af49a7aa",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 54,
+        "no_unique_exact_command_match": 88
+      },
+      "sha256": {
+        "bindings.jsonl": "a412cf6dda203d4db00c947463171ddfd7d2097cfba001b0685fe645b9163785",
+        "events.jsonl": "3f1d68fc626e4ade5bd3c306c16cd5324444ca589777dc7677ae731092284f82"
+      },
+      "source_sha256": "cb9666a52e9eba52fb4158436c082035bd1250d4b1cd64498e360ed6b0b3ff49",
+      "status": "completed",
+      "term_only_bound": 44,
+      "unbound": 73,
+      "witness_count": 158
+    },
+    {
+      "bound": 173,
+      "candidate_rows": 191,
+      "file": "Mathlib/Geometry/Manifold/MFDeriv/SpecificFunctions.lean",
+      "git_blob_sha": "e3be3b9dfaef6ae699f50e8f697dda13f1a0ec81",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 173,
+        "no_unique_exact_command_match": 22
+      },
+      "sha256": {
+        "bindings.jsonl": "aa1f32185642f7a9c6931e22b5d9c59a1469016b9c535f9eff8390b982475d82",
+        "events.jsonl": "7618dfed7b9674e527b1136eccdf1398b0a4dc8c8be91501b246fa8570022324"
+      },
+      "source_sha256": "3b4d13affe3b621bc047df19d5aaf7b2c775174d9545163040eade5e35034c21",
+      "status": "completed",
+      "term_only_bound": 112,
+      "unbound": 18,
+      "witness_count": 265
+    },
+    {
+      "bound": 8,
+      "candidate_rows": 138,
+      "file": "Mathlib/GroupTheory/Index.lean",
+      "git_blob_sha": "4bdf4e092ed47c3580649975dcaf6a1c8bd95a00",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 8,
+        "no_unique_exact_command_match": 145
+      },
+      "sha256": {
+        "bindings.jsonl": "2c32f9b4d5d1418f19d488bbb4d20232686f1c66ab9c713c8ac4c7d03a34be60",
+        "events.jsonl": "6924a2677e4a58421431a6fd32ec33c68889fe01fe6774af03d77517570ba206"
+      },
+      "source_sha256": "b6cbd76fbb169cb5dfc44345181137ba3003675afc3384773476e71301b6cf1a",
+      "status": "completed",
+      "term_only_bound": 5,
+      "unbound": 130,
+      "witness_count": 384
+    },
+    {
+      "bound": 19,
+      "candidate_rows": 27,
+      "file": "Mathlib/InformationTheory/KullbackLeibler/Basic.lean",
+      "git_blob_sha": "7028a24ea0141ed56e6985c55aab06a444c0755f",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 19,
+        "no_unique_exact_command_match": 8
+      },
+      "sha256": {
+        "bindings.jsonl": "6defbb76edc033f584e40f75da633c2bd44293ed7c24b28c6bc8a07b1f374aa4",
+        "events.jsonl": "175716cb648de41dc4944feef513c5410f7069db2117b7a73814173d18de1875"
+      },
+      "source_sha256": "6a4e5dd56f57eda8487764eb12a2abf5e1d009ee0bc4f1a1d70cac8823d34294",
+      "status": "completed",
+      "term_only_bound": 2,
+      "unbound": 8,
+      "witness_count": 49
+    },
+    {
+      "bound": 2,
+      "candidate_rows": 2,
+      "file": "Mathlib/Lean/Meta/CongrTheorems.lean",
+      "git_blob_sha": "a58eb7e0889d3a4503802aada12cda6fc6ccffd1",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 2,
+        "no_unique_exact_command_match": 10
+      },
+      "sha256": {
+        "bindings.jsonl": "c5e06083e664c6bfeb11bbdf97a1d8c60a564e91b0575be84481cbe0e58ca0fa",
+        "events.jsonl": "84caa7f433df15f5b184567d7526aadad965971f3ea322e392c7143f64f33014"
+      },
+      "source_sha256": "270403240f421297955f4f8cf34f3d201ec917dd74e3e4f4a21eb1e4510415b6",
+      "status": "completed",
+      "term_only_bound": 1,
+      "unbound": 0,
+      "witness_count": 13
+    },
+    {
+      "bound": 73,
+      "candidate_rows": 155,
+      "file": "Mathlib/LinearAlgebra/Matrix/ToLin.lean",
+      "git_blob_sha": "ac64c9854274049965ec87da7d4e340b7676b44f",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 73,
+        "no_unique_exact_command_match": 79
+      },
+      "sha256": {
+        "bindings.jsonl": "4a9080bb166ef465db4eac93476b220c1826b7ec204c7e1a3046e75d6745e3fd",
+        "events.jsonl": "1b9200df887b9527806f08c4beae3e23ee0281a9b53ac1c29de041ce0d05f624"
+      },
+      "source_sha256": "07e8a64f2e01f97063dfdb7a820ad70bbd5995cc5d6d56927f318b2917aefbed",
+      "status": "completed",
+      "term_only_bound": 21,
+      "unbound": 82,
+      "witness_count": 245
+    },
+    {
+      "bound": 78,
+      "candidate_rows": 143,
+      "file": "Mathlib/Logic/Equiv/PartialEquiv.lean",
+      "git_blob_sha": "20074fea4550b98aad3995a68f1a081b80353c04",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 78,
+        "no_unique_exact_command_match": 66
+      },
+      "sha256": {
+        "bindings.jsonl": "06d72e8daed855f72313e7ffabaa044988229a5cad5992e37b3e339d0f38fb32",
+        "events.jsonl": "eb1d2bf15823ed14e8e142dbe4a3667813e3c16b707e14eb7cd4f16630c07706"
+      },
+      "source_sha256": "67a3f9731a14d1f204a00ba2eab6766e952e660422db436d126e18a262175011",
+      "status": "completed",
+      "term_only_bound": 52,
+      "unbound": 65,
+      "witness_count": 194
+    },
+    {
+      "bound": 145,
+      "candidate_rows": 186,
+      "file": "Mathlib/MeasureTheory/Function/LpSeminorm/Basic.lean",
+      "git_blob_sha": "d63303d844e15038fe4e6fce5edac2b24c3a07aa",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 145,
+        "no_unique_exact_command_match": 41
+      },
+      "sha256": {
+        "bindings.jsonl": "0997c78a5bbafa56353437d1b399ab0062fa06b54d16f9e94777408dd202af3e",
+        "events.jsonl": "2e766b89cfa9d764e8bcb219c02fc02265ac4e15ba8e3e9e02ef2a6a6c8316bb"
+      },
+      "source_sha256": "fce443f4de34b4d3f730ccfb3952b73eaa56e6a4b3ee5dbe18091f3c842b78ac",
+      "status": "completed",
+      "term_only_bound": 61,
+      "unbound": 41,
+      "witness_count": 305
+    },
+    {
+      "bound": 68,
+      "candidate_rows": 127,
+      "file": "Mathlib/ModelTheory/Substructures.lean",
+      "git_blob_sha": "483023be542fc563c9742ecce118c08d0e0fb060",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 68,
+        "no_unique_exact_command_match": 70
+      },
+      "sha256": {
+        "bindings.jsonl": "8ffc1332506f0bb193d7203b79603ff7e8a2044ffdbb1c598eb935200c4133c4",
+        "events.jsonl": "567edbddc7855a72314d7ed905c3d1f3f13e950b805726bddc8afc57d095106a"
+      },
+      "source_sha256": "9b442089856d6addfaceb733ccc17f5f8fd5f79434f33414f66eb35e34ee0269",
+      "status": "completed",
+      "term_only_bound": 51,
+      "unbound": 59,
+      "witness_count": 169
+    },
+    {
+      "bound": 65,
+      "candidate_rows": 118,
+      "file": "Mathlib/NumberTheory/Divisors.lean",
+      "git_blob_sha": "8fa2b2181faacbb789cf97508845abdbfb47d129",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 65,
+        "no_unique_exact_command_match": 53
+      },
+      "sha256": {
+        "bindings.jsonl": "c2bc03f4779f9dd08bae336a3230222c5f60a964c2b47017ccb2ddb07b222c28",
+        "events.jsonl": "4143848ff94ebc9637c70fe2389d41ce910fc2f692bfdcfb6e713c518b964992"
+      },
+      "source_sha256": "125f8df74501f700d0cba372520a99ff3aa63e8c360a5f32367502037c1a6799",
+      "status": "completed",
+      "term_only_bound": 18,
+      "unbound": 53,
+      "witness_count": 216
+    },
+    {
+      "bound": 122,
+      "candidate_rows": 192,
+      "file": "Mathlib/Order/Filter/Map.lean",
+      "git_blob_sha": "d9cb53faef21f96fbd0fe6e88e45cc7c77e4b3c9",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 122,
+        "no_unique_exact_command_match": 76
+      },
+      "sha256": {
+        "bindings.jsonl": "47801b450c832a0785e7aebdcc0c7218a087a4cf00a86c205edc8251e68b2de0",
+        "events.jsonl": "8a72a7775287fdf0f05534f8df5e000aead2d05389f61510e86f365489de21e6"
+      },
+      "source_sha256": "7567e9d5c468940c9acb27796eaccc76613ad29fa074f2598ec4f26113870dd5",
+      "status": "completed",
+      "term_only_bound": 59,
+      "unbound": 70,
+      "witness_count": 292
+    },
+    {
+      "bound": 119,
+      "candidate_rows": 134,
+      "file": "Mathlib/Probability/Process/Stopping.lean",
+      "git_blob_sha": "d6dfbf9ed654514cc5be14e5b431f19d6bb49ed6",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 119,
+        "no_unique_exact_command_match": 17
+      },
+      "sha256": {
+        "bindings.jsonl": "a4f5e0edcf32f05abe439f6eca1d53cfb67ad12cbca8a5088ea3c0f5933804ab",
+        "events.jsonl": "0ba1b9891e214d1a866c769a4d7d551f862d792f16b2e959f0c332bce6f075d7"
+      },
+      "source_sha256": "489fb1e7e4f771329b9845b9f96bcc836a3faf6f8558b34e08055fc727f1188a",
+      "status": "completed",
+      "term_only_bound": 38,
+      "unbound": 15,
+      "witness_count": 230
+    },
+    {
+      "bound": 53,
+      "candidate_rows": 96,
+      "file": "Mathlib/RepresentationTheory/Homological/GroupHomology/LowDegree.lean",
+      "git_blob_sha": "f0d04cd06cbdab94509b08deca3f75d0bd6fdd08",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 53,
+        "no_unique_exact_command_match": 47
+      },
+      "sha256": {
+        "bindings.jsonl": "8ee86505ede030e515a1faa77d3889f7ec5fc8bade27d0c6c33b978d75580c5e",
+        "events.jsonl": "a2b03860d9a5cabc055a16f85f94a678fd531cd793443e6fffdbb69489585332"
+      },
+      "source_sha256": "2e180b1e61cd8deb3c6bc6627bf92fc6e1384bbc2621acbaf95742a2b011d6dd",
+      "status": "completed",
+      "term_only_bound": 10,
+      "unbound": 43,
+      "witness_count": 174
+    },
+    {
+      "bound": 118,
+      "candidate_rows": 186,
+      "file": "Mathlib/RingTheory/Valuation/Basic.lean",
+      "git_blob_sha": "09b8230da552be5a7a8146c33ff285a4fc9b9f60",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 118,
+        "no_unique_exact_command_match": 72
+      },
+      "sha256": {
+        "bindings.jsonl": "84b7c129355b59e6d98da14fe3e465b01afa9f9298ab709d2a0972b21eff40a0",
+        "events.jsonl": "20eaa9403ea57395cbf5a8de6e09bd5f10ea1c49a6e1de2056347a6d755bde9e"
+      },
+      "source_sha256": "dd76b4a426a44c2f8f7b4622b4f375107cafbd45984b0312de62160977533d8e",
+      "status": "completed",
+      "term_only_bound": 54,
+      "unbound": 68,
+      "witness_count": 276
+    },
+    {
+      "bound": 73,
+      "candidate_rows": 192,
+      "file": "Mathlib/SetTheory/Cardinal/Aleph.lean",
+      "git_blob_sha": "7a1b8c384c4ce753d09bd49b172b1301cec669dc",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 73,
+        "no_unique_exact_command_match": 121
+      },
+      "sha256": {
+        "bindings.jsonl": "7a7bbe9657e040c8972580c3a9faa6e34c873dca77b2bb7b6b19b141bcd44f9b",
+        "events.jsonl": "90912c6a9a358a3e72816fcd138713bd85a5be6d25f882d29f56fb5eaaf3bc85"
+      },
+      "source_sha256": "1d635e0860e1a20ecf3dfe50c01e587fe1f849b4684a3d777d518f1a8d6fd2d4",
+      "status": "completed",
+      "term_only_bound": 45,
+      "unbound": 119,
+      "witness_count": 302
+    },
+    {
+      "bound": 60,
+      "candidate_rows": 60,
+      "file": "Mathlib/Tactic/Ring/Common.lean",
+      "git_blob_sha": "5f05d040a53d4fbe165f666731072b2b21b276e4",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 60,
+        "no_unique_exact_command_match": 2
+      },
+      "sha256": {
+        "bindings.jsonl": "c309059233c8b478d45f602e72c2c046f99193693a30d269d7345cbfb83d055e",
+        "events.jsonl": "c20c7a5d865c9bf93af7ba8b95b6db9e37d3d2035f96ca95820496dcbe64445c"
+      },
+      "source_sha256": "de7fd356add8058d6fd974640587bef20ebeb0f5b22f2919eec912c70b80c496",
+      "status": "completed",
+      "term_only_bound": 5,
+      "unbound": 0,
+      "witness_count": 118
+    },
+    {
+      "bound": 0,
+      "candidate_rows": 214,
+      "error": "[Errno 2] No such file or directory: '/home/runner/work/_temp/checkpoints/lean-rollout-shard-4/Mathlib.Topology.MetricSpace.Pseudo.Defs/receipt.json'",
+      "file": "Mathlib/Topology/MetricSpace/Pseudo/Defs.lean",
+      "module_failure": "Lean exit 1: imp only [@nhds_eq_comap_uniformity α, Metric.uniformity_eq_comap_nhds_zero, comap_comap, dist_comm]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n\nMathlib/Topology/MetricSpace/Pseudo/Defs.lean:1262:59: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  TopologicalSpace ℝ\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n\nMathlib/Topology/MetricSpace/Pseudo/Defs.lean:1263:8: error(lean.unknownIdentifier): Unknown identifier `nhds_comap_dist`\n\nMathlib/Topology/MetricSpace/Pseudo/Defs.lean:1262:67: error: unsolved goals\nα : Type u\nβ : Type v\ninst✝ : PseudoMetricSpace α\nf : β → α\nx : Filter β\na : α\n⊢ Tendsto f x (𝓝 a) ↔ Tendsto (fun b => dist (f b) a) x (𝓝 0)\n\nMathlib/Topology/MetricSpace/Pseudo/Defs.lean:1273:23: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  TopologicalSpace ℝ\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n\nMathlib/Topology/MetricSpace/Pseudo/Defs.lean:1276:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  Tendsto ?m.46 ?m.42 (@nhds ?m.40 PseudoMetricSpace.toUniformSpace.toTopologicalSpace ?m.38)\nin the target expression\n  Tendsto f l (@nhds ℝ (?m.28 hf₀ hf₁) 0)\n\nα : Type u\ninst✝¹ : PseudoMetricSpace α\nβ : Type u_3\np : β → Prop\nf : β → ℝ\nl : Filter β\ninst✝ : l.NeBot\nhf₀ : ∀ (i : β), p i → 0 < f i\nhf₁ : ∀ᶠ (i : β) in l, p i\nhf : Tendsto f l (𝓝 0)\n⊢ ∀ ⦃ε : ℝ⦄, 0 < ε → ∃ i, p i ∧ f i ≤ ε\n\n",
+      "status": "failed_or_missing",
+      "unaudited": 214,
+      "unbound": 0
+    },
+    {
+      "bound": 0,
+      "candidate_rows": 1,
+      "file": "Mathlib/Util/SleepHeartbeats.lean",
+      "git_blob_sha": "34a8f1192e59ef802f41df23fa2373a075e4656e",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {},
+      "sha256": {
+        "bindings.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "events.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source_sha256": "40a85c53d79abbc45e09c54be9683c5a17ddf65f4e96b7482de7462da1d6c2bb",
+      "status": "completed",
+      "term_only_bound": 0,
+      "unbound": 1,
+      "witness_count": 0
+    },
+    {
+      "bound": 157,
+      "candidate_rows": 244,
+      "file": "Mathlib/Algebra/Quaternion.lean",
+      "git_blob_sha": "e0d2713b68825b63f2e1e2704501d094e77ab8de",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 157,
+        "no_unique_exact_command_match": 105
+      },
+      "sha256": {
+        "bindings.jsonl": "4dfb68ecba966c285d744ac9d3b0c99cd1a3116d132ed2eade57c360d2b88de2",
+        "events.jsonl": "17d67fa062c851c665e2bcae45eafe612b273112118a419ed4ce4658e8d70503"
+      },
+      "source_sha256": "e33e842f02302053a450ef4a5435eeb7b4ed39d0194bcb2118ae8a0b98451b37",
+      "status": "completed",
+      "term_only_bound": 120,
+      "unbound": 87,
+      "witness_count": 324
+    },
+    {
+      "bound": 60,
+      "candidate_rows": 105,
+      "file": "Mathlib/AlgebraicGeometry/AffineScheme.lean",
+      "git_blob_sha": "9154134d81b3967a0daa579746beff64a2230004",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 60,
+        "no_unique_exact_command_match": 77
+      },
+      "sha256": {
+        "bindings.jsonl": "8270826009592222bd6dbd0b29709ea3e52a42d0a4923684f9daf98261ae824e",
+        "events.jsonl": "c524d1b5bfb0f2fa6ffc4fe132dcf8eb52457803285fb7be59cfebfcd863e959"
+      },
+      "source_sha256": "b1a09067773a55ce348fead72639e3e7d2f153fce48836df85a67ab2b47a05e9",
+      "status": "completed",
+      "term_only_bound": 13,
+      "unbound": 45,
+      "witness_count": 220
+    },
+    {
+      "bound": 18,
+      "candidate_rows": 47,
+      "file": "Mathlib/AlgebraicTopology/SimplicialSet/Subcomplex.lean",
+      "git_blob_sha": "4838b86a000a8ce54401a3cdaa9906bd5bd63630",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 18,
+        "no_unique_exact_command_match": 37
+      },
+      "sha256": {
+        "bindings.jsonl": "36cb790fe8ca18f377c89f1014ff7531fb92a2306f3a767ee4f0e0368b33a3ee",
+        "events.jsonl": "56969bf27b3d98d739d54a74083bd1c8a36c01c0b472dbaf2fa6abd3dea30d13"
+      },
+      "source_sha256": "3d72f003492943fe6ed102f20aa93e5bf1e8ab842b0b6fa1be5b907197bc93af",
+      "status": "completed",
+      "term_only_bound": 4,
+      "unbound": 29,
+      "witness_count": 87
+    },
+    {
+      "bound": 148,
+      "candidate_rows": 229,
+      "file": "Mathlib/Analysis/Complex/Trigonometric.lean",
+      "git_blob_sha": "ce36dfb9a28a6d6091ff01784217f5e164ee4eff",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 148,
+        "no_unique_exact_command_match": 97
+      },
+      "sha256": {
+        "bindings.jsonl": "a92b86b9a88d427887cdd51925477a37c383590a73be05e76324dcb924004b3d",
+        "events.jsonl": "eb165a5674ebb422c2059f7a5f95f64cc77e9e5e09bcf235ce4d3192a8d874cb"
+      },
+      "source_sha256": "7ad6b8cedc2b0d68fcc13fccd8c965f6ec7427bc6c0a5da0e4a5d9953adae5c8",
+      "status": "completed",
+      "term_only_bound": 29,
+      "unbound": 81,
+      "witness_count": 445
+    },
+    {
+      "bound": 138,
+      "candidate_rows": 194,
+      "file": "Mathlib/Basic/ENNReal/Inv.lean",
+      "git_blob_sha": "647958271d3742a820efe905439318c161fbc659",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 138,
+        "no_unique_exact_command_match": 56
+      },
+      "sha256": {
+        "bindings.jsonl": "16c3b33181ba25b787dffa30b40b32ce9f66b74c88a602a154f5a9ac1d3a74d9",
+        "events.jsonl": "ad7ca9f43b65755abd36ae1c96608eb067d1a1b4c12f1a98d3f40663eb5837d4"
+      },
+      "source_sha256": "ac87a449b062172a0f5043b7a0965e1c2216c0d6aeec7e63481ec4a3c0549f98",
+      "status": "completed",
+      "term_only_bound": 38,
+      "unbound": 56,
+      "witness_count": 330
+    },
+    {
+      "bound": 56,
+      "candidate_rows": 114,
+      "file": "Mathlib/CategoryTheory/ComposableArrows/Basic.lean",
+      "git_blob_sha": "2942bd2fb71bc80b583dc704d3f40cd59f6bd604",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 56,
+        "no_unique_exact_command_match": 44
+      },
+      "sha256": {
+        "bindings.jsonl": "1afa2aa55ca85d5ad8e6399344e93f0c326147f01987bf029f471884c4efc4e2",
+        "events.jsonl": "f055a8508ca5d14fd088c12fc1582fab638ea1c33f5066d912c32b02ccf2e360"
+      },
+      "source_sha256": "59ead89b54bcd34154eb7345b1088eaf3eb312c7417c74f8cc4fee20f101345b",
+      "status": "completed",
+      "term_only_bound": 31,
+      "unbound": 58,
+      "witness_count": 143
+    },
+    {
+      "bound": 100,
+      "candidate_rows": 164,
+      "file": "Mathlib/Combinatorics/SimpleGraph/Basic.lean",
+      "git_blob_sha": "1e96c37bf06741f7c8ca49c3e0ef9b4dd42a8149",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 100,
+        "no_unique_exact_command_match": 68
+      },
+      "sha256": {
+        "bindings.jsonl": "e7272fc9ad058b54fe72064b1c873fc366e6af72074b23e561e31485c9e3b0c9",
+        "events.jsonl": "a427445e51a1ebfaf021362ac6e3fd653cc4f3f6d9545a2e6c4d5181c4485b1d"
+      },
+      "source_sha256": "e110ef937adc1e3c9742136a21e0ae1375b866288182df513a848354bea63c51",
+      "status": "completed",
+      "term_only_bound": 38,
+      "unbound": 64,
+      "witness_count": 261
+    },
+    {
+      "bound": 0,
+      "candidate_rows": 90,
+      "error": "[Errno 2] No such file or directory: '/home/runner/work/_temp/checkpoints/lean-rollout-shard-4/Mathlib.Computability.Primrec.List/receipt.json'",
+      "file": "Mathlib/Computability/Primrec/List.lean",
+      "module_failure": "Lean exit 1: Mathlib/Computability/Primrec/List.lean:115:6: error(lean.unknownIdentifier): Unknown identifier `list_foldl'`\n\nNote: A private declaration `list_foldl'` (from the current module) exists but would need to be public to access here.\n\nMathlib/Computability/Primrec/List.lean:110:25: error(lean.unknownIdentifier): Unknown identifier `list_cons'`\n\nNote: A private declaration `list_cons'` (from the current module) exists but would need to be public to access here.\n\n",
+      "status": "failed_or_missing",
+      "unaudited": 90,
+      "unbound": 0
+    },
+    {
+      "bound": 4,
+      "candidate_rows": 10,
+      "file": "Mathlib/Condensed/Light/InternallyProjective.lean",
+      "git_blob_sha": "69eac81bdab1248d4e0d03270d7fa71f9540f3ac",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 4,
+        "no_unique_exact_command_match": 6
+      },
+      "sha256": {
+        "bindings.jsonl": "e650735b639f388ba86087763fbdbefd46b8352adbf0fe244f57c8adc66b5656",
+        "events.jsonl": "63dba1a4a1daefa753b224ecfa163454336089cda20f017511a3b56deacc8fed"
+      },
+      "source_sha256": "ebd1183a95891ff09716a9f53cfe10ce7ab71fb018202ec049eba989bdd0b5ef",
+      "status": "completed",
+      "term_only_bound": 2,
+      "unbound": 6,
+      "witness_count": 18
+    },
+    {
+      "bound": 14,
+      "candidate_rows": 16,
+      "file": "Mathlib/Control/Traversable/Instances.lean",
+      "git_blob_sha": "e583a67616e214b3c7bf3da7f88c3b22b837b7f7",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 14,
+        "no_unique_exact_command_match": 7
+      },
+      "sha256": {
+        "bindings.jsonl": "792acffadb70494b32a369892837d56b5da32bbd0bb7218eb4927c46cef1b66f",
+        "events.jsonl": "49975b420f9a4cb87bcaf31fe2ffe94c6e99374293c77d5db27417a9fd0757f1"
+      },
+      "source_sha256": "8c8874980f135e6e03e1b6de6deec4fcd986ef96afec297e7bbf3c870d9822ed",
+      "status": "completed",
+      "term_only_bound": 0,
+      "unbound": 2,
+      "witness_count": 37
+    },
+    {
+      "bound": 210,
+      "candidate_rows": 247,
+      "file": "Mathlib/Data/Set/Card.lean",
+      "git_blob_sha": "c0b4101e1d2ea5b2a07b5af844572107d9be0b15",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 210,
+        "no_unique_exact_command_match": 37
+      },
+      "sha256": {
+        "bindings.jsonl": "23f550c94f3bbd91f8293842d40ac295420464944940d572ff0f6a6dd2b8d127",
+        "events.jsonl": "833d9645a4d79c86062fd8c4f3e10a33dd62e91a47e9a7cfb47aa79e900faf4b"
+      },
+      "source_sha256": "46e0951bec7892c6dd4bbcfa9c7ef28b181a412a534281f41fb7e404bcb5f4f9",
+      "status": "completed",
+      "term_only_bound": 48,
+      "unbound": 37,
+      "witness_count": 441
+    },
+    {
+      "bound": 47,
+      "candidate_rows": 51,
+      "file": "Mathlib/Dynamics/HittingTime.lean",
+      "git_blob_sha": "e04f6f7dd3b3b404367950ab5faf6adf03476461",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 47,
+        "no_unique_exact_command_match": 4
+      },
+      "sha256": {
+        "bindings.jsonl": "be4de3f763c73c955783100ba2c5416aa8bf984475a275bd18db6444416311ba",
+        "events.jsonl": "471bab14f313df25b91a502c02b400b178cd358996440c82653e962e54cb37c6"
+      },
+      "source_sha256": "34e72e2315c30e0acaf247bc0e7e883e2658ebdcd70fd43e71f14dba18bc644b",
+      "status": "completed",
+      "term_only_bound": 13,
+      "unbound": 4,
+      "witness_count": 88
+    },
+    {
+      "bound": 78,
+      "candidate_rows": 98,
+      "file": "Mathlib/FieldTheory/Relrank.lean",
+      "git_blob_sha": "c26cf032632494dc03c959f7de62a2fdffec195f",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 78,
+        "no_unique_exact_command_match": 44
+      },
+      "sha256": {
+        "bindings.jsonl": "34b183090b3e5a32c40750b2cef4c97d3994f5e0054043c0ae09601a610a9282",
+        "events.jsonl": "04ccf2fe5fe1e92d81a1be992452cdf0d045fb003dedb4aabf84defccef314c9"
+      },
+      "source_sha256": "85300627e6429e412c87bb3ccfec20bc080f2be13d2c82ced43c34361eafd422",
+      "status": "completed",
+      "term_only_bound": 24,
+      "unbound": 20,
+      "witness_count": 195
+    },
+    {
+      "bound": 122,
+      "candidate_rows": 145,
+      "file": "Mathlib/Geometry/Manifold/IsManifold/ExtChartAt.lean",
+      "git_blob_sha": "c7e4c6e0a108c47c16f891ca391575366ea6ef4d",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 122,
+        "no_unique_exact_command_match": 24
+      },
+      "sha256": {
+        "bindings.jsonl": "88d061851068af1c4128f9727f70291fae28081a8739440693ad7535d5c30b91",
+        "events.jsonl": "bdc8f3aea7588d99c8f596a80cef36a23ebd1999eb196c5eae8867cbb506a0c0"
+      },
+      "source_sha256": "25563ac18772098ca697f3aca6c367735f98e93171159ec2966edb5872ed93bc",
+      "status": "completed",
+      "term_only_bound": 42,
+      "unbound": 23,
+      "witness_count": 242
+    },
+    {
+      "bound": 73,
+      "candidate_rows": 110,
+      "file": "Mathlib/GroupTheory/Perm/Cycle/Basic.lean",
+      "git_blob_sha": "8e9c4c22d2af3809c5fb52e2b397aab90d3bb8bf",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 73,
+        "no_unique_exact_command_match": 38
+      },
+      "sha256": {
+        "bindings.jsonl": "4211886a6293dbd1b89eefae65b7392eb76f01be6b60e553e69435b1f8755198",
+        "events.jsonl": "c6b2df593f3875708dbfa42855f76bd7d2724059c830dbb9acbfd63d1f561bfc"
+      },
+      "source_sha256": "fd9ccbfe2536903b5f1c1e015c0301f9109e472ec206c77737c4e37d4d62d39b",
+      "status": "completed",
+      "term_only_bound": 20,
+      "unbound": 37,
+      "witness_count": 195
+    },
+    {
+      "bound": 13,
+      "candidate_rows": 25,
+      "file": "Mathlib/InformationTheory/KullbackLeibler/KLFun.lean",
+      "git_blob_sha": "23861e498d92efdc2e8748002277b6701a1e548a",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 13,
+        "no_unique_exact_command_match": 12
+      },
+      "sha256": {
+        "bindings.jsonl": "5db644bfbf129734975b9652c5e136bb31b52322e4d16b7b18c512047471eb8b",
+        "events.jsonl": "ea925ae19171fc381b4aa7a1513d6226653a39c0fea89c2cf082733fe1696dd6"
+      },
+      "source_sha256": "3e47c9655e227e4946b436c70ec02fb204f0d62a63687af19942b40b0dab0ea1",
+      "status": "completed",
+      "term_only_bound": 1,
+      "unbound": 12,
+      "witness_count": 43
+    },
+    {
+      "bound": 47,
+      "candidate_rows": 133,
+      "file": "Mathlib/LinearAlgebra/AffineSpace/AffineSubspace/Basic.lean",
+      "git_blob_sha": "4dcfbbb88ef3d7a904408cbb97ca8c03212784f4",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 47,
+        "no_unique_exact_command_match": 89
+      },
+      "sha256": {
+        "bindings.jsonl": "fc30f2c18d9c1e126a09d2031286144e7280c664c481e1527b4caaab5e1df859",
+        "events.jsonl": "9c2d986303a76a54e248d1371f824cfe5b9c09943c0cb5e09c23a6b88bc0849e"
+      },
+      "source_sha256": "542c5f54ff62cb5762a7d13f7c5886e977c07f673477e403dda38a38391bf579",
+      "status": "completed",
+      "term_only_bound": 19,
+      "unbound": 86,
+      "witness_count": 219
+    },
+    {
+      "bound": 97,
+      "candidate_rows": 135,
+      "file": "Mathlib/Logic/Relation.lean",
+      "git_blob_sha": "9aeb2391583ec3e064463c49e8156bb25fbb5fc3",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 97,
+        "no_unique_exact_command_match": 61
+      },
+      "sha256": {
+        "bindings.jsonl": "037cc58f7d7bde5f08f48427a5b7a8b7949eaf0543161a2429191a2c2c669f62",
+        "events.jsonl": "9d4c6d56f540a2f3ccf04f2fa3c95cf422a6b3eabf3336dad55769788bede689"
+      },
+      "source_sha256": "73aacff228478a4159d62b54c946dc3552814e478e78bb155a62fcc2229110d2",
+      "status": "completed",
+      "term_only_bound": 50,
+      "unbound": 38,
+      "witness_count": 235
+    },
+    {
+      "bound": 98,
+      "candidate_rows": 185,
+      "file": "Mathlib/MeasureTheory/MeasurableSpace/Constructions.lean",
+      "git_blob_sha": "ac21c6d1b134169aebb485760201d71b8d42cef7",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 98,
+        "no_unique_exact_command_match": 97
+      },
+      "sha256": {
+        "bindings.jsonl": "a97af52c86f6ea439d56b9267cc191b086870fb2d80816c3c240e6cf59fb683d",
+        "events.jsonl": "80f4b8da8385b51bed5f7829026fb96e2fdebc6654358f72e19f05bb06ce40c8"
+      },
+      "source_sha256": "dff4b04839d0e98c48266d45a3c36b211307ca37408ba7fcb031cba42120498d",
+      "status": "completed",
+      "term_only_bound": 59,
+      "unbound": 87,
+      "witness_count": 270
+    },
+    {
+      "bound": 16,
+      "candidate_rows": 83,
+      "file": "Mathlib/ModelTheory/Basic.lean",
+      "git_blob_sha": "edae7f4184a4db867f2a040f4b94c11006e78343",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 16,
+        "no_unique_exact_command_match": 87
+      },
+      "sha256": {
+        "bindings.jsonl": "634274eca1a4773ab1fef8b231cde72e7e12ba4461501bc4e60ff343a3db5bf9",
+        "events.jsonl": "cbd3111e876a6940d906b4a2b38917d134b69a0bc8f1ad2ee2e59f34e09f17d9"
+      },
+      "source_sha256": "2ce62fa487eb5c48950d71539910468dd20339d549d58ad5ef71bee5f99d6602",
+      "status": "completed",
+      "term_only_bound": 8,
+      "unbound": 67,
+      "witness_count": 123
+    },
+    {
+      "bound": 73,
+      "candidate_rows": 113,
+      "file": "Mathlib/NumberTheory/Padics/PadicNumbers.lean",
+      "git_blob_sha": "4656ee50494f645c19dd2ec5af82ff5bc4ccdff3",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 73,
+        "no_unique_exact_command_match": 46
+      },
+      "sha256": {
+        "bindings.jsonl": "07e7167ea14e8ad09212ba4cda662537cd7e50ca07df072447158f18c979fc82",
+        "events.jsonl": "df3de5fefb75bbc459a57d381298210190281a07a6ba43e008124893fd2b9ac3"
+      },
+      "source_sha256": "093758bfbeff81df9d0c225aac5fbc9715e6a3e1409e9691c43ae925e7264e4b",
+      "status": "completed",
+      "term_only_bound": 10,
+      "unbound": 40,
+      "witness_count": 214
+    },
+    {
+      "bound": 12,
+      "candidate_rows": 180,
+      "file": "Mathlib/Order/Interval/Finset/Fin.lean",
+      "git_blob_sha": "040a3030d429463e1fcb4446f9c43dca2d35d4b8",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 12,
+        "no_unique_exact_command_match": 168
+      },
+      "sha256": {
+        "bindings.jsonl": "b5ea391ac6269a7ba0abe24e6d45e791b62beb254bf6f7d37e153e5940f335f1",
+        "events.jsonl": "b025830df4890e7b6cab03b50f0b7dfe99b2e6cfa44bab469110629298f08a64"
+      },
+      "source_sha256": "c57750ee3301cb69dbb82fdd4d211b78148193ed7f3a8f797dc300f518f857dc",
+      "status": "completed",
+      "term_only_bound": 0,
+      "unbound": 168,
+      "witness_count": 299
+    },
+    {
+      "bound": 67,
+      "candidate_rows": 88,
+      "file": "Mathlib/Probability/Independence/Conditional.lean",
+      "git_blob_sha": "71a2fcbcc5153eee214b0b48fa6a1a126fce36ec",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 67,
+        "no_unique_exact_command_match": 21
+      },
+      "sha256": {
+        "bindings.jsonl": "6876c05323320615b13e8f726f7e94dd349c7287808ae3676fd6d4cbe8be5711",
+        "events.jsonl": "1d59ea748a7ea0c3795c5b16200d15b47f96a9a24896fc0aebb36c26ff5ec011"
+      },
+      "source_sha256": "3245cf647cfb15fbde3bdc0801a85ff3e49d15390711b8497b9bf3d269fb5a35",
+      "status": "completed",
+      "term_only_bound": 46,
+      "unbound": 21,
+      "witness_count": 121
+    },
+    {
+      "bound": 59,
+      "candidate_rows": 92,
+      "file": "Mathlib/RepresentationTheory/Rep/Basic.lean",
+      "git_blob_sha": "844b5f46dbb6cb20909826d5b0c18a8712d4c7db",
+      "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+      "native_name_classification": {
+        "bound": 59,
+        "no_unique_exact_command_match": 61
+      },
+      "sha256": {
+        "bindings.jsonl": "20c638596f0feb56bd020fef32e62fbea0cd013f07523f645b5f174e23084161",
+        "events.jsonl": "b1a3b5fea95c1b6c251181dbb001fbfcdcea80cf0073d9d120cee029dcc3ec71"
+      },
+      "source_sha256": "dff47f2eac6d6d107153b8b0860d9074263183a3256c6ff57dc503c716a8ab74",
+      "status": "completed",
+      "term_only_bound": 45,
+      "unbound": 33,
+      "witness_count": 148
+    }
+  ],
+  "plan_sha256": "0ec639296e8ff5a49af5bc9f325a629e6222dc02e9c7881aa096563f7d3c1238",
+  "policy": "mathlib4_exact_witness_rollout_v1",
+  "proof_constant_edges": 217789,
+  "runner_sha256": "a818e5780f9387966af2c0e1e3f9c369a80ab87e3a0c22ff641988806306cb28",
+  "shards": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "standalone_replay": false,
+  "term_only_bound": 3231,
+  "total_archive_modules": 7683,
+  "total_archive_rows": 192614,
+  "total_shards": 481,
+  "type_constant_edges": 109980,
+  "unaudited_rows": 318,
+  "unbound_rows": 4726,
+  "upstream_commit": "e6a7f414813163f9588500eb7eb4fa0bce139429"
+}
