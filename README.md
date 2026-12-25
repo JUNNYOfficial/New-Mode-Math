@@ -24,7 +24,9 @@
 
 **对外发布范围：** [独立 HF 重建分支](https://huggingface.co/datasets/AperLumen/theorem-proving-corpus/tree/rebuild-51531814313/rebuild-51531814313)，commit `4f0628c241be2095ad528dd8499dd933af101e2b`，实际回读 65,181 条 CC0 Metamath（58,663 train / 3,259 validation / 3,259 test）。HF main 未替换，全量混合许可候选未发布。
 
-Lean 原生对齐试点：[工作流](.github/workflows/native-lean-binding.yml) 使用固定源码、重建候选归档 SHA-256 与原生 elaboration 的声明字节边界，要求语句、证明及来源行严格匹配才输出独立证据，并提取 kernel 表达式直接常量引用。未匹配、无 tactic 事件或歧义记录不升级验证状态。直接常量不是完整传递依赖或公理审计，原项目 elaboration 也不同于抽取后独立重放。本试点尚无成功回执，不能以计划覆盖代替实测覆盖。
+Lean 原生对齐试点：[工作流](.github/workflows/native-lean-binding.yml) 使用固定源码、重建候选归档 SHA-256 与原生 elaboration 的声明字节边界，要求语句、证明及来源行严格匹配才输出独立证据，并提取 kernel 表达式直接常量引用。未匹配、无 tactic 事件或歧义记录不升级验证状态。直接常量不是完整传递依赖或公理审计，原项目 elaboration 也不同于抽取后独立重放。11 模块试点已成功（[运行 #51563931776](https://github.com/JUNNYOfficial/New-Mode-Math/actions/runs/51563931776)，[版本化回执](data/provenance/mathlib4-native-binding-51563931776.json)）：568 条候选、267 条精确绑定（47.01%）、5,363 条证明直接常量引用和 2,505 条类型直接常量引用。其余 301 条候选未获得绑定证据，不推定证明错误；267 条也不计入独立脚本重放的 verified 视图。
+
+**P0 全量原生对齐扩展**：[分片工作流](.github/workflows/native-lean-rollout.yml) 按固定归档 SHA-256 确定性分配 7,683 个源文件、192,614 条候选至 481 个分片（每片最多 16 文件）；先执行 0–5 号分片，计划 96 个模块、12,170 条候选。新版额外采集 term InfoTree 证据，覆盖非 tactic 的证明候选；每个模块保留原生证据与原始源码，严格重新绑定，合并验证 Git blob、哈希及 ID。每轮将已绑定、未绑定、未审计分开汇总到 `data/provenance/lean-native-rollout/`；失败不隐瞒。支持通过 `start_shard` / `shard_count`（最多 48 片）分批执行，以及 `resume_run_id` 复用同版本已核对的模块回执。后续批次和独立证明重放仍未完成；不得将计划视作实际验证结果。
 
 ## 数据与来源
 

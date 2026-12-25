@@ -1,0 +1,185 @@
+name: Mathlib4 exact native witness rollout
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/native-lean-rollout.yml'
+      - 'src/native_lean_rollout.py'
+      - 'scripts/lean_native/BoundaryWitnesses.lean'
+  workflow_dispatch:
+    inputs:
+      start_shard:
+        type: number
+        default: 0
+      shard_count:
+        type: number
+        default: 6
+      resume_run_id:
+        type: string
+        required: false
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: lean-native-rollout
+  cancel-in-progress: false
+env:
+  START: ${{ inputs.start_shard || 0 }}
+  COUNT: ${{ inputs.shard_count || 6 }}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            configs
+            src
+            schema
+            scripts/lean_native
+            tests
+      - uses: actions/download-artifact@v4
+        with:
+          name: reclean-mathlib4-attempt-1
+          run-id: 51464476308
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/candidate
+      - name: Validate deterministic archive plan
+        id: plan
+        run: |
+          python3 -m unittest discover -s tests -p 'test_native_lean_rollout.py'
+          matrix=$(python3 -m src.native_lean_rollout matrix --archive "$RUNNER_TEMP/candidate/mathlib4.jsonl.gz" --start "$START" --count "$COUNT")
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+  shard:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            configs
+            src
+            schema
+            scripts/lean_native
+      - uses: actions/checkout@v4
+        with:
+          repository: leanprover-community/mathlib4
+          ref: e6a7f414813163f9588500eb7eb4fa0bce139429
+          path: _mathlib
+          persist-credentials: false
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: _mathlib
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: reclean-mathlib4-attempt-1
+          run-id: 51464476308
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/candidate
+      - uses: actions/download-artifact@v4
+        if: inputs.resume_run_id != ''
+        continue-on-error: true
+        with:
+          name: lean-rollout-shard-${{ matrix.shard }}
+          run-id: ${{ inputs.resume_run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/resume
+      - name: Download dependency cache for assigned sources
+        run: |
+          set -euo pipefail
+          python3 -m src.native_lean_rollout files --archive "$RUNNER_TEMP/candidate/mathlib4.jsonl.gz" --shard "$SHARD" > "$RUNNER_TEMP/modules.txt"
+          mapfile -t modules < "$RUNNER_TEMP/modules.txt"
+          cd _mathlib
+          lake exe cache get "${modules[@]}"
+      - name: Elaborate and checkpoint each source independently
+        run: |
+          python3 -m src.native_lean_rollout run --archive "$RUNNER_TEMP/candidate/mathlib4.jsonl.gz" --shard "$SHARD" --project _mathlib --out "$RUNNER_TEMP/checkpoint" --resume "$RUNNER_TEMP/resume"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lean-rollout-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/checkpoint/
+          if-no-files-found: warn
+          overwrite: true
+          retention-days: 30
+  merge:
+    needs: [plan, shard]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            configs
+            src
+            schema
+            scripts/lean_native
+            data/provenance
+      - uses: actions/checkout@v4
+        with:
+          repository: leanprover-community/mathlib4
+          ref: e6a7f414813163f9588500eb7eb4fa0bce139429
+          path: _mathlib
+          persist-credentials: false
+          sparse-checkout: |
+            Mathlib
+      - uses: actions/download-artifact@v4
+        with:
+          name: reclean-mathlib4-attempt-1
+          run-id: 51464476308
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/candidate
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: lean-rollout-shard-*
+          path: ${{ runner.temp }}/checkpoints
+      - name: Independently verify exact bindings and count all planned rows
+        run: |
+          python3 -m src.native_lean_rollout merge --archive "$RUNNER_TEMP/candidate/mathlib4.jsonl.gz" --start "$START" --count "$COUNT" --project _mathlib --checkpoints "$RUNNER_TEMP/checkpoints" --out "$RUNNER_TEMP/merged"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-rollout-merged
+          path: ${{ runner.temp }}/merged/
+          overwrite: true
+          retention-days: 30
+      - name: Persist small audit receipt on main
+        if: github.ref == 'refs/heads/main' && github.repository == 'JUNNYOfficial/New-Mode-Math'
+        run: |
+          set -euo pipefail
+          dir="data/provenance/lean-native-rollout"
+          mkdir -p "$dir"
+          cp "$RUNNER_TEMP/merged/summary.json" "$dir/run-$GITHUB_RUN_ID.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$dir/run-$GITHUB_RUN_ID.json"
+          if ! git diff --cached --quiet; then
+            git commit -m "Record native Lean rollout audit $GITHUB_RUN_ID"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Fail closed if any assigned module is unaccounted by native elaboration
+        run: |
+          python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["complete_selected_shards"], "Partial native audit; inspect saved receipt"' "$RUNNER_TEMP/merged/summary.json"
