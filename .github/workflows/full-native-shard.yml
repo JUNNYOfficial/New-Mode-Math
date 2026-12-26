@@ -1,0 +1,68 @@
+name: Full native shard worker
+on:
+  workflow_call:
+    inputs:
+      shard:
+        required: true
+        type: number
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      SHARD: ${{ inputs.shard }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: leanprover-community/mathlib4
+          ref: e6a7f414813163f9588500eb7eb4fa0bce139429
+          path: _mathlib
+          persist-credentials: false
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: _mathlib
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: reclean-mathlib4-attempt-1
+          run-id: 51464476308
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/candidate
+      - name: Fetch source dependencies
+        run: |
+          set -euo pipefail
+          python3 -m src.native_lean_rollout files --archive "$RUNNER_TEMP/candidate/mathlib4.jsonl.gz" --shard "$SHARD" > "$RUNNER_TEMP/modules.txt"
+          mapfile -t modules < "$RUNNER_TEMP/modules.txt"
+          cd _mathlib
+          lake exe cache get "${modules[@]}"
+      - name: Extract and verify shard
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/checkpoints"
+          python3 -m src.native_lean_rollout run --archive "$RUNNER_TEMP/candidate/mathlib4.jsonl.gz" --shard "$SHARD" --project _mathlib --out "$RUNNER_TEMP/checkpoints/lean-rollout-shard-$SHARD"
+          python3 -m src.native_lean_rollout merge --archive "$RUNNER_TEMP/candidate/mathlib4.jsonl.gz" --start "$SHARD" --count 1 --project _mathlib --checkpoints "$RUNNER_TEMP/checkpoints" --out "$RUNNER_TEMP/merged"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-native-checkpoint-${{ inputs.shard }}
+          path: ${{ runner.temp }}/checkpoints/
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-native-summary-${{ inputs.shard }}
+          path: ${{ runner.temp }}/merged/
+          if-no-files-found: warn
+          retention-days: 30
