@@ -1,0 +1,59 @@
+{
+  "policy": "exact_archive_context_replay_v1",
+  "mathlib_commit": "e6a7f414813163f9588500eb7eb4fa0bce139429",
+  "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+  "archive_sha256": "67948da62ff6b2bfdf2245f04a8b69c1354e0cb1bee053d38a2d425dd3986d9b",
+  "lake_manifest_sha256": "9b9a15f25da3271e750132480ff2d3e7edcee3570b13cb7ef60e907bb5e55527",
+  "runner_sha256": "54b07dc2dcc5b8a108b54ae0115751f6ccca3fe8e794783adab8f23ab255227c",
+  "results_sha256": "07f943b5b939ca9b8b867aa2d065f0e44605aa8c30d9397ed071e687a7fa6f43",
+  "question_manifest_sha256": "c2ceec261d7c80fa3f8df6b1bc9027238951936f4dfd053b40710efec776d9ef",
+  "modules": [
+    {
+      "module": "Mathlib/Data/Nat/Basic.lean",
+      "source_sha256": "81338d6c9bebfcab63b60a51edebf7d764d3359df164fbe1afa1bdfee387de01",
+      "candidate_rows": 14,
+      "exact_matches": 5,
+      "exit_code": 0
+    },
+    {
+      "module": "Mathlib/Data/Bool/Basic.lean",
+      "source_sha256": "0dc8182b2230201cf42dea4f12ded845b1b46f072e6c40dd43ec5ac8bfd88903",
+      "candidate_rows": 49,
+      "exact_matches": 43,
+      "exit_code": 0
+    },
+    {
+      "module": "Mathlib/Data/Int/Basic.lean",
+      "source_sha256": "236e53c3c61c46998469f28d10ac18c1bd52c9323cadac7212c727572ce2ec45",
+      "candidate_rows": 8,
+      "exact_matches": 5,
+      "exit_code": 0
+    },
+    {
+      "module": "Mathlib/Data/Fin/Basic.lean",
+      "source_sha256": "2534fa5923ad976465134fc78e896ad2d25093dd01d287626afa801ea628d680",
+      "candidate_rows": 48,
+      "exact_matches": 30,
+      "exit_code": 0
+    },
+    {
+      "module": "Mathlib/Data/List/Basic.lean",
+      "source_sha256": "31b9ac4defc2e476451de1b7b0850a4d50627b89f5912b983298047932441c20",
+      "candidate_rows": 147,
+      "exact_matches": 49,
+      "exit_code": 0
+    },
+    {
+      "module": "Mathlib/Data/Option/Basic.lean",
+      "source_sha256": "29f399c3c42c570eb37a99fe7c41431706817de1d9c741ac5050cc38aaf23f59",
+      "candidate_rows": 33,
+      "exact_matches": 17,
+      "exit_code": 0
+    }
+  ],
+  "counts": {
+    "no_unique_exact_match": 150,
+    "replayed_standard_axioms": 149
+  },
+  "scope": "archived proof substituted into original module; imports and preceding declarations retained"
+}

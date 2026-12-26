@@ -59,3 +59,33 @@ python -m src.refine_questions --splits data/splits \
 python -m src.check_question_views data/second-pass/questions
 python -m src.check_question_views data/second-pass/questions-v2 --refined
 ```
+
+## Native Lean context replay pilot
+
+The [pilot receipt](native-replay-pilot/summary.json) and
+[per-record results](native-replay-pilot/results.jsonl) cover six explicitly
+listed Mathlib modules. The runner substitutes exact archived proof text into
+the pinned original module, retaining its imports and preceding declarations.
+It compiles the rewritten source and checks each named declaration with
+`#print axioms`. Only `propext`, `Classical.choice`, and `Quot.sound` are
+accepted. A successful result establishes replay in this original context.
+It does not establish a standalone script or prove that every v2 question
+has been replayed. Unmatched source text remains unverified.
+
+Use Lean 4.37.0 and a clean Mathlib checkout at
+`e6a7f414813163f9588500eb7eb4fa0bce139429` with its pinned Lake
+dependencies and cache. For the pilot modules, fetch the corresponding
+`lake exe cache get` entries first. The runner checks the checkout and
+dependency revisions.
+
+```bash
+python -m src.replay_lean_archive --project /path/to/mathlib4 \
+  --archive data/processed/mathlib4.jsonl.gz --questions data/second-pass/questions-v2 \
+  --module Mathlib/Data/Nat/Basic.lean --module Mathlib/Data/Bool/Basic.lean \
+  --module Mathlib/Data/Int/Basic.lean --module Mathlib/Data/Fin/Basic.lean \
+  --module Mathlib/Data/List/Basic.lean --module Mathlib/Data/Option/Basic.lean \
+  --out /tmp/native-replay-pilot
+```
+
+The namespace mapping currently supports the six pilot modules. Expanding
+coverage requires resolving declaration names in each additional module.
