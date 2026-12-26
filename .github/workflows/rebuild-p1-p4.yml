@@ -164,7 +164,13 @@ jobs:
           git add "$dir"
           git diff --cached --quiet && exit 0
           git commit -m "Archive rebuilt corpus P1-P4 receipts for run ${GITHUB_RUN_ID}"
-          git push origin HEAD:main
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            if [ "$attempt" -lt 3 ]; then sleep $((attempt * 2)); fi
+          done
+          echo "Unable to push audit receipts after three attempts" >&2
+          exit 1
   native-source:
     runs-on: ubuntu-latest
     timeout-minutes: 350
