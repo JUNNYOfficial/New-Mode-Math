@@ -64,28 +64,16 @@ jobs:
     needs: [plan, shard, shard_second]
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v4
+        continue-on-error: true
         with:
           pattern: full-native-summary-*
           path: summaries
       - name: Check coverage and summarize
-        run: |
-          python3 - <<'PY'
-          import json
-          from pathlib import Path
-          reports = [json.loads(p.read_text()) for p in Path("summaries").rglob("summary.json")]
-          seen = [i for r in reports for i in r["shards"]]
-          assert len(seen) == len(set(seen)), "duplicate shards"
-          keys = ["candidate_rows_selected", "bound_rows", "unbound_rows", "unaudited_rows",
-                  "term_only_bound", "proof_constant_edges", "type_constant_edges"]
-          result = {k: sum(r[k] for r in reports) for k in keys}
-          result["missing_shards"] = sorted(set(range(481)) - set(seen))
-          result["complete"] = len(seen) == 481 and all(r["complete_selected_shards"] for r in reports)
-          result["standalone_replay"] = False
-          print(json.dumps(result, indent=2))
-          Path("summary.json").write_text(json.dumps(result, indent=2))
-          assert result["complete"] and result["candidate_rows_selected"] == 192614, "partial audit"
-          PY
+        run: python3 -m src.native_aggregate summaries summary.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
