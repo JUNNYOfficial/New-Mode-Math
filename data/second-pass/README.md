@@ -89,3 +89,25 @@ python -m src.replay_lean_archive --project /path/to/mathlib4 \
 
 The namespace mapping currently supports the six pilot modules. Expanding
 coverage requires resolving declaration names in each additional module.
+
+## Diagnosing unmatched native replay rows
+
+The [variant receipt](native-replay-variants/summary.json) diagnoses the 150
+unmatched pilot records. Eight exact source proofs had valid Lean names
+containing `!` or `?` that the original name filter rejected. The variant
+runner replayed them successfully. Fourteen archived proofs contained a
+trailing command after the exact source proof prefix. The prefix was replayed
+in the original module context and is exported as a separate
+[repair view](native-replay-variants/repairs.jsonl), with parent IDs and hashes.
+The original records retain their prior status.
+
+The remaining 126 records match only after whitespace normalization of the
+statement, and two have mismatched or ambiguous statements. They remain
+unverified because Lean layout can affect meaning. See the
+[per-record diagnostics](native-replay-variants/results.jsonl).
+
+```bash
+python -m src.replay_lean_variants --project /path/to/mathlib4 \
+  --archive data/processed/mathlib4.jsonl.gz --questions data/second-pass/questions-v2 \
+  --prior data/second-pass/native-replay-pilot --out /tmp/native-replay-variants
+```

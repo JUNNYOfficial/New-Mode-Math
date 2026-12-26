@@ -1,0 +1,27 @@
+{
+  "policy": "exact_statement_source_prefix_repair_v1",
+  "mathlib_commit": "e6a7f414813163f9588500eb7eb4fa0bce139429",
+  "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+  "archive_sha256": "67948da62ff6b2bfdf2245f04a8b69c1354e0cb1bee053d38a2d425dd3986d9b",
+  "lake_manifest_sha256": "9b9a15f25da3271e750132480ff2d3e7edcee3570b13cb7ef60e907bb5e55527",
+  "runner_sha256": "fbae8e9fc5698089b032e7ccaec19a6d7cba5c4544ee19b0c3766c1cf870f5de",
+  "replay_runner_sha256": "54b07dc2dcc5b8a108b54ae0115751f6ccca3fe8e794783adab8f23ab255227c",
+  "prior_results_sha256": "07f943b5b939ca9b8b867aa2d065f0e44605aa8c30d9397ed071e687a7fa6f43",
+  "question_manifest_sha256": "c2ceec261d7c80fa3f8df6b1bc9027238951936f4dfd053b40710efec776d9ef",
+  "results_sha256": "4722baed0f1a76327c55d5069c66f92373577e5888192b2a56547755620e1923",
+  "rows": 150,
+  "repairs_sha256": "20c6c644320e39802aab7fc08284eff02d220596a32cc1e872b49c53548e3e7b",
+  "repair_rows": 14,
+  "diagnoses": {
+    "normalized_statement_only": 126,
+    "boundary_prefix_repair": 14,
+    "statement_mismatch_or_ambiguous": 2,
+    "exact_source_proof": 8
+  },
+  "statuses": {
+    "unverified": 128,
+    "repaired_prefix_replayed": 14,
+    "exact_name_replayed": 8
+  },
+  "scope": "exact-name replay and derived proof prefixes in original module context"
+}
