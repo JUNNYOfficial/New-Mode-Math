@@ -1,6 +1,12 @@
 name: Mathlib4 full native witness audit
 on:
   workflow_dispatch:
+    inputs:
+      resume_run_id:
+        description: Optional previous full audit run ID for validated checkpoint reuse
+        required: false
+        type: string
+        default: ''
 permissions:
   contents: read
   actions: read
@@ -49,6 +55,7 @@ jobs:
     uses: ./.github/workflows/full-native-shard.yml
     with:
       shard: ${{ matrix.shard }}
+      resume_run_id: ${{ inputs.resume_run_id || '' }}
   shard_second:
     needs: plan
     strategy:
@@ -59,6 +66,7 @@ jobs:
     uses: ./.github/workflows/full-native-shard.yml
     with:
       shard: ${{ matrix.shard }}
+      resume_run_id: ${{ inputs.resume_run_id || '' }}
   aggregate:
     if: always() && needs.plan.result == 'success'
     needs: [plan, shard, shard_second]
