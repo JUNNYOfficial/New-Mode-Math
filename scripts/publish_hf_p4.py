@@ -92,6 +92,17 @@ def load_check(files,expected):
         if set(split.unique("verification"))!={"native_metamath"}:raise ValueError("unexpected verification status")
     return counts
 
+def progress(stage, **details):
+    target = os.environ.get("HF_PUBLISH_PROGRESS")
+    if not target:
+        return
+    path = Path(target)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps({"stage": stage, **details}, indent=2) + "\n")
+    temporary.replace(path)
+
+
 def publish(p4):
     from huggingface_hub import HfApi,hf_hub_download
     token=os.environ.get("HF_TOKEN")
@@ -116,12 +127,14 @@ def publish(p4):
                 local=hf_hub_download(REPO,path,repo_type="dataset",revision=previous,token=token)
                 if q.digest(Path(local))!=sha:raise RuntimeError("Existing P4 file differs; refusing to overwrite "+path)
             else:missing.append(path)
+        progress("prepared", repo=REPO, branch=BRANCH, previous_commit=previous, missing_files=len(missing))
         if missing:
             commit=api.upload_folder(repo_id=REPO,repo_type="dataset",folder_path=dest,path_in_repo=FOLDER,
                 revision=BRANCH,parent_commit=previous,allow_patterns=[Path(p).name for p in missing],
                 commit_message="Publish dependency-ordered CC0 Metamath P4.0.0")
             revision=commit.oid
         else:revision=previous
+        progress("uploaded_verify_pending", repo=REPO, branch=BRANCH, commit=revision)
         remote_files=set(api.list_repo_files(REPO,repo_type="dataset",revision=revision))
         downloaded={}
         for path,sha in expected.items():
@@ -134,6 +147,7 @@ def publish(p4):
         after=api.repo_info(REPO,repo_type="dataset",revision="main").sha
         result={"repo":REPO,"branch":BRANCH,"commit":revision,"dataset_counts":remote_counts,"verified_files":len(expected),
                 "main_unchanged":after==main,"url":f"https://huggingface.co/datasets/{REPO}/tree/{BRANCH}/{FOLDER}"}
+        progress("verified", repo=REPO, branch=BRANCH, commit=revision, verified_files=len(expected))
         print("HF_P4_RELEASE_VERIFIED "+json.dumps(result,sort_keys=True),flush=True)
         job_summary=os.environ.get("GITHUB_STEP_SUMMARY")
         if job_summary:
