@@ -37,3 +37,25 @@ Only formal statements and source imports are exported. No solutions are
 generated. The included license applies to this imported view. Rebuild from
 a clean checkout of that revision using `python -m src.putnam_questions
 --project /path/to/PutnamBench --out /tmp/putnam-questions`.
+
+## Named-declaration questions (v2)
+
+The original question view also includes contextual Lean goals and records
+whose license label needs review. The v2 view in `questions-v2/` requires a
+named theorem or lemma with an explicit outer type, excludes embedded
+assignments and placeholders, and requires a declared license label.
+This conservative rule also excludes legitimate declarations containing
+`:=` in their types. Imports and local context may still be needed.
+
+Token fingerprints remove declaration names, comments, and formatting while
+preserving string literals. They are used for exact token overlap checks
+against non-training partitions and PutnamBench. They cannot establish
+semantic equivalence. No native proof replay has been performed.
+
+```bash
+python -m src.refine_questions --splits data/splits \
+  --first-pass data/second-pass/questions \
+  --putnam data/second-pass/putnambench/putnambench-lean4.jsonl.gz --out /tmp/questions-v2
+python -m src.check_question_views data/second-pass/questions
+python -m src.check_question_views data/second-pass/questions-v2 --refined
+```
