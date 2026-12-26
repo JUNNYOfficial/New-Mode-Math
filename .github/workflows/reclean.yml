@@ -1,0 +1,83 @@
+name: Reclean corpus
+on:
+  push:
+    branches: [reclean/p1-run]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pyarrow numpy pandas
+      - run: python -m unittest discover -s tests
+      - name: Rebuild and audit
+        run: |
+          python -u - <<'PY'
+          import json, gzip, shutil
+          from pathlib import Path
+          from src import pipeline, stats, split, export_hf, stages
+          from src.download import download
+          from src.registry import get_dataset
+          old = json.loads(Path('data/stats.json').read_text())['datasets']
+          root = Path('data/processed')
+          root.rename('baseline')
+          root.mkdir()
+          modes = {}
+          for name, prior in old.items():
+              d = get_dataset(name)
+              target = root / (name + '.jsonl.gz')
+              status = download([name])[name]
+              print(name, status)
+              raw = Path('data/raw') / name / d['raw_path']
+              options = {'require_proof': prior['with_proof'] == prior['records']}
+              if status['status'] == 'ok' and raw.exists():
+                  tmp = target.with_suffix('')
+                  result = pipeline.clean(d, raw, tmp, options=options)
+                  print(result)
+                  if not result['output.records']:
+                      raise ValueError(name)
+                  with tmp.open('rb') as f, gzip.open(target,'wb') as out:
+                      shutil.copyfileobj(f,out)
+                  tmp.unlink()
+                  modes[name] = 'raw'
+              else:
+                  modes[name] = 'processed'
+                  with gzip.open(Path('baseline') / target.name,'rt') as f, gzip.open(target,'wt') as out:
+                      rows = map(json.loads, f)
+                      report = {}
+                      for stage in stages.STAGE_ORDER:
+                          rows = stages.run_stage(stage,rows,report,options)
+                      for row in rows:
+                          print(json.dumps(row,ensure_ascii=False),file=out)
+                      print(report)
+              print(name, modes[name])
+          Path('data/modes.json').write_text(json.dumps(modes,indent=2))
+          stats.main()
+          split.main()
+          counts = export_hf.export()
+          summary = json.loads(Path('data/stats.json').read_text())
+          assert set(summary['datasets']) == set(old)
+          assert counts['all'] == summary['total_records'] == json.loads(Path('data/splits/meta.json').read_text())['total']
+          for name, entry in summary['datasets'].items():
+              assert entry['records'] == counts[name] > 0
+              print(name, old[name]['records'], '->', counts[name])
+          print(counts, summary['datasets']['afp']['field'], modes)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reclean-p1
+          retention-days: 7
+          path: |
+            data/processed/
+            data/stats.json
+            data/modes.json
+            data/splits/
+            data/hf/dataset_info.json
