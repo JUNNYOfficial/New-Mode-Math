@@ -2,6 +2,10 @@ name: Full native shard worker
 on:
   workflow_call:
     inputs:
+      resume_run_id:
+        required: false
+        type: string
+        default: ''
       shard:
         required: true
         type: number
@@ -46,11 +50,20 @@ jobs:
           mapfile -t modules < "$RUNNER_TEMP/modules.txt"
           cd _mathlib
           lake exe cache get "${modules[@]}"
+      - name: Fetch optional checkpoint from previous run
+        if: inputs.resume_run_id != ''
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: full-native-checkpoint-${{ inputs.shard }}
+          run-id: ${{ inputs.resume_run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/resume
       - name: Extract and verify shard
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/checkpoints"
-          python3 -m src.native_lean_rollout run --archive "$RUNNER_TEMP/candidate/mathlib4.jsonl.gz" --shard "$SHARD" --project _mathlib --out "$RUNNER_TEMP/checkpoints/lean-rollout-shard-$SHARD"
+          python3 -m src.native_lean_rollout run --archive "$RUNNER_TEMP/candidate/mathlib4.jsonl.gz" --shard "$SHARD" --project _mathlib --out "$RUNNER_TEMP/checkpoints/lean-rollout-shard-$SHARD" --resume "$RUNNER_TEMP/resume/lean-rollout-shard-$SHARD"
           python3 -m src.native_lean_rollout merge --archive "$RUNNER_TEMP/candidate/mathlib4.jsonl.gz" --start "$SHARD" --count 1 --project _mathlib --checkpoints "$RUNNER_TEMP/checkpoints" --out "$RUNNER_TEMP/merged"
       - uses: actions/upload-artifact@v4
         if: always()
@@ -66,3 +79,23 @@ jobs:
           path: ${{ runner.temp }}/merged/
           if-no-files-found: warn
           retention-days: 30
+      - name: Fail if native module coverage is incomplete
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          report = json.loads((Path(os.environ["RUNNER_TEMP"]) / "merged/summary.json").read_text())
+          shard = int(os.environ["SHARD"])
+          if report["shards"] != [shard]:
+              raise SystemExit(f"Unexpected shard identity: {report['shards']}")
+          if report["candidate_rows_selected"] != sum(report[k] for k in (
+              "bound_rows", "unbound_rows", "unaudited_rows"
+          )):
+              raise SystemExit("Candidate accounting mismatch")
+          if not report["complete_selected_shards"] or report["unaudited_rows"]:
+              failed = [m["file"] for m in report["modules"] if m["status"] != "completed"]
+              print("Incomplete modules:", json.dumps(failed))
+              raise SystemExit(f"Shard {shard} is incomplete; inspect uploaded summary and checkpoints")
+          PY
