@@ -17,7 +17,7 @@ def classify(statement, proof):
     if not isinstance(proof, str):
         return "invalid_proof_type"
     # The Lean adapter masks comments and strings before token checks.
-    clean = mask(proof).strip()
+    clean = mask(proof, strings=True).strip()
     if re.search(r"(?<![\w'])\b(?:sorry|admit)\b(?![\w'])", clean):
         return "explicit_placeholder"
     if clean in ("", "by", ":=", ":= by", "begin"):
