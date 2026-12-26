@@ -33,3 +33,8 @@ jobs:
 
       - name: Verify stats generation
         run: python3 -m src stats
+
+      - name: Verify question manifests and refined records
+        run: |
+          python3 -m src.check_question_views data/second-pass/questions
+          python3 -m src.check_question_views data/second-pass/questions-v2 --refined

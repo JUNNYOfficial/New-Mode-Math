@@ -1,0 +1,92 @@
+{
+  "partition": "train",
+  "rows": 204167,
+  "shards": {
+    "train-000.jsonl.gz": {
+      "rows": 10000,
+      "sha256": "e0b48dd807376af83e64a52449f69c1ff12237a9e8ee2af576ee597719b9aec4"
+    },
+    "train-001.jsonl.gz": {
+      "rows": 10000,
+      "sha256": "9f375145b948de6b5b40c6ca27289668ad7cf265ef767a46ac2d2ed072f05239"
+    },
+    "train-002.jsonl.gz": {
+      "rows": 10000,
+      "sha256": "91c4b3f7bb61eef7478f339ec24d682dc262bb3125837bf16acdd73c032ebccd"
+    },
+    "train-003.jsonl.gz": {
+      "rows": 10000,
+      "sha256": "126440d38f82c0b3186ad502def9df71f66f7b8def27303ac06a4439dce87d94"
+    },
+    "train-004.jsonl.gz": {
+      "rows": 10000,
+      "sha256": "37d4c4c4a029d869737a4362e58a6dc612f6d33108c5677d974debbfe1d65699"
+    },
+    "train-005.jsonl.gz": {
+      "rows": 10000,
+      "sha256": "6dca78dcb1c746f44ac75110244270cf5749e03901c8cf9808e83d0cd2e55ce1"
+    },
+    "train-006.jsonl.gz": {
+      "rows": 10000,
+      "sha256": "e7f0afe7f94ef3af5b40533c38a2994252c76a835dbbc9c83e1bddbacea111e0"
+    },
+    "train-007.jsonl.gz": {
+      "rows": 10000,
+      "sha256": "c03e59623d393f08db9ca4f0235f4edfb02631d1adcf65138a432b2bc5d8c684"
+    },
+    "train-008.jsonl.gz": {
+      "rows": 10000,
+      "sha256": "5bfddf89ce111719f8a3a3348036dd9191e80a2c0a9fe18acf2cfc017f3a758b"
+    },
+    "train-009.jsonl.gz": {
+      "rows": 10000,
+      "sha256": "30bd91112073647dac77c4bbc5128f626c25ed87c3f8e0969917e0272863f280"
+    },
+    "train-010.jsonl.gz": {
+      "rows": 10000,
+      "sha256": "542b062a732ad1cc5e4fbae871bbbf21c63c3975e971bbb2c2f4a80e4c950067"
+    },
+    "train-011.jsonl.gz": {
+      "rows": 10000,
+      "sha256": "2dab81cfd670ed40d4ef730f5e15a4bf26d4e99884a6eaac9f3f0115713c06d4"
+    },
+    "train-012.jsonl.gz": {
+      "rows": 10000,
+      "sha256": "0544989b44ed47c7102445a64024925fd0fe4895ce6273b51406731d79cf52f9"
+    },
+    "train-013.jsonl.gz": {
+      "rows": 10000,
+      "sha256": "85e0811de785082840476a94b3c5325a55565fb5b3062cc4b2209db11aae5535"
+    },
+    "train-014.jsonl.gz": {
+      "rows": 10000,
+      "sha256": "45aab33f9ae71e3a020ab80224e612f806591fce391fc7b32cf8c6cfc2874228"
+    },
+    "train-015.jsonl.gz": {
+      "rows": 10000,
+      "sha256": "c3c546258049497b7105917ba997926329be94bb8bf54b566e08dad9d1021197"
+    },
+    "train-016.jsonl.gz": {
+      "rows": 10000,
+      "sha256": "bffbe34e56dd46b6719556b0193ffbd5a43327c7ce44129a937beda9526712cb"
+    },
+    "train-017.jsonl.gz": {
+      "rows": 10000,
+      "sha256": "d3dbde38559b3970a6bd2a7e2cf07cbbea7dd4682d30c7917f8d3ec91ced93d8"
+    },
+    "train-018.jsonl.gz": {
+      "rows": 10000,
+      "sha256": "523bfecfdd59e2b9e73afd26e65ef5a5a3f3a8f476f2367ffb9c7940d537574b"
+    },
+    "train-019.jsonl.gz": {
+      "rows": 10000,
+      "sha256": "f471de16711d90ee7040cab78664f468141245d89650cfd01a1af6255e6a5d83"
+    },
+    "train-020.jsonl.gz": {
+      "rows": 4167,
+      "sha256": "dec89757f3df9ac684f9f2113c4cd56ef8ba8b56f95045036d6fbd434b9babc8"
+    }
+  },
+  "proof_verification": "unverified",
+  "source": "structural second pass; exact normalized overlap excluded"
+}

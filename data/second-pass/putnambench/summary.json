@@ -1,0 +1,7 @@
+{
+  "source": "https://github.com/trishullab/PutnamBench",
+  "revision": "5fb50bbcdc24954889e571005dee91c199384360",
+  "questions": 672,
+  "partition": "evaluation",
+  "native_verification": false
+}

@@ -1,0 +1,314 @@
+{
+  "policy": "structural_second_pass_v1",
+  "counts": {
+    "dataset:afp:complete_structure": 126033,
+    "dataset:afp:review": 157023,
+    "complete_structure": 885858,
+    "proof:present_unverified": 982362,
+    "review": 357338,
+    "dataset:coq-facts-props-proofs:complete_structure": 165677,
+    "dataset:coq-facts-props-proofs:review": 301,
+    "dataset:hol-light:review": 35647,
+    "dataset:hol4:review": 59568,
+    "dataset:isetmm:complete_structure": 16544,
+    "dataset:isetmm:review": 2,
+    "dataset:isetmm:incomplete": 49,
+    "incomplete": 706,
+    "dataset:lean-github:complete_structure": 21005,
+    "dataset:lean-github:incomplete": 4,
+    "dataset:lean-workbook:complete_structure": 139565,
+    "dataset:lean-workbook:incomplete": 323,
+    "dataset:lean-workbook:review": 326,
+    "proof:missing": 225399,
+    "dataset:leandojo:complete_structure": 97713,
+    "dataset:leandojo:incomplete": 14,
+    "dataset:mathcomp:complete_structure": 16018,
+    "dataset:mathcomp:review": 36,
+    "dataset:mathlib:complete_structure": 70446,
+    "dataset:mathlib:incomplete": 2,
+    "dataset:mathlib4:complete_structure": 183731,
+    "dataset:mizar-mml:review": 76840,
+    "dataset:naturalproofs:review": 27588,
+    "dataset:setmm:complete_structure": 48271,
+    "dataset:setmm:review": 4,
+    "dataset:setmm:incomplete": 312,
+    "dataset:minif2f:complete_structure": 489,
+    "dataset:proofnet:complete_structure": 366,
+    "dataset:proofnet:review": 1,
+    "dataset:proofnet:incomplete": 2,
+    "dataset:leandojo:review": 2,
+    "proof:suspected_boundary_contamination": 36141
+  },
+  "sources": {
+    "train-000.jsonl.gz": {
+      "partition": "train",
+      "source_sha256": "640ea038dd02c54c9e5a84acbaf58d0399b6e41cc94ddec5e0395d0ba106aab6",
+      "audit_sha256": "63047f3557322b4eab29559219916e32b50902a14d63304052e1ae4bb6508a02",
+      "counts": {
+        "complete_structure": 44182,
+        "proof:present_unverified": 100000,
+        "review": 55818
+      }
+    },
+    "train-001.jsonl.gz": {
+      "partition": "train",
+      "source_sha256": "c2de92675c0af0461ed13459bda77ac3c21fa6b0a27559a7358d2b53ac62e93f",
+      "audit_sha256": "d84f17f75d780c353f22d13c1d46c7e83cb11157ab1d977cada6fcd93e273dfb",
+      "counts": {
+        "complete_structure": 44044,
+        "proof:present_unverified": 100000,
+        "review": 55956
+      }
+    },
+    "train-002.jsonl.gz": {
+      "partition": "train",
+      "source_sha256": "aae6cbbbac78ebe40df62853466a2a5bfd4aede8c091d8417be26bb171ef5335",
+      "audit_sha256": "9ab4acd954a44f715faa5a85ac5e5a90a66291f6511d758b516376ab62b881da",
+      "counts": {
+        "complete_structure": 70486,
+        "proof:present_unverified": 100000,
+        "review": 29514
+      }
+    },
+    "train-003.jsonl.gz": {
+      "partition": "train",
+      "source_sha256": "f5f9dd6f3909f96ef6e1310199927b5fb9dabac72fd0916619cbddbd1fe2c50a",
+      "audit_sha256": "0a1d3fa66677d1bdea544c078d40d4fd36370c75c337e48e9cadd97734169b6c",
+      "counts": {
+        "complete_structure": 99835,
+        "proof:present_unverified": 100000,
+        "review": 165
+      }
+    },
+    "train-004.jsonl.gz": {
+      "partition": "train",
+      "source_sha256": "9b4460476cb72de23485ed4c6b8a01b9f7bba599adf88728a84e8c5ffa20dedf",
+      "audit_sha256": "8bcdccb442a7bcbad086fdc7fa5ee4297caf08dbb6e2ba5caf98d6756b24551a",
+      "counts": {
+        "complete_structure": 4212,
+        "proof:present_unverified": 50000,
+        "review": 45788
+      }
+    },
+    "train-005.jsonl.gz": {
+      "partition": "train",
+      "source_sha256": "0d4274bc0219ca4d12d38af4b873e1f5f65465f6854ad6e40b3990faa776d8d9",
+      "audit_sha256": "2f197819c515de7c594270e713bda71d0e3362089434c8d1630453866934115c",
+      "counts": {
+        "review": 39967,
+        "proof:present_unverified": 50000,
+        "complete_structure": 10001,
+        "incomplete": 32
+      }
+    },
+    "train-006.jsonl.gz": {
+      "partition": "train",
+      "source_sha256": "d6a3f80350e4dea67cab84c0ef7c7edeeb0b7759a8bac64eda5ce9f901f7a574",
+      "audit_sha256": "99c2cf310527757cc7773d3faf6b56f9a9ef276b83a4520c12f3276b33074408",
+      "counts": {
+        "complete_structure": 49879,
+        "proof:present_unverified": 26043,
+        "incomplete": 85,
+        "proof:missing": 23956,
+        "review": 35
+      }
+    },
+    "train-007.jsonl.gz": {
+      "partition": "train",
+      "source_sha256": "456f873c1b6caa686b693cc4012ef57f53f58285c86979c634c648256dce5b90",
+      "audit_sha256": "9ca14e1e92618c301c14344c6e6baed4865c7ffe9ff8288540eed8bc661a6f31",
+      "counts": {
+        "complete_structure": 49773,
+        "proof:missing": 45418,
+        "proof:present_unverified": 4579,
+        "incomplete": 119,
+        "review": 105
+      }
+    },
+    "train-008.jsonl.gz": {
+      "partition": "train",
+      "source_sha256": "f1f4072d6a14109b1a34303ef5949ed419b46a620c2d8a5f759c4c820bebc99a",
+      "audit_sha256": "2269b0cfd01c24d65720e0d08c6418869fd56b3eec267beb3cbe87ab98832dde",
+      "counts": {
+        "complete_structure": 99730,
+        "proof:missing": 95209,
+        "proof:present_unverified": 4785,
+        "incomplete": 108,
+        "review": 156
+      }
+    },
+    "train-009.jsonl.gz": {
+      "partition": "train",
+      "source_sha256": "42278d8effc355ac634190ebca481b2e8624611f4f5de1d02ad0bc0fef0adebe",
+      "audit_sha256": "fee91f6d715e3cdcbc97fb1a3ad56b62b54e6df7a15bcf713a679818ff871659",
+      "counts": {
+        "complete_structure": 88939,
+        "proof:missing": 37991,
+        "proof:present_unverified": 50990,
+        "incomplete": 9,
+        "review": 33
+      }
+    },
+    "train-010.jsonl.gz": {
+      "partition": "train",
+      "source_sha256": "98c04f2ee8e8a579fa5a8dde3be4ab0cff3a82e062988a92e0d814e5e3374101",
+      "audit_sha256": "b394e8e3e63242bc426a2a5ad90b21a31a945759b55abb173e480e9d103b1205",
+      "counts": {
+        "complete_structure": 81198,
+        "proof:present_unverified": 81198
+      }
+    },
+    "train-011.jsonl.gz": {
+      "partition": "train",
+      "source_sha256": "5abe7e56856c678e021119c68a3eac4905de1a8b95f2d48de714dcb54f39cea9",
+      "audit_sha256": "ea2f57dd4b9dfdebb974255b7d073d6b2b813c6f225f093d7748193a6519c1c6",
+      "counts": {
+        "complete_structure": 41885,
+        "proof:present_unverified": 41885
+      }
+    },
+    "train-012.jsonl.gz": {
+      "partition": "train",
+      "source_sha256": "333ce65d818183cb5892a20287a17c38094e0925627b30a9bb3656e3ac8c9fd6",
+      "audit_sha256": "ac64c80ca82b5b4e604f1c9f3aaef6d20f67566357c876cc2698ee9d3961d6aa",
+      "counts": {
+        "complete_structure": 25601,
+        "proof:present_unverified": 43989,
+        "review": 18388
+      }
+    },
+    "train-013.jsonl.gz": {
+      "partition": "train",
+      "source_sha256": "8665744b947ae01835c4df9d1cdf39671362b7b0cd9c08d49cdb3caa271a8d27",
+      "audit_sha256": "1ed993e6410ad90b7570cc216f18edf3c9bae423ecc14f3485d214bfa74e2b2b",
+      "counts": {
+        "review": 25000,
+        "proof:present_unverified": 25000
+      }
+    },
+    "train-014.jsonl.gz": {
+      "partition": "train",
+      "source_sha256": "84fc370d48f08410e57988ef8250235e7b6208fc4e75deedaedafc57bc974ab2",
+      "audit_sha256": "44af2d7490765918d7c77bf34fee66c9790b178c15411b3cad72f1315d294c49",
+      "counts": {
+        "review": 25000,
+        "proof:present_unverified": 25000
+      }
+    },
+    "train-015.jsonl.gz": {
+      "partition": "train",
+      "source_sha256": "463036b80b283e1570c492e1f80cc66dda3a831f7082974b6e528a709b577e72",
+      "audit_sha256": "9ddc441359d3df5721aede87b0141fe10cf0f3d9c71ffa18c756c71ba04ea2be",
+      "counts": {
+        "review": 25000,
+        "proof:present_unverified": 25000
+      }
+    },
+    "train-016.jsonl.gz": {
+      "partition": "train",
+      "source_sha256": "e061b087c262edba6a86b594f6c0fd762e8f5c620174ed9d5e53f6e039014adc",
+      "audit_sha256": "9a5fb613184ed98658d7bb3fa3eed67c204f6b7e3bd4f268eee041494b7948c8",
+      "counts": {
+        "review": 647,
+        "proof:present_unverified": 24666,
+        "complete_structure": 23892,
+        "incomplete": 127
+      }
+    },
+    "train-017.jsonl.gz": {
+      "partition": "train",
+      "source_sha256": "fbf8d48fac4b054e2370c35a7de63af0dab8f5e6ea6f5341d0bda58b8689cbce",
+      "audit_sha256": "58b92dca370a01db077b60205cd89a6b62d4d7ce26dce018a83bf74e31a3fdee",
+      "counts": {
+        "complete_structure": 19502,
+        "proof:present_unverified": 19656,
+        "incomplete": 152,
+        "review": 2
+      }
+    },
+    "valid.jsonl.gz": {
+      "partition": "valid",
+      "source_sha256": "2afd5a4eeb4f5cdfe60602c7e70a0c22c667e8cd93f3506a0ef0b5780d856604",
+      "audit_sha256": "a800bad3bb5b58f53e5bc768dd4cc6e6801ed179d941a062cb1f34e8cca7d05d",
+      "counts": {
+        "review": 17883,
+        "proof:present_unverified": 48543,
+        "complete_structure": 41860,
+        "incomplete": 31,
+        "proof:missing": 11231
+      }
+    },
+    "test.jsonl.gz": {
+      "partition": "test",
+      "source_sha256": "5242749cfe5133c117ebf2a6e8e429e7aa25f7864c58e29f368c481593f6ca9f",
+      "audit_sha256": "5f7bf2aa26ffbcdb7bd89c66bee1169199de66bc3caad086eb634c695ceda4e8",
+      "counts": {
+        "complete_structure": 41734,
+        "proof:present_unverified": 48395,
+        "review": 17878,
+        "incomplete": 39,
+        "proof:missing": 11256
+      }
+    },
+    "benchmark_valid.jsonl.gz": {
+      "partition": "benchmark_valid",
+      "source_sha256": "58a403145bc5afb0136b331a777c564a8d32512b3341e7d1326322cab6a89c07",
+      "audit_sha256": "5e24cea17cb814ef92cf2b57f22621caa0018a21c19eb02c158adf482b37f653",
+      "counts": {
+        "complete_structure": 428,
+        "proof:missing": 162,
+        "proof:present_unverified": 266
+      }
+    },
+    "benchmark_test.jsonl.gz": {
+      "partition": "benchmark_test",
+      "source_sha256": "226ce1d84adb74c9def3ada6127f966189f75331f41c8e2a93f1519ac9746f4f",
+      "audit_sha256": "e1a2595795cd83c423a1dd3470d463722953cfaf0ba1fe8b0f8bad78f2865af2",
+      "counts": {
+        "complete_structure": 427,
+        "proof:present_unverified": 258,
+        "proof:missing": 172,
+        "review": 1,
+        "incomplete": 2
+      }
+    },
+    "quarantine-000.jsonl.gz": {
+      "partition": "quarantine",
+      "source_sha256": "fce992f7a9bf245843ec7ca78eac2ad1c909aa1fb5f88a6d4d26530b9add8671",
+      "audit_sha256": "edb73da379ee31b316c5fc471168b1b24e2d97ce79ff886a494088d668ada679",
+      "counts": {
+        "complete_structure": 19996,
+        "proof:missing": 4,
+        "proof:present_unverified": 6484,
+        "review": 2,
+        "proof:suspected_boundary_contamination": 13512,
+        "incomplete": 2
+      }
+    },
+    "quarantine-001.jsonl.gz": {
+      "partition": "quarantine",
+      "source_sha256": "552832ab81da3278ff63dc724b16d10c377309da9371360701d52337c1896caf",
+      "audit_sha256": "c3f3b2c1413169d68d5236b039c9a0686e7aaedfab5b72b434f215122643f457",
+      "counts": {
+        "complete_structure": 20000,
+        "proof:suspected_boundary_contamination": 16108,
+        "proof:present_unverified": 3892
+      }
+    },
+    "quarantine-002.jsonl.gz": {
+      "partition": "quarantine",
+      "source_sha256": "924c1cb35faa4ac9036c108ac192375ff3c0358ffe3ff9d3697479a235212e76",
+      "audit_sha256": "49afe747dd47850979e561dd87ac5ffb7e1d4c5b58eb9d7667ca754a4bc767fb",
+      "counts": {
+        "complete_structure": 8254,
+        "proof:suspected_boundary_contamination": 6521,
+        "proof:present_unverified": 1733
+      }
+    }
+  },
+  "limitations": [
+    "complete_structure is a lexical result, not semantic validity or proof verification",
+    "neighborhood rarity is a review signal only",
+    "original partitions and records are preserved"
+  ]
+}
