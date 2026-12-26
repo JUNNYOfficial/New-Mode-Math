@@ -71,7 +71,11 @@ jobs:
           for lib in ("mathlib","mathlib4"):
               native[lib]=read(temp/"native"/("native-source-"+lib)/"receipt.json") or {"status":"missing_or_cancelled"}
           save("native-source-builds.json",native)
-          result={"workflow_run":int(os.environ["PARENT_RUN"]),"pipeline_commit":os.environ["PARENT_COMMIT"],
+          required=["p1-split-audit.json","p4-audit.json","candidate-dataset-info.json"]
+          missing=[name for name in required if name not in values]
+          if hf is None: missing.append("hf-receipt.json")
+          missing.extend("native-source-"+lib for lib,v in native.items() if v.get("status") != "compiled")
+          result={"missing_required_receipts":missing,"workflow_run":int(os.environ["PARENT_RUN"]),"pipeline_commit":os.environ["PARENT_COMMIT"],
                   "workflow_conclusion":os.environ["PARENT_CONCLUSION"],
                   "candidate_total":values.get("candidate-dataset-info.json",{}).get("total_num_rows"),
                   "p1_split_audit":values.get("p1-split-audit.json"),
@@ -91,4 +95,25 @@ jobs:
           git add "$dir"
           git diff --cached --quiet && exit 0
           git commit -m "Finalize rebuild audit and native source results for run ${PARENT_RUN}"
-          git push origin HEAD:main
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            if [ "$attempt" -lt 3 ]; then sleep $((attempt * 2)); fi
+          done
+          echo "Unable to push audit receipts after three attempts" >&2
+          exit 1
+      - name: Check receipts for successful parent runs
+        if: always()
+        env:
+          PARENT_RUN: ${{ github.event.workflow_run.id }}
+          PARENT_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          if os.environ["PARENT_CONCLUSION"] == "success":
+              p = Path("data/provenance") / ("rebuild-" + os.environ["PARENT_RUN"]) / "final-status.json"
+              missing = json.loads(p.read_text())["missing_required_receipts"]
+              if missing:
+                  raise SystemExit("Successful parent has missing receipts: " + ", ".join(missing))
+          PY
