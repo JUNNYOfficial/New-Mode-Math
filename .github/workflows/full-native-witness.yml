@@ -1,0 +1,94 @@
+name: Mathlib4 full native witness audit
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: mathlib4-full-native-witness
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      first: ${{ steps.plan.outputs.first }}
+      second: ${{ steps.plan.outputs.second }}
+      total: ${{ steps.plan.outputs.total }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: reclean-mathlib4-attempt-1
+          run-id: 51464476308
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/candidate
+      - id: plan
+        run: |
+          python3 - <<'PY'
+          import os
+          from src.native_lean_rollout import load_plan
+          from pathlib import Path
+          groups, shards, digest = load_plan(Path(os.environ["RUNNER_TEMP"])/"candidate/mathlib4.jsonl.gz")
+          import json
+          n = len(shards)
+          assert n == 481
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              print("first=" + json.dumps(list(range(0, 241))), file=f)
+              print("second=" + json.dumps(list(range(241, n))), file=f)
+              print("total=" + str(n), file=f)
+          PY
+  shard:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.first) }}
+    uses: ./.github/workflows/full-native-shard.yml
+    with:
+      shard: ${{ matrix.shard }}
+  shard_second:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.second) }}
+    uses: ./.github/workflows/full-native-shard.yml
+    with:
+      shard: ${{ matrix.shard }}
+  aggregate:
+    if: always() && needs.plan.result == 'success'
+    needs: [plan, shard, shard_second]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: full-native-summary-*
+          path: summaries
+      - name: Check coverage and summarize
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          reports = [json.loads(p.read_text()) for p in Path("summaries").rglob("summary.json")]
+          seen = [i for r in reports for i in r["shards"]]
+          assert len(seen) == len(set(seen)), "duplicate shards"
+          keys = ["candidate_rows_selected", "bound_rows", "unbound_rows", "unaudited_rows",
+                  "term_only_bound", "proof_constant_edges", "type_constant_edges"]
+          result = {k: sum(r[k] for r in reports) for k in keys}
+          result["missing_shards"] = sorted(set(range(481)) - set(seen))
+          result["complete"] = len(seen) == 481 and all(r["complete_selected_shards"] for r in reports)
+          result["standalone_replay"] = False
+          print(json.dumps(result, indent=2))
+          Path("summary.json").write_text(json.dumps(result, indent=2))
+          assert result["complete"] and result["candidate_rows_selected"] == 192614, "partial audit"
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-native-summary-total
+          path: summary.json
+          if-no-files-found: warn
