@@ -1,0 +1,61 @@
+name: Publish Lean audit 52008058647
+on:
+  push:
+    branches: ['release/lean-audit-52008058647']
+    paths: ['.github/lean-release/**', '.github/workflows/publish-lean-audit-52008058647.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: hf-lean-52008058647
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'JUNNYOfficial/New-Mode-Math'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/lean-release
+            src
+            configs
+            schema
+            scripts/lean_native
+            data/second-pass
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install huggingface_hub==0.34.4 pyarrow==19.0.1
+      - uses: actions/checkout@v4
+        with:
+          repository: leanprover-community/mathlib3
+          ref: 65a1391a0106c9204fe45bc73a039f056558cb83
+          path: upstream/mathlib
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: leanprover-community/mathlib4
+          ref: e6a7f414813163f9588500eb7eb4fa0bce139429
+          path: upstream/mathlib4
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: reclean-mathlib4-attempt-1
+          run-id: 51464476308
+          github-token: ${{ github.token }}
+          path: candidate
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: full-native-summary-*
+          run-id: 52008058647
+          github-token: ${{ github.token }}
+          path: reports
+      - name: Verify provenance and reconcile all candidates
+        run: PYTHONPATH=. python .github/lean-release/build.py
+      - name: Publish isolated revision and verify the uploaded files
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python .github/lean-release/publish.py
