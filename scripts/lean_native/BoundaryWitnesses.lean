@@ -9,19 +9,13 @@ private def span (stx : Syntax) : Option (Nat × Nat) := do
 
 /- Syntactic constant references in the kernel proof/type expression.
    Projection structure names are recorded as well; this is direct, not transitive. -/
-private partial def constants (e : Expr) (acc : Std.HashSet Name) : Std.HashSet Name :=
-  match e with
-  | .const n _ => acc.insert n
-  | .app f a => constants a (constants f acc)
-  | .lam _ t b _ => constants b (constants t acc)
-  | .forallE _ t b _ => constants b (constants t acc)
-  | .letE _ t v b _ => constants b (constants v (constants t acc))
-  | .mdata _ b => constants b acc
-  | .proj n _ b => constants b (acc.insert n)
-  | _ => acc
-
-private def names (e : Expr) : Array String :=
-  (constants e {}).toArray.map Name.toString
+private def names (e : Expr) : IO (Array String) := do
+  let acc ← IO.mkRef ({} : Std.HashSet Name)
+  e.forEach fun sub => do
+    match sub with
+    | .const n _ | .proj n _ _ => acc.modify (·.insert n)
+    | _ => pure ()
+  return (← acc.get).toArray.map Name.toString
 
 /- A term event also witnesses declarations whose proof is not a tactic block.
    Keep at most one event per declaration, innermost command and event kind;
@@ -62,8 +56,8 @@ private partial def visit (tree : InfoTree) (outer : Option ContextInfo)
                     ("full_name", toJson decl.toString),
                     ("start_byte", toJson a), ("end_byte", toJson b),
                     ("command_spans", toJson (spans.map fun (x,y) => #[x,y])),
-                    ("proof_constants", toJson (names thm.value)),
-                    ("type_constants", toJson (names thm.type))]).compress
+                    ("proof_constants", toJson (← names thm.value)),
+                    ("type_constants", toJson (← names thm.type))]).compress
                   count := count + 1
     for child in children do
       count := count + (← visit child (info.updateContext? outer) spans env out seen)
@@ -77,9 +71,10 @@ unsafe def main (args : List String) : IO UInt32 := do
   let sourceText ← IO.FS.readFile source
   let inputCtx := Parser.mkInputContext sourceText source
   let (header, ps, messages) ← Parser.parseHeader inputCtx
-  let (env, messages) ← processHeader header {} messages inputCtx
-  let env := env.setMainModule moduleName.toName
-  let state ← IO.processCommands inputCtx ps (Command.mkState env messages {})
+  let opts := ({} : Options) |>.setBool `autoImplicit false |>.set `maxSynthPendingDepth (3 : Nat)
+  let opts := Elab.async.set opts true
+  let (env, messages) ← processHeader header opts messages inputCtx (mainModule := moduleName.toName)
+  let state ← IO.processCommands inputCtx ps (Command.mkState env messages opts)
   if state.commandState.messages.hasErrors then
     for message in state.commandState.messages.toList do
       IO.eprintln (← message.toString)

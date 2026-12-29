@@ -482,3 +482,13 @@ python -m unittest discover -s tests -t .
 
 ProofNet 的旧记录缺少来源文件，使用固定上游版本的 [官方 ID 分区清单](configs/proofnet_splits.json) 还原；新 JSONL 提取保留来源文件。当前归档包含 ProofNet 官方 371 题中的 369 题；另外两道无自然语言证明的题目随分区清单的 `missing_from_cleaned_corpus` 提供，仅作为评测补充，不计入全量归档或训练集。污染检查也包括这两题。
 
+
+### Mathlib4 具名记录的公理依赖检查
+
+在固定的 Mathlib4 检出目录中准备 Lean 4.37.0 和对应模块的编译缓存。输入为已完成源码对齐的 named.jsonl.gz，每行需要唯一的 id、完整声明名 full_name 和 source.file。请使用可信的本地编译产物和全新的输出目录。
+
+```bash
+python -m src.audit_native_axioms /path/to/mathlib4 /path/to/named.jsonl.gz /tmp/axioms --size 1200
+```
+
+按模块分组，逐条确认 Lean 环境中的声明为定理且所属模块与源码一致，再用 Lean.collectAxioms 获取传递依赖。all.jsonl.gz 保存逐条结果，report.json 记录输入和输出摘要及覆盖范围。缺少模块、重复 ID、归属错误、漏行或使用 propext、Quot.sound、Classical.choice 以外的公理都会使命令失败。只在命令成功且报告条数符合预期时使用结果。检查会导入目标模块，不能代替独立脚本重放。

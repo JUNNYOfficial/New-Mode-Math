@@ -179,7 +179,7 @@ def run(project, archive, shard, out, resume=None):
                 with (d/"native.log").open("w") as log:
                     proc=subprocess.run(["lake","env","lean","--run",str(EXTRACTOR),file,
                                     module_name(file),str(events)],cwd=project,
-                                   stdout=log,stderr=subprocess.STDOUT,check=False,timeout=300)
+                                   stdout=log,stderr=subprocess.STDOUT,check=False,timeout=1200)
                 if proc.returncode:
                     raise RuntimeError(f"Lean exit {proc.returncode}: "+(d/"native.log").read_text(errors="replace")[-1600:])
                 native=read_rows(events)
