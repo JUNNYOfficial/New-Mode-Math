@@ -492,3 +492,12 @@ python -m src.audit_native_axioms /path/to/mathlib4 /path/to/named.jsonl.gz /tmp
 ```
 
 按模块分组，逐条确认 Lean 环境中的声明为定理且所属模块与源码一致，再用 Lean.collectAxioms 获取传递依赖。all.jsonl.gz 保存逐条结果，report.json 记录输入和输出摘要及覆盖范围。缺少模块、重复 ID、归属错误、漏行或使用 propext、Quot.sound、Classical.choice 以外的公理都会使命令失败。只在命令成功且报告条数符合预期时使用结果。检查会导入目标模块，不能代替独立脚本重放。
+
+### 校对 Lean 4 导入列表
+
+在固定版本的 Mathlib4 根目录执行下列命令，REPO 指向本仓库。输出保留显式导入的顺序、可见性、meta 和 all 标志，不添加隐式 Init。与数据集 imports 对比时使用每个条目的 module 字段。模块依赖可帮助准备重放环境，仍须重建命名空间、变量及同文件前置声明。
+
+```bash
+git ls-tree -r --name-only HEAD Mathlib | grep '\.lean$' > /tmp/mathlib-source-files.txt
+lean --run "$REPO/scripts/lean_native/ReadImports.lean" /tmp/mathlib-source-files.txt > /tmp/mathlib-imports.jsonl
+```

@@ -69,6 +69,23 @@ def mask(text: str, strings: bool = False) -> str:
     return "".join(result)
 
 
+def import_names(text: str, lean3: bool = False) -> list[str]:
+    """Read only the header. Lean 4 module visibility modifiers are not names."""
+    imports = []
+    for line in mask(text, strings=True).splitlines():
+        line = line.strip()
+        if not line or line in ("prelude", "module"):
+            continue
+        if lean3:
+            match = re.fullmatch(r"import\s+(.+)", line)
+        else:
+            match = re.fullmatch(r"(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?(.+)", line)
+        if not match:
+            break
+        imports.extend(match[1].split())
+    return imports
+
+
 def strip_comments(text: str) -> str:
     return mask(text)
 
@@ -140,8 +157,7 @@ class LeanAdapter(Adapter):
 
     def _parse(self, text: str, path: Path) -> Iterator[dict]:
         clean = strip_comments(text)
-        imports = re.findall(r"(?m)^\s*import\s+([^\n]+)", mask(text, strings=True))
-        imports = [name for line in imports for name in line.split()]
+        imports = import_names(text, self.prover == "lean3")
         for start, end in _segments(text, self.prover == "lean3"):
             decl = clean[start:end].strip()
             header = _HEADER.match(decl)
